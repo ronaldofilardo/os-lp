@@ -133,7 +133,9 @@ export function Footer({
 
         <div className={`pt-space-md flex flex-col sm:flex-row items-center justify-between gap-space-sm text-xs ${muted}`}>
           <span>© 2026 Omni Sistema • BE SMART LTDA — CNPJ 55.405.487/0001-84</span>
-          <div className="flex items-center gap-space-md">
+          <div className="flex flex-wrap items-center justify-center gap-space-md">
+            <a href="/artigos" className={`${linkHover} transition-colors`}>Artigos</a>
+            <a href="/conhecimento" className={`${linkHover} transition-colors`}>Conhecimento</a>
             <a href="/about" className={`${linkHover} transition-colors`}>Sobre</a>
             <a href="/contact" className={`${linkHover} transition-colors`}>Contato</a>
             <a href="/privacy" className={`${linkHover} transition-colors`}>Privacidade</a>
