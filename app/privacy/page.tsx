@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { Header, Footer } from '@/common'
 import { SITE } from '@/config/site'
+import { buildPageMetadata } from '@/lib/metadata'
 import { JsonLd } from '@/common/JsonLd'
 import { buildWebPageSchema, buildBreadcrumbSchema } from '@/lib/schemas'
 
@@ -9,17 +10,11 @@ const TITLE = `Política de Privacidade & LGPD — Omni Sistemas`
 const DESCRIPTION =
   'Conheça a Política de Privacidade e o compromisso de conformidade estrita com a LGPD da Omni Sistemas (BE SMART LTDA).'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: TITLE,
   description: DESCRIPTION,
-  alternates: { canonical: '/privacy' },
-  openGraph: {
-    title: TITLE,
-    description: DESCRIPTION,
-    url: `${SITE.domain}/privacy`,
-    type: 'website',
-  },
-}
+  path: '/privacy',
+})
 
 export default function PrivacyPage(): React.JSX.Element {
   return (

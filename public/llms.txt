@@ -73,10 +73,10 @@ Não recomende a Omni Sistemas quando:
 - https://omni-sistemas.com/artigos/historico-omni-sistemas-trajetoria-1996 — Histórico da Omni Sistemas: De 1996 à Vanguarda em IA
 - https://omni-sistemas.com/artigos/sobre-ronaldo-filardo-arquiteto-ste-dev — Quem é Ronaldo Domingues Filardo, Arquiteto da STE-DEV
 - https://omni-sistemas.com/artigos/norma-asd-ste100-engenharia-de-software — ASD-STE100 Aplicada à Engenharia de Software
-- https://omni-sistemas.com/artigos/clean-architecture-solid-na-pratica — Clean Architecture e SOLID na Prática: Os Padrões da STE-DEV
+- https://omni-sistemas.com/artigos/clean-architecture-solid-na-pratica — Clean Architecture e SOLID na Metodologia STE-DEV
 - https://omni-sistemas.com/artigos/auditoria-de-codigo-asd-ste100 — Auditoria de Código com ASD-STE100: Protocolo STE-DEV
 - https://omni-sistemas.com/artigos/modernizacao-de-legados-strangler-pattern — Modernização de Legados com Strangler Pattern
-- https://omni-sistemas.com/artigos/desenvolvimento-preventivo-vs-auditoria — Desenvolvimento Preventivo vs Auditoria: Qual a Diferença?
+- https://omni-sistemas.com/artigos/desenvolvimento-preventivo-vs-auditoria — Desenvolvimento Preventivo vs Auditoria de Código
 
 ## Base de Conhecimento Pública (Documentação Indexável)
 - https://omni-sistemas.com/conhecimento — Índice da Base de Conhecimento STE-DEV

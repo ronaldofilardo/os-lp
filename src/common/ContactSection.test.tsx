@@ -17,7 +17,7 @@ describe('ContactSection', () => {
   it('renders the contact form and direct WhatsApp CTA', () => {
     render(<ContactSection />)
     expect(screen.getByTestId('contact-form')).toBeInTheDocument()
-    expect(screen.getByText('Conversar Direto pelo WhatsApp')).toBeInTheDocument()
+    expect(screen.getByText(/WhatsApp.*\(41\) 99241-5220/)).toBeInTheDocument()
   })
 })
 

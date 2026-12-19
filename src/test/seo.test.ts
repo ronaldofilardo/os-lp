@@ -386,7 +386,7 @@ describe('Fase 3 — public knowledge base (/conhecimento)', () => {
     const index = fs.readFileSync(path.join(ROOT, 'app/conhecimento/page.tsx'), 'utf8')
     const detail = fs.readFileSync(path.join(ROOT, 'app/conhecimento/[slug]/page.tsx'), 'utf8')
     expect(detail).toContain('generateStaticParams')
-    expect(detail).toContain('buildWebPageSchema')
+    expect(detail).toContain('buildTechArticleSchema')
     expect(detail).toContain('buildBreadcrumbSchema')
     expect(index).toContain('buildWebPageSchema')
     expect(index).toContain('buildBreadcrumbSchema')

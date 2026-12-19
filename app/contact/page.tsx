@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { Header, Footer, ContactSection } from '@/common'
 import { SITE } from '@/config/site'
+import { buildPageMetadata } from '@/lib/metadata'
 import { JsonLd } from '@/common/JsonLd'
 import { buildWebPageSchema, buildBreadcrumbSchema } from '@/lib/schemas'
 
@@ -9,17 +10,11 @@ const TITLE = `Contato & Diagnóstico de Viabilidade — Omni Sistemas`
 const DESCRIPTION =
   'Entre em contato com a Omni Sistemas. Atendimento direto com nosso Arquiteto de Software Sênior com 30 anos de mercado, sem camadas comerciais intermediárias.'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: TITLE,
   description: DESCRIPTION,
-  alternates: { canonical: '/contact' },
-  openGraph: {
-    title: TITLE,
-    description: DESCRIPTION,
-    url: `${SITE.domain}/contact`,
-    type: 'website',
-  },
-}
+  path: '/contact',
+})
 
 export default function ContactPage(): React.JSX.Element {
   return (

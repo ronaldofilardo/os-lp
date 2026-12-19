@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { SITE } from '@/config/site'
+import { buildPageMetadata } from '@/lib/metadata'
 import {
   Header,
   DirectAnswer,
@@ -20,14 +21,14 @@ import { NAV_LINKS_METODOLOGIA, type NavLink } from '@/common/navLinks'
 import { JsonLd } from '@/common/JsonLd'
 import { FAQ_TECHNICAL_DB } from '@/data'
 import {
-  buildWebPageSchema,
+  buildTechArticleSchema,
   buildFaqPageSchema,
   buildBreadcrumbSchema,
 } from '@/lib/schemas'
 
 const TITLE = `Metodologia STE-DEV — ${SITE.name}`
 const DESCRIPTION =
-  'Framework STE-DEV: engenharia preventiva baseada na norma aeroespacial ASD-STE100, com módulos de menos de 100 linhas, auditoria em 4 etapas e matriz de conformidade para softwares de missão crítica.'
+  'Framework STE-DEV: engenharia preventiva inspirada na ASD-STE100, com módulos de até 100 linhas, auditoria em 4 etapas e conformidade crítica.'
 
 const CTA = {
   label: 'Falar sobre meu projeto',
@@ -43,25 +44,18 @@ const FOOTER_ANCHORS: readonly NavLink[] = [
   { href: '/#projetos', label: '// 05. Projetos' },
 ] as const
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: TITLE,
   description: DESCRIPTION,
-  alternates: { canonical: '/metodologia' },
-  openGraph: {
-    title: TITLE,
-    description: DESCRIPTION,
-    url: `${SITE.domain}/metodologia`,
-    siteName: SITE.name,
-    type: 'article',
-    locale: 'pt_BR',
-  },
-}
+  path: '/metodologia',
+  type: 'article',
+})
 
 export default function MetodologiaPage(): React.JSX.Element {
   return (
     <div className="bg-background text-on-surface min-h-screen font-sans subpixel-antialiased dark">
       <JsonLd
-        data={buildWebPageSchema({
+        data={buildTechArticleSchema({
           title: TITLE,
           description: DESCRIPTION,
           path: '/metodologia',

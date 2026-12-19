@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import { SITE } from '@/config/site'
+import { buildPageMetadata } from '@/lib/metadata'
 import { buildBreadcrumbSchema, buildWebPageSchema } from '@/lib/schemas'
 
 interface OmniPageSeoInput {
@@ -29,19 +30,7 @@ export function omniPageSeo(input: OmniPageSeoInput): OmniPageSeo {
           { name: input.crumbName, path },
         ]
   return {
-    metadata: {
-      title,
-      description,
-      alternates: { canonical: path },
-      openGraph: {
-        title,
-        description,
-        url: `${SITE.domain}${path}`,
-        siteName: SITE.name,
-        type: 'website',
-        locale: 'pt_BR',
-      },
-    },
+    metadata: buildPageMetadata({ title, description, path }),
     webpage: buildWebPageSchema({ title, description, path }),
     breadcrumb: buildBreadcrumbSchema(crumbs),
   }

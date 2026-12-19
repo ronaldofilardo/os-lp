@@ -10,7 +10,7 @@ describe('CoverageSection', () => {
 
   it('renders all three coverage differential pillars', () => {
     render(<CoverageSection />)
-    expect(screen.getByText('Engenharia Remota de Alta Agilidade')).toBeInTheDocument()
+    expect(screen.getByText('Operação Nacional Remota')).toBeInTheDocument()
     expect(screen.getByText('Imersão Presencial In Loco')).toBeInTheDocument()
     expect(screen.getByText('Empresa Verificada no Google')).toBeInTheDocument()
   })

@@ -20,7 +20,7 @@ import {
 } from '@/common'
 import { JsonLd } from '@/common/JsonLd'
 import { FAQ_COMMERCIAL_DB } from '@/data'
-import { buildWebPageSchema, buildFaqPageSchema } from '@/lib/schemas'
+import { buildWebPageSchema, buildFaqPageSchema, buildProfessionalServiceSchema } from '@/lib/schemas'
 import { SITE } from '@/config/site'
 
 export const metadata: Metadata = {
@@ -35,6 +35,7 @@ export default function HomePage(): React.JSX.Element {
   return (
     <div className="bg-[#f8fafc] text-slate-900 min-h-screen font-sans antialiased">
       <JsonLd data={buildWebPageSchema()} />
+      <JsonLd data={buildProfessionalServiceSchema()} />
       <JsonLd data={buildFaqPageSchema(FAQ_COMMERCIAL_DB)} />
       <div className="scroll-progress" aria-hidden="true" />
       <Header theme="light" />

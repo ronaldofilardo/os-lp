@@ -1,25 +1,19 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { Header, Footer } from '@/common'
-import { SITE } from '@/config/site'
+import { buildPageMetadata } from '@/lib/metadata'
 import { JsonLd } from '@/common/JsonLd'
 import { buildWebPageSchema, buildBreadcrumbSchema } from '@/lib/schemas'
 
 const TITLE = `Sobre a Omni Sistemas — 30 Anos de Engenharia de Software`
 const DESCRIPTION =
-  'Conheça a história da Omni Sistemas: fundada a partir de projetos iniciados em 1996 por Ronaldo Domingues Filardo, combinando rigor acadêmico, norma ASD-STE100 e sistemas de alta escala.'
+  'Conheça a Omni Sistemas: desde 1996 sob liderança de Ronaldo Filardo, unindo rigor científico, norma ASD-STE100 e sistemas corporativos de alta escala.'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: TITLE,
   description: DESCRIPTION,
-  alternates: { canonical: '/about' },
-  openGraph: {
-    title: TITLE,
-    description: DESCRIPTION,
-    url: `${SITE.domain}/about`,
-    type: 'website',
-  },
-}
+  path: '/about',
+})
 
 export default function AboutPage(): React.JSX.Element {
   return (

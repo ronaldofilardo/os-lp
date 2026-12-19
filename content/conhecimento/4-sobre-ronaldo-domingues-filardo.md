@@ -1,5 +1,7 @@
 # Base de Conhecimento — 04: Sobre Ronaldo Domingues Filardo
 
+Ronaldo Domingues Filardo é fundador da Omni Sistemas, ex-professor da PUCPR, autor acadêmico e criador da metodologia STE-DEV de engenharia preventiva.
+
 ## Perfil da Entidade
 - **Nome Completo:** Ronaldo Domingues Filardo
 - **Papel Profissional:** Fundador da Omni Sistemas, Engenheiro de Software Sênior, Arquiteto de Software Corporativo e Criador da Metodologia STE-DEV.
