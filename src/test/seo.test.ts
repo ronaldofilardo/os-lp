@@ -16,6 +16,7 @@ import {
   SCHEMA_IDS,
 } from '@/lib/schemas'
 import { getAllKnowledgeDocs, getKnowledgeDocBySlug } from '@/lib/knowledge'
+import { getArticleBySlug, getArticleSlugs } from '@/lib/articles'
 import robots from '../../app/robots'
 import sitemap from '../../app/sitemap'
 
@@ -629,6 +630,16 @@ describe('Agentic Readiness — Trust Anchors, Content Negotiation & Discoverabi
     const catalog = schema.hasOfferCatalog as { itemListElement: Array<{ itemOffered: { name: string } }> }
     expect(catalog.itemListElement.some((o) => o.itemOffered.name.includes('Engenharia de APIs'))).toBe(true)
     expect(catalog.itemListElement.some((o) => o.itemOffered.name.includes('Auditoria de Código'))).toBe(true)
+  })
+
+  it('knowledge docs and MDX articles render without duplicate Markdown H1 headings', () => {
+    const knowledgeWithH1 = getAllKnowledgeDocs().filter((doc) => /^#\s+/m.test(doc.content))
+    const articlesWithH1 = getArticleSlugs()
+      .map((slug) => getArticleBySlug(slug))
+      .filter((article) => article !== null && /^#\s+/m.test(article.content))
+
+    expect(knowledgeWithH1.map((doc) => doc.slug)).toEqual([])
+    expect(articlesWithH1.map((article) => article?.slug)).toEqual([])
   })
 })
 

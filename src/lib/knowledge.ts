@@ -72,12 +72,13 @@ function listFiles(): readonly string[] {
 
 function readDoc(file: string): KnowledgeDoc {
   const slug = path.basename(file, '.md')
-  const content = fs.readFileSync(path.join(CONTENT_DIR, file), 'utf8')
+  const raw = fs.readFileSync(path.join(CONTENT_DIR, file), 'utf8')
+  const title = deriveTitle(raw, slug)
   return {
     slug,
-    title: deriveTitle(content, slug),
-    description: deriveDescription(content, slug),
-    content,
+    title,
+    description: deriveDescription(raw, title),
+    content: raw.replace(/^#\s+.+\r?\n+/, ''),
   }
 }
 

@@ -67,6 +67,7 @@ export async function generateMetadata({ params }: ArticlePageProps): Promise<Me
 }
 
 const mdxComponents = {
+  h1: (props: React.ComponentPropsWithoutRef<'h2'>) => <h2 {...props} />,
   KeyTakeaways,
   FaqBlock,
   CtaInline,

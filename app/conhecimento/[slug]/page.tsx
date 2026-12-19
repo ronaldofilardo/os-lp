@@ -109,6 +109,9 @@ export default async function KnowledgePage({ params }: KnowledgePageProps): Pro
             <div className="prose-ste-dev">
               <MDXRemote
                 source={doc.content}
+                components={{
+                  h1: (props: React.ComponentPropsWithoutRef<'h2'>) => <h2 {...props} />,
+                }}
                 options={{ mdxOptions: { remarkPlugins: [remarkGfm] } }}
               />
             </div>
