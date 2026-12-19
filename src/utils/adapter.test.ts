@@ -39,6 +39,14 @@ describe('adapter', () => {
       const lwosRow = PROJECTS_DB.find((p) => p.id === 'lwos') as ProjectRow
       const lwosDto = projectRowToDTO(lwosRow)
       expect(lwosDto.video).toBe('/lwos-logo-anima.mp4')
+
+      const khromaRow = PROJECTS_DB.find((p) => p.id === 'khroma') as ProjectRow
+      const khromaDto = projectRowToDTO(khromaRow)
+      expect(khromaDto.video).toBe('/khroma-wireframe-build.mp4')
+
+      const rktRow = PROJECTS_DB.find((p) => p.id === 'rkt') as ProjectRow
+      const rktDto = projectRowToDTO(rktRow)
+      expect(rktDto.url).toBe('https://sistema.rkt-app.com/')
     })
   })
 

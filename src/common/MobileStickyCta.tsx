@@ -31,7 +31,7 @@ export function MobileStickyCta(): React.JSX.Element | null {
   return (
     <aside
       aria-label="Ações rápidas de contato"
-      className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-slate-200/80 px-4 py-2.5 shadow-2xl transition-all duration-300 ease-out"
+      className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-slate-200/80 px-4 py-2.5 shadow-2xl transition-[opacity,transform] duration-300 ease-out"
       style={{ paddingBottom: 'max(0.625rem, env(safe-area-inset-bottom))' }}
     >
       <div className="flex items-center gap-2 max-w-md mx-auto">

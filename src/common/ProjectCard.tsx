@@ -2,6 +2,7 @@ import type { ProjectDTO } from '@/types'
 import { TiltCard } from '@/motion/TiltCard'
 import { firstSentence } from './firstSentence'
 import { isInternalHref, ProjectLink } from './ProjectLink'
+import { ProjectMedia } from './ProjectMedia'
 import { sectorColorMapLight, statusDotMapLight } from './projectStyles'
 
 interface ProjectCardProps {
@@ -14,73 +15,10 @@ export function ProjectCard({ project }: ProjectCardProps): JSX.Element {
 
   return (
     <TiltCard className="h-full rounded-2xl">
-      <div className="skeuo-card h-full rounded-2xl overflow-hidden flex flex-col hover:border-sky-300 transition-all duration-200">
+      <div className="skeuo-card h-full rounded-2xl overflow-hidden flex flex-col hover:border-sky-300 transition-colors duration-200">
         <div className="h-32 md:h-40 bg-[#f8fafc] flex items-center justify-center p-4 border-b border-slate-100 relative text-center overflow-hidden group">
           <div className="absolute inset-0 opacity-30 bg-gradient-to-br from-sky-100 via-transparent to-emerald-100" />
-          {project.video ? (
-            <div className="relative z-10 w-full h-full flex items-center justify-center p-2">
-              {project.url ? (
-                <ProjectLink
-                  href={project.url}
-                  className="flex items-center justify-center w-full h-full"
-                  ariaLabel={`Acessar ${project.displayName}`}
-                >
-                  <video
-                    src={project.video}
-                    poster={project.logo}
-                    autoPlay
-                    loop
-                    muted
-                    playsInline
-                    preload="auto"
-                    aria-label={`Demonstração ${project.displayName}`}
-                    className="max-h-24 md:max-h-28 max-w-[85%] object-contain rounded transition-transform duration-300 group-hover:scale-105 drop-shadow-sm"
-                  />
-                </ProjectLink>
-              ) : (
-                <video
-                  src={project.video}
-                  poster={project.logo}
-                  autoPlay
-                  loop
-                  muted
-                  playsInline
-                  preload="auto"
-                  aria-label={`Demonstração ${project.displayName}`}
-                  className="max-h-24 md:max-h-28 max-w-[85%] object-contain rounded transition-transform duration-300 group-hover:scale-105 drop-shadow-sm"
-                />
-              )}
-            </div>
-          ) : project.logo ? (
-            <div className="relative z-10 w-full h-full flex items-center justify-center p-2">
-              {project.url ? (
-                <ProjectLink
-                  href={project.url}
-                  className="flex items-center justify-center w-full h-full"
-                  ariaLabel={`Acessar ${project.displayName}`}
-                >
-                  <img
-                    src={project.logo}
-                    alt={`Logo ${project.displayName}`}
-                    className="max-h-20 max-w-[80%] object-contain transition-transform duration-300 group-hover:scale-105 drop-shadow-sm rounded"
-                  />
-                </ProjectLink>
-              ) : (
-                <img
-                  src={project.logo}
-                  alt={`Logo ${project.displayName}`}
-                  className="max-h-20 max-w-[80%] object-contain transition-transform duration-300 group-hover:scale-105 drop-shadow-sm rounded"
-                />
-              )}
-            </div>
-          ) : (
-            <div className="relative z-10 flex flex-col items-center justify-center">
-              <span aria-hidden="true" translate="no" className="material-symbols-outlined text-slate-400 text-[32px] mb-1">
-                query_stats
-              </span>
-              <span className="text-sm text-slate-500">Sistema Sob Medida</span>
-            </div>
-          )}
+          <ProjectMedia project={project} />
           <span className="absolute top-3 right-3 flex items-center gap-1.5 text-xs text-slate-600 z-20 bg-white/90 px-2 py-0.5 rounded backdrop-blur-sm border border-slate-200">
             <span className={`w-2 h-2 rounded-full ${statusDotMapLight[project.statusVariant]}`} />
             {project.statusLabel}

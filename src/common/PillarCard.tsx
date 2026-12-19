@@ -15,7 +15,7 @@ export function PillarCard({ number, icon, title, description, rule, isActive, o
       tabIndex={0}
       onMouseEnter={onActivate}
       onFocus={onActivate}
-      className={`h-full p-space-md md:p-space-lg rounded-lg bg-surface-container-low border transition-all duration-300 flex flex-col justify-between gap-space-md outline-none ${stateClass}`}
+      className={`h-full p-space-md md:p-space-lg rounded-lg bg-surface-container-low border transition-[border-color,background-color,box-shadow,transform] duration-300 flex flex-col justify-between gap-space-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-2 ${stateClass}`}
     >
       <div className="flex flex-col gap-space-sm">
         <div className="flex items-center justify-between">

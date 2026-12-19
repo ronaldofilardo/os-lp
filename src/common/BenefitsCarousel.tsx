@@ -33,14 +33,14 @@ export function BenefitsCarousel({
               key={benefit.title}
               aria-label={`${index + 1} de ${benefits.length}`}
               onClick={() => goTo(index)}
-              className={`snap-center shrink-0 basis-[84%] md:basis-[80%] transition-all duration-700 ${isActive ? 'opacity-100 scale-100' : 'opacity-60 scale-[0.94] cursor-pointer'}`}
+              className={`snap-center shrink-0 basis-[84%] md:basis-[80%] transition-[opacity,transform] duration-700 ${isActive ? 'opacity-100 scale-100' : 'opacity-60 scale-[0.94] cursor-pointer'}`}
             >
               <div className={`relative overflow-hidden h-full min-h-[27rem] md:min-h-[24rem] rounded-[2rem] border border-slate-200/80 bg-gradient-to-br ${theme.surface} shadow-xl flex flex-col-reverse md:flex-row items-center justify-between gap-6 p-space-lg md:p-12`}>
                 <div className="flex flex-col gap-3 md:max-w-md self-start md:self-center">
                   <span className="text-xs font-semibold uppercase tracking-wider text-slate-500">
                     {String(index + 1).padStart(2, '0')} / {String(benefits.length).padStart(2, '0')}
                   </span>
-                  <h3 className={`block text-2xl md:text-3xl lg:text-4xl font-bold tracking-tight leading-tight bg-gradient-to-r ${theme.headline} bg-clip-text text-transparent`}>
+                  <h3 className="block text-2xl md:text-3xl lg:text-4xl font-bold tracking-tight leading-tight text-slate-900">
                     {benefit.title}
                   </h3>
                   <p className="text-base md:text-lg text-slate-600 leading-relaxed">{benefit.text}</p>
@@ -60,7 +60,7 @@ export function BenefitsCarousel({
               aria-label={`Ir para o motivo ${index + 1}`}
               aria-current={index === active}
               onClick={() => goTo(index)}
-              className={`relative h-2 rounded-full overflow-hidden bg-slate-400/60 transition-all duration-500 ${index === active ? 'w-10' : 'w-2'}`}
+              className={`relative h-2 rounded-full overflow-hidden bg-slate-400/60 transition-[width,background-color] duration-500 ${index === active ? 'w-10' : 'w-2'}`}
             >
               {index === active && (
                 <span

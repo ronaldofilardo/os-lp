@@ -1,4 +1,8 @@
+import path from 'node:path'
+import { fileURLToPath } from 'node:url'
 import type { NextConfig } from 'next'
+
+const PROJECT_ROOT = path.dirname(fileURLToPath(import.meta.url))
 
 const PRIVATE_172_RANGE = Array.from({ length: 16 }, (_, index) => `172.${16 + index}.*.*`)
 
@@ -17,6 +21,9 @@ export const DEV_ORIGINS: readonly string[] = [
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
+  turbopack: {
+    root: PROJECT_ROOT,
+  },
   // Só vale em `next dev`: permite abrir o servidor local pelo IP da rede (ex.: celular).
   allowedDevOrigins: [...DEV_ORIGINS],
   images: {

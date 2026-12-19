@@ -80,7 +80,7 @@ export function Header({
           <a href="/" className={logoLinkClass()}>
             <img
               src="/logo-Omni-Sistema-peq.webp"
-              alt="Logo Omni Sistema"
+              alt="Logo Omni Sistemas"
               width={32}
               height={32}
               className="h-8 w-8 rounded-md object-cover shadow-sm group-hover:scale-105 transition-transform"

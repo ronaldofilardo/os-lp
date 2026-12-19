@@ -6,6 +6,9 @@ import remarkGfm from 'remark-gfm'
 import { getArticleBySlug, getArticleSlugs } from '@/lib/articles'
 import { SITE } from '@/config/site'
 import { JsonLd } from '@/common/JsonLd'
+import { Header } from '@/common/Header'
+import { Footer } from '@/common/Footer'
+import { NAV_LINKS_CONTENT } from '@/common/navLinks'
 import {
   buildArticleSchema,
   buildBreadcrumbSchema,
@@ -93,6 +96,11 @@ export default async function ArticlePage({ params }: ArticlePageProps): Promise
           { name: article.title, path: `/artigos/${article.slug}` },
         ])}
       />
+      <Header
+        links={NAV_LINKS_CONTENT}
+        cta={{ label: 'Agendar Diagnóstico', href: '/#contato', icon: 'assignment' }}
+        theme="dark"
+      />
       <main className="w-full py-space-xl pt-24">
         <div className="max-w-container mx-auto px-margin-mobile md:px-margin-tablet lg:px-margin">
           <nav aria-label="Breadcrumb" className="font-code-sm text-code-sm text-on-surface-variant mb-space-md">
@@ -143,6 +151,7 @@ export default async function ArticlePage({ params }: ArticlePageProps): Promise
           </article>
         </div>
       </main>
+      <Footer anchors={NAV_LINKS_CONTENT} theme="dark" />
     </div>
   )
 }

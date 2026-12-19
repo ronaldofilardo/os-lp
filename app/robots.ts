@@ -15,6 +15,8 @@ const AI_SEARCH_AND_CITATION_BOTS = [
   'Applebot',
   'Google-Extended',
   'DeepSeekBot',
+  'DuckAssistBot',
+  'PhindBot',
   'YouBot',
   'MistralAI-User',
   'TavilyBot',
@@ -28,6 +30,9 @@ const PARASITIC_SCRAPERS = [
   'img2dataset',
   'MJ12bot',
   'DotBot',
+  'omgili',
+  'Diffbot',
+  'Panscient',
 ] as const
 
 export default function robots(): MetadataRoute.Robots {

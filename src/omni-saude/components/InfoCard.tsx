@@ -34,13 +34,13 @@ export function InfoCard({
 }: InfoCardProps): React.JSX.Element {
   return (
     <TiltCard className="h-full rounded-2xl">
-      <article className="skeuo-card group relative overflow-hidden h-full rounded-2xl p-6 flex flex-col gap-space-sm transition-all duration-300 ease-out hover:-translate-y-2 hover:shadow-2xl hover:shadow-slate-900/10 hover:border-slate-300/90 cursor-default">
+      <article className="skeuo-card group relative overflow-hidden h-full rounded-2xl p-6 flex flex-col gap-space-sm transition-[border-color,box-shadow,transform] duration-300 ease-out hover:-translate-y-2 hover:shadow-2xl hover:shadow-slate-900/10 hover:border-slate-300/90 cursor-default">
         <div
           aria-hidden="true"
           className={`absolute top-0 left-0 right-0 h-1 bg-gradient-to-r ${TONE_ACCENT[tone]} opacity-0 group-hover:opacity-100 transition-opacity duration-300`}
         />
         <span
-          className={`w-11 h-11 rounded-xl border flex items-center justify-center shrink-0 transition-all duration-300 ease-out group-hover:scale-110 group-hover:-rotate-3 group-hover:shadow-md ${TONE_TILE[tone]}`}
+          className={`w-11 h-11 rounded-xl border flex items-center justify-center shrink-0 transition-[transform,box-shadow] duration-300 ease-out group-hover:scale-110 group-hover:-rotate-3 group-hover:shadow-md ${TONE_TILE[tone]}`}
         >
           <span aria-hidden="true" translate="no" className="material-symbols-outlined text-[22px]">
             {icon}

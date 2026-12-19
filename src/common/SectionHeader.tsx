@@ -48,9 +48,9 @@ export function SectionHeader({
 }: SectionHeaderProps): React.JSX.Element {
   return (
     <Reveal className={`flex flex-col gap-space-xs mb-space-md md:mb-space-xl ${maxWidthClass}`}>
-      <span className={`font-label-caps text-label-caps ${TONE_CLASS[theme][tone]} uppercase tracking-wider`}>{eyebrow}</span>
-      <h2 id={titleId} className={`font-headline-lg text-2xl md:text-3xl lg:text-[32px] font-semibold leading-tight md:leading-snug ${TITLE_CLASS[theme]}`}>{title}</h2>
-      {description ? <p className={`font-body-md text-body-md ${DESC_CLASS[theme]}`}>{description}</p> : null}
+      <span className={`text-sm font-medium ${TONE_CLASS[theme][tone]}`}>{eyebrow}</span>
+      <h2 id={titleId} className={`font-display text-2xl md:text-3xl lg:text-[32px] font-semibold leading-tight md:leading-snug break-words min-w-0 ${TITLE_CLASS[theme]}`}>{title}</h2>
+      {description ? <p className={`text-body-md ${DESC_CLASS[theme]}`}>{description}</p> : null}
     </Reveal>
   )
 }

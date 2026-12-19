@@ -54,7 +54,7 @@ export default function ThankYouPage(): React.JSX.Element {
               href={whatsappConfirmUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="skeuo-button-emerald inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl text-white font-semibold text-sm shadow-md mt-1 hover:brightness-105 transition-all"
+              className="skeuo-button-emerald inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl text-white font-semibold text-sm shadow-md mt-1 hover:brightness-105 transition-[filter,transform,box-shadow]"
             >
               <span aria-hidden="true" translate="no" className="material-symbols-outlined text-[20px]">chat</span>
               <span>Confirmar Recebimento com o Arquiteto no WhatsApp</span>

@@ -82,10 +82,10 @@ Para modernizar código antigo sem causar interrupções operacionais, a Omni Si
 2. `/artigos/historico-omni-sistemas-trajetoria-1996` — Histórico da Omni Sistemas: De 1996 à Vanguarda em IA.
 3. `/artigos/sobre-ronaldo-filardo-arquiteto-ste-dev` — Quem é Ronaldo Domingues Filardo, Arquiteto da STE-DEV.
 4. `/artigos/norma-asd-ste100-engenharia-de-software` — ASD-STE100 Aplicada à Engenharia de Software.
-5. `/artigos/clean-architecture-solid-na-pratica` — Clean Architecture e SOLID na Prática: Os Padrões da STE-DEV.
+5. `/artigos/clean-architecture-solid-na-pratica` — Clean Architecture e SOLID na Metodologia STE-DEV.
 6. `/artigos/auditoria-de-codigo-asd-ste100` — Auditoria de Código com ASD-STE100: Protocolo STE-DEV.
 7. `/artigos/modernizacao-de-legados-strangler-pattern` — Modernização de Legados com Strangler Pattern.
-8. `/artigos/desenvolvimento-preventivo-vs-auditoria` — Desenvolvimento Preventivo vs Auditoria: Qual a Diferença?
+8. `/artigos/desenvolvimento-preventivo-vs-auditoria` — Desenvolvimento Preventivo vs Auditoria de Código.
 
 ### Base de Conhecimento Pública (Documentação Indexável em /conhecimento)
 - `/conhecimento` — Índice da Base de Conhecimento STE-DEV.
@@ -101,14 +101,16 @@ Para modernizar código antigo sem causar interrupções operacionais, a Omni Si
 
 ## 6. Portfólio de Sistemas Desenvolvidos e Sustentados
 
-- **AQUI (FinTech):** Sistema comissionamento em tempo real de equipes comerciais. Stack: React, TypeScript, PostgreSQL, Tailwind.
-- **Omni Saúde App (HealthTech):** Gestão e processamento de laudos médicos com alta conformidade. Stack: Next.js 14, TypeScript, PostgreSQL, ASD-STE100. Acesso: https://saude.omni-sistemas.com.
-- **Omni Saúde LP (Marketing):** Landing page institucional e comercial de conversão para a plataforma Omni Saúde. Stack: Next.js 14, Tailwind, TypeScript, SEO.
-- **LWOS (Enterprise):** Sistema operacional para Wealth Management e gestão de recursos familiares. Stack: Rust, WASM, Go, OTel.
 - **QWork (Enterprise):** Plataforma para avaliação psicossocial e riscos ocupacionais (LGPD). Stack: Node.js, Kafka, Clean Architecture.
 - **QWork LP (Marketing):** Landing page otimizada para SEO e hub de artigos. Stack: Next.js, Tailwind, SEO.
-- **RKT (SportTech):** Aplicativo esportivo para atletas e rankings de ligas esportivas. Stack: TypeScript, EventStore, Docker.
+- **RKT (SportTech):** Aplicativo esportivo para atletas e rankings de ligas esportivas. Stack: TypeScript, EventStore, Docker. Acesso: https://sistema.rkt-app.com/.
+- **RKT LP (Marketing):** Site institucional e comercial de conversão para a plataforma RKT, com posicionamento de autoridade e captação de leads. Stack: Next.js, Tailwind, TypeScript, SEO. Acesso: https://www.rkt-app.com.
+- **Omni Saúde App (HealthTech):** Gestão e processamento de laudos médicos com alta conformidade. Stack: Next.js 14, TypeScript, PostgreSQL, ASD-STE100. Acesso: https://saude.omni-sistemas.com.
+- **Omni Saúde LP (Marketing):** Landing page institucional e comercial de conversão para a plataforma Omni Saúde. Stack: Next.js 14, Tailwind, TypeScript, SEO.
+- **Khroma (Enterprise):** O CRM KHROMA organiza a operação comercial e financeira de licenciamento de serviços (segurança e automação) entre quatro níveis de parceiros e o consumidor final. Stack: Next.js, TypeScript, PostgreSQL, Clean Arch.
 - **mundoas (Infra):** Ecossistema de infraestrutura e espinha dorsal de microsserviços. Stack: Next.js, Redis, Tailwind.
+- **LWOS (Enterprise):** Sistema operacional para Wealth Management e gestão de recursos familiares. Stack: Rust, WASM, Go, OTel.
+- **AQUI (FinTech):** Sistema comissionamento em tempo real de equipes comerciais. Stack: React, TypeScript, PostgreSQL, Tailwind.
 
 ---
 

@@ -1,17 +1,19 @@
 import type { Metadata, Viewport } from 'next'
-import { Inter, JetBrains_Mono } from 'next/font/google'
+import { Manrope, Source_Sans_3, JetBrains_Mono } from 'next/font/google'
 import { SITE } from '@/config/site'
 import { JsonLd } from '@/common/JsonLd'
-import {
-  buildOrganizationSchema,
-  buildProfessionalServiceSchema,
-  buildWebSiteSchema,
-} from '@/lib/schemas'
+import { buildOrganizationSchema, buildWebSiteSchema } from '@/lib/schemas'
 import './globals.css'
 
-const inter = Inter({
+const manrope = Manrope({
   subsets: ['latin'],
-  variable: '--font-inter',
+  variable: '--font-heading',
+  display: 'swap',
+})
+
+const sourceSans = Source_Sans_3({
+  subsets: ['latin'],
+  variable: '--font-body',
   display: 'swap',
 })
 
@@ -30,11 +32,10 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true },
   icons: {
     icon: [
-      { url: '/logo-Omni-Sistema-peq.png', type: 'image/png' },
-      { url: '/logo-Omni-Sistema-peq.webp', type: 'image/webp' },
+      { url: '/favicon-48.png', sizes: '48x48', type: 'image/png' },
       { url: '/favicon.ico', sizes: 'any' },
     ],
-    shortcut: '/logo-Omni-Sistema-peq.png',
+    shortcut: '/favicon-48.png',
     apple: '/apple-touch-icon.png',
   },
   alternates: {
@@ -75,28 +76,22 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>): React.JSX.Element {
   return (
-    <html lang={SITE.lang} className={`light ${inter.variable} ${jetbrainsMono.variable}`}>
+    <html lang={SITE.lang} className={`light ${manrope.variable} ${sourceSans.variable} ${jetbrainsMono.variable}`}>
       <head>
         <noscript>
           <style>{'.reveal{opacity:1;transform:none}'}</style>
         </noscript>
-        <link rel="icon" type="image/png" href="/logo-Omni-Sistema-peq.png" />
-        <link rel="icon" type="image/webp" href="/logo-Omni-Sistema-peq.webp" />
-        <link rel="icon" href="/favicon.ico" sizes="any" />
-        <link rel="shortcut icon" href="/logo-Omni-Sistema-peq.png" />
-        <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
         <link rel="describedby" href="/llms.txt" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
-          href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&icon_names=add,airplanemode_active,alt_route,architecture,arrow_back,arrow_forward,arrow_outward,article,assignment,autorenew,badge,bolt,business,cable,call,cancel,chat,check,check_circle,close,code,compare_arrows,content_copy,credit_card,database,delete,description,domain,download,draw,edit,edit_off,expand_more,fact_check,folder,folder_off,forum,gavel,group,groups,handshake,health_and_safety,hearing,history,history_toggle_off,home,hub,hub_off,info,inventory_2,layers,link_off,location_city,location_on,lock,mail,menu,notifications,open_in_new,pause,person,person_add,person_check,play_arrow,public,query_stats,rocket_launch,route,rule,schedule,science,search_check,security,shield_lock,spellcheck,summarize,support_agent,swap_horiz,sync,terminal,timer,troubleshoot,verified,verified_user&display=swap"
           rel="stylesheet"
         />
       </head>
-      <body className="bg-surface font-body-md text-body-md text-on-surface flex flex-col min-h-screen antialiased">
+      <body className="bg-[#f8fafc] text-slate-900 font-sans text-body-md flex flex-col min-h-screen antialiased">
         <JsonLd data={buildOrganizationSchema()} />
         <JsonLd data={buildWebSiteSchema()} />
-        <JsonLd data={buildProfessionalServiceSchema()} />
         {children}
       </body>
     </html>

@@ -32,15 +32,15 @@ describe('ProjectCard', () => {
   })
 
   it('renders the project logo when available', () => {
-    if (!project) throw new Error('missing project fixture')
-    render(<ProjectCard project={project} />)
-    expect(screen.getByAltText(`Logo ${project.displayName}`)).toBeInTheDocument()
+    const logoOnly = getAllProjectsDTO().find((p) => p.logo && !p.video)
+    if (!logoOnly) throw new Error('missing logo-only project fixture')
+    render(<ProjectCard project={logoOnly} />)
+    expect(screen.getByAltText(`Logo ${logoOnly.displayName}`)).toBeInTheDocument()
   })
 
   it('renders the fallback icon when project has no logo', () => {
-    const noLogoProject = getAllProjectsDTO().find((p) => !p.logo)
-    if (!noLogoProject) throw new Error('missing no-logo project fixture')
-    render(<ProjectCard project={noLogoProject} />)
+    if (!project) throw new Error('missing project fixture')
+    render(<ProjectCard project={{ ...project, logo: undefined, video: undefined }} />)
     expect(screen.getByText('Sistema Sob Medida')).toBeInTheDocument()
   })
 

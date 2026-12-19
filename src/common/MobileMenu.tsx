@@ -55,7 +55,7 @@ export function MobileMenu({
       <nav
         id="mobile-nav"
         aria-label="Navegação móvel"
-        className={`absolute left-0 right-0 top-full overflow-hidden border-b transition-all duration-300 ${
+        className={`absolute left-0 right-0 top-full overflow-hidden border-b transition-[opacity,transform,max-height] duration-300 ${
           light
             ? `bg-white border-slate-200 ${panelState}`
             : `bg-surface-container-lowest border-outline-variant/30 ${panelState}`

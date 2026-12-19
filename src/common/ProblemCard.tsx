@@ -12,8 +12,8 @@ export function ProblemCard({ icon, title, description, theme = 'dark' }: Proble
     <div
       className={
         light
-          ? 'group h-full p-space-lg rounded-2xl skeuo-card flex flex-col gap-space-sm hover:border-rose-300 hover:-translate-y-1 transition-all duration-200'
-          : 'group h-full p-space-lg rounded-2xl bg-surface-container-low border border-outline-variant/40 flex flex-col gap-space-sm hover:border-error/50 hover:-translate-y-1 hover:shadow-[0_0_24px_rgba(255,180,171,0.12)] transition-all duration-300'
+          ? 'group h-full p-space-lg rounded-2xl skeuo-card flex flex-col gap-space-sm hover:border-rose-300 hover:-translate-y-1 transition-[border-color,transform] duration-200'
+          : 'group h-full p-space-lg rounded-2xl bg-surface-container-low border border-outline-variant/40 flex flex-col gap-space-sm hover:border-error/50 hover:-translate-y-1 hover:shadow-[0_0_24px_rgba(255,180,171,0.12)] transition-[border-color,box-shadow,transform] duration-300'
       }
     >
       <div

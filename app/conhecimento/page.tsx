@@ -1,26 +1,23 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { SITE } from '@/config/site'
+import { buildPageMetadata } from '@/lib/metadata'
 import { getAllKnowledgeDocs } from '@/lib/knowledge'
 import { JsonLd } from '@/common/JsonLd'
+import { Header } from '@/common/Header'
+import { Footer } from '@/common/Footer'
+import { NAV_LINKS_CONTENT } from '@/common/navLinks'
 import { buildBreadcrumbSchema, buildWebPageSchema } from '@/lib/schemas'
 
+const TITLE = `Base de Conhecimento STE-DEV — ${SITE.name}`
 const DESCRIPTION =
   'Documentos técnicos públicos da Omni Sistemas sobre STE-DEV, auditoria de código, engenharia reversa e arquitetura limpa.'
 
-export const metadata: Metadata = {
-  title: `Base de Conhecimento STE-DEV — ${SITE.name}`,
+export const metadata: Metadata = buildPageMetadata({
+  title: TITLE,
   description: DESCRIPTION,
-  alternates: { canonical: '/conhecimento' },
-  openGraph: {
-    title: `Base de Conhecimento STE-DEV — ${SITE.name}`,
-    description: DESCRIPTION,
-    url: `${SITE.domain}/conhecimento`,
-    siteName: SITE.name,
-    type: 'website',
-    locale: 'pt_BR',
-  },
-}
+  path: '/conhecimento',
+})
 
 export default function ConhecimentoIndexPage(): React.JSX.Element {
   const docs = getAllKnowledgeDocs()
@@ -39,6 +36,11 @@ export default function ConhecimentoIndexPage(): React.JSX.Element {
           { name: 'Omni Sistemas', path: '/' },
           { name: 'Base de Conhecimento', path: '/conhecimento' },
         ])}
+      />
+      <Header
+        links={NAV_LINKS_CONTENT}
+        cta={{ label: 'Agendar Diagnóstico', href: '/#contato', icon: 'assignment' }}
+        theme="dark"
       />
       <main className="w-full py-space-xl pt-24">
         <div className="max-w-container mx-auto px-margin-mobile md:px-margin-tablet lg:px-margin">
@@ -88,6 +90,7 @@ export default function ConhecimentoIndexPage(): React.JSX.Element {
           )}
         </div>
       </main>
+      <Footer anchors={NAV_LINKS_CONTENT} theme="dark" />
     </div>
   )
 }

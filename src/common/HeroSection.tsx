@@ -16,21 +16,19 @@ export function HeroSection(): JSX.Element {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-space-xl lg:gap-space-xl items-center">
           <div className="lg:col-span-7 flex flex-col gap-space-md relative z-10">
             <Rise>
-              <div className="skeuo-chip inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full w-fit">
-                <span className="w-2 h-2 rounded-full bg-emerald-500 skeuo-led-green animate-pulse" aria-hidden="true" />
-                <span className="text-xs font-semibold text-emerald-900 uppercase tracking-wide">Arquitetura de Software &amp; Modernização Corporativa</span>
-              </div>
+              <p className="skeuo-chip inline-flex items-center px-3.5 py-1.5 rounded-full w-fit text-sm font-medium text-emerald-900">
+                Arquitetura de software e modernização corporativa
+              </p>
             </Rise>
             <Rise delayMs={100}>
-              <h1 className="text-4xl md:text-5xl lg:text-[56px] lg:leading-[62px] font-bold tracking-tight text-[#0A192F]">
+              <h1 className="font-display text-3xl md:text-4xl lg:text-[48px] lg:leading-[54px] font-bold tracking-tight text-[#0A192F] break-words min-w-0">
                 Sistemas Sob Medida: substitua processos manuais e softwares lentos por plataformas que escalam a sua operação.
               </h1>
             </Rise>
             <Rise delayMs={200}>
               <p className="text-lg font-normal text-[#1A1A1A] max-w-xl leading-relaxed">
-                Desenhamos e construímos softwares web dedicados, automatizamos integrações bancárias e ERPs,
-                e modernizamos sistemas legados. Engenharia sênior sob medida, com conformidade estrita à LGPD e
-                acompanhamento direto com um arquiteto de software com 30 anos de mercado.
+                Substituímos processos manuais e softwares lentos por plataformas dedicadas, integrações
+                bancárias e ERPs com LGPD nativa e acompanhamento direto de um arquiteto com 30 anos de mercado.
               </p>
             </Rise>
             <Rise delayMs={300}>
@@ -51,9 +49,11 @@ export function HeroSection(): JSX.Element {
                     <span>Entenda Como Trabalhamos</span>
                   </a>
                 </div>
-                <p className="text-xs text-slate-500 font-medium">
-                  Resposta técnica em até 24h úteis • Sem intermediários comerciais • Diagnóstico preliminar sem custo
-                </p>
+                <div className="flex flex-wrap items-center gap-x-5 gap-y-1 text-xs text-slate-500 font-medium">
+                  <span>Resposta técnica em até 24h úteis</span>
+                  <span>Sem intermediários comerciais</span>
+                  <span>Diagnóstico preliminar sem custo</span>
+                </div>
               </div>
             </Rise>
             <Rise delayMs={400}>

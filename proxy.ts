@@ -6,7 +6,7 @@ import {
   isKnownPath,
 } from '@/lib/agentNegotiation'
 
-export function middleware(request: NextRequest): NextResponse {
+export function proxy(request: NextRequest): NextResponse {
   const { pathname } = request.nextUrl
   const accept = request.headers.get('accept')
 
@@ -42,4 +42,3 @@ export function middleware(request: NextRequest): NextResponse {
 export const config = {
   matcher: ['/((?!_next/static|_next/image).*)'],
 }
-

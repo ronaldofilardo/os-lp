@@ -18,6 +18,25 @@ describe('ProjectsSection', () => {
     }
   })
 
+  it('orders projects as specified and replaces Reporte with Khroma and RKT LP', () => {
+    render(<ProjectsSection />)
+    expect(getAllProjectsDTO().map((project) => project.displayName)).toEqual([
+      'QWork',
+      'QWork LP',
+      'RKT',
+      'RKT LP',
+      'Omni Saúde App',
+      'Omni Saúde LP',
+      'Khroma',
+      'mundoas',
+      'LWOS',
+      'AQUI',
+    ])
+    expect(screen.queryByText('Reporte')).not.toBeInTheDocument()
+    expect(screen.getByText('Khroma')).toBeInTheDocument()
+    expect(screen.getByText('RKT LP')).toBeInTheDocument()
+  })
+
   it('lays the cards out as a swipeable carousel on mobile and a grid on desktop', () => {
     const { container } = render(<ProjectsSection />)
     const track = container.querySelector('.snap-x')

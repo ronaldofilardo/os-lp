@@ -1,29 +1,47 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { getAllArticles } from '@/lib/articles'
+import { buildPageMetadata } from '@/lib/metadata'
+import { JsonLd } from '@/common/JsonLd'
+import { Header } from '@/common/Header'
+import { Footer } from '@/common/Footer'
+import { NAV_LINKS_CONTENT } from '@/common/navLinks'
+import { buildBreadcrumbSchema, buildCollectionPageSchema } from '@/lib/schemas'
 import { SITE } from '@/config/site'
 
-export const metadata: Metadata = {
-  title: `Artigos de Engenharia de Software — ${SITE.name}`,
-  description:
-    'Artigos técnicos da Omni Sistemas sobre STE-DEV, auditoria de código com ASD-STE100, modernização de legados e engenharia de software preventiva.',
-  alternates: { canonical: '/artigos' },
-  openGraph: {
-    title: `Artigos de Engenharia de Software — ${SITE.name}`,
-    description:
-      'Artigos técnicos da Omni Sistemas sobre STE-DEV, auditoria de código e engenharia preventiva.',
-    url: `${SITE.domain}/artigos`,
-    siteName: SITE.name,
-    type: 'website',
-    locale: 'pt_BR',
-  },
-}
+const TITLE = `Artigos de Engenharia de Software — ${SITE.name}`
+const DESCRIPTION =
+  'Artigos técnicos da Omni Sistemas sobre STE-DEV, auditoria de código com ASD-STE100, modernização de legados e engenharia de software preventiva.'
+
+export const metadata: Metadata = buildPageMetadata({
+  title: TITLE,
+  description: DESCRIPTION,
+  path: '/artigos',
+})
 
 export default function ArtigosIndexPage(): React.JSX.Element {
   const articles = getAllArticles()
 
   return (
     <div className="bg-background text-on-surface min-h-screen font-sans antialiased dark">
+      <JsonLd
+        data={buildCollectionPageSchema({
+          title: TITLE,
+          description: DESCRIPTION,
+          path: '/artigos',
+        })}
+      />
+      <JsonLd
+        data={buildBreadcrumbSchema([
+          { name: 'Omni Sistemas', path: '/' },
+          { name: 'Artigos', path: '/artigos' },
+        ])}
+      />
+      <Header
+        links={NAV_LINKS_CONTENT}
+        cta={{ label: 'Agendar Diagnóstico', href: '/#contato', icon: 'assignment' }}
+        theme="dark"
+      />
       <main className="w-full py-space-xl pt-24">
         <div className="max-w-container mx-auto px-margin-mobile md:px-margin-tablet lg:px-margin">
           <nav aria-label="Breadcrumb" className="font-code-sm text-code-sm text-on-surface-variant mb-space-md">
@@ -83,6 +101,7 @@ export default function ArtigosIndexPage(): React.JSX.Element {
           )}
         </div>
       </main>
+      <Footer anchors={NAV_LINKS_CONTENT} theme="dark" />
     </div>
   )
 }

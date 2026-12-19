@@ -22,7 +22,7 @@ export function ServiceCard({ service }: ServiceCardProps): JSX.Element {
   const isHighlighted = service.isHighlighted
 
   return (
-    <div className={`p-space-lg md:p-space-xl rounded-2xl ${tierColors[service.tier]} flex flex-col justify-between hover:-translate-y-1 transition-all duration-200`}>
+    <div className={`p-space-lg md:p-space-xl rounded-2xl ${tierColors[service.tier]} flex flex-col justify-between hover:-translate-y-1 transition-[box-shadow,transform] duration-200`}>
       {isHighlighted && (
         <div className="absolute -top-3 left-6">
           <span className="skeuo-button-primary px-3 py-1 rounded-full text-white text-[10px] font-bold uppercase tracking-wider">

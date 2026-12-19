@@ -55,7 +55,7 @@ function DifferentialCard({ item, index }: { readonly item: Differential; readon
   return (
     <Reveal delayMs={index * 100} className="h-full">
       <article
-        className={`relative overflow-hidden h-full flex flex-col rounded-2xl p-space-lg md:p-space-xl transition-all duration-200 hover:-translate-y-1 ${
+        className={`relative overflow-hidden h-full flex flex-col rounded-2xl p-space-lg md:p-space-xl transition-[border-color,box-shadow,transform] duration-200 hover:-translate-y-1 ${
           sky ? 'skeuo-card-sky hover:border-sky-300' : 'skeuo-card-emerald hover:border-emerald-300'
         }`}
       >

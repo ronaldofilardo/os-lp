@@ -33,7 +33,7 @@ export function AuditShowcase(): React.JSX.Element {
               type="button"
               onClick={() => setStep(index)}
               aria-pressed={isActive}
-              className={`text-left p-space-sm md:p-space-md rounded-lg border transition-all duration-300 flex items-start gap-space-md ${stateClass}`}
+              className={`text-left p-space-sm md:p-space-md rounded-lg border transition-[border-color,background-color,box-shadow,transform] duration-300 flex items-start gap-space-md ${stateClass}`}
             >
               <span className={`w-8 h-8 shrink-0 rounded-full flex items-center justify-center font-code-sm text-code-sm font-bold ${isActive ? 'bg-primary-container text-on-primary-container' : 'bg-primary/15 text-primary'}`}>
                 {item.number}

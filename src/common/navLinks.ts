@@ -31,3 +31,13 @@ export const NAV_LINKS_OMNISAUDE: readonly NavLink[] = [
   { href: '/omni-saude/seguranca', label: 'Segurança' },
   { href: '/omni-saude/contato', label: 'Contato' },
 ] as const
+
+export const NAV_LINKS_CONTENT: readonly NavLink[] = [
+  { href: '/', label: 'Início' },
+  { href: '/#servicos', label: 'Soluções' },
+  { href: '/#projetos', label: 'Projetos' },
+  { href: '/metodologia', label: 'Metodologia' },
+  { href: '/artigos', label: 'Artigos' },
+  { href: '/conhecimento', label: 'Conhecimento' },
+  { href: '/#contato', label: 'Contato' },
+] as const

@@ -6,7 +6,10 @@ import remarkGfm from 'remark-gfm'
 import { SITE } from '@/config/site'
 import { getKnowledgeDocBySlug, getKnowledgeSlugs } from '@/lib/knowledge'
 import { JsonLd } from '@/common/JsonLd'
-import { buildBreadcrumbSchema, buildWebPageSchema } from '@/lib/schemas'
+import { Header } from '@/common/Header'
+import { Footer } from '@/common/Footer'
+import { NAV_LINKS_CONTENT } from '@/common/navLinks'
+import { buildBreadcrumbSchema, buildTechArticleSchema } from '@/lib/schemas'
 
 interface KnowledgePageProps {
   readonly params: Promise<{ readonly slug: string }>
@@ -60,7 +63,7 @@ export default async function KnowledgePage({ params }: KnowledgePageProps): Pro
   return (
     <div className="bg-background text-on-surface min-h-screen font-sans antialiased dark">
       <JsonLd
-        data={buildWebPageSchema({
+        data={buildTechArticleSchema({
           title: doc.title,
           description: doc.description,
           path: url,
@@ -72,6 +75,11 @@ export default async function KnowledgePage({ params }: KnowledgePageProps): Pro
           { name: 'Base de Conhecimento', path: '/conhecimento' },
           { name: doc.title, path: url },
         ])}
+      />
+      <Header
+        links={NAV_LINKS_CONTENT}
+        cta={{ label: 'Agendar Diagnóstico', href: '/#contato', icon: 'assignment' }}
+        theme="dark"
       />
       <main className="w-full py-space-xl pt-24">
         <div className="max-w-container mx-auto px-margin-mobile md:px-margin-tablet lg:px-margin">
@@ -107,6 +115,7 @@ export default async function KnowledgePage({ params }: KnowledgePageProps): Pro
           </article>
         </div>
       </main>
+      <Footer anchors={NAV_LINKS_CONTENT} theme="dark" />
     </div>
   )
 }
