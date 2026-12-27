@@ -3,7 +3,7 @@ import { SectionHeader } from './SectionHeader'
 
 export function RigorStrip(): JSX.Element {
   return (
-    <section className="w-full py-space-lg md:py-space-xl bg-slate-900" id="rigor">
+    <section className="w-full py-space-lg md:py-space-xl bg-[var(--color-surface-dark)]" id="rigor">
       <div className="max-w-container mx-auto px-margin-mobile md:px-margin-tablet lg:px-margin">
         <Reveal>
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-space-lg">
@@ -28,7 +28,7 @@ export function RigorStrip(): JSX.Element {
               </div>
               <a
                 href="/metodologia"
-                className="skeuo-button-primary inline-flex items-center justify-center gap-2 px-space-lg py-3 rounded-xl text-white font-semibold whitespace-nowrap"
+                className="skeuo-button-primary inline-flex items-center justify-center gap-2 px-space-md sm:px-space-lg py-3 rounded-xl text-white font-semibold text-center"
               >
                 <span>Conheça nossa metodologia técnica</span>
                 <span aria-hidden="true" translate="no" className="material-symbols-outlined text-[18px]">arrow_forward</span>

@@ -80,7 +80,7 @@ function FamilyCard(): React.JSX.Element {
 
 function ResultToast(): React.JSX.Element {
   return (
-    <div className="os-toast absolute -bottom-5 -right-2 sm:-right-6 skeuo-chip rounded-2xl px-4 py-3 flex items-center gap-3 shadow-lg">
+    <div className="os-toast absolute -bottom-4 sm:-bottom-5 right-2 sm:-right-6 max-w-[calc(100%-1rem)] skeuo-chip rounded-2xl px-4 py-3 flex items-center gap-3 shadow-lg">
       <span className="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center">
         <Icon name="science" className="text-[20px]" />
       </span>

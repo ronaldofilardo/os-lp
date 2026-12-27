@@ -66,7 +66,7 @@ export async function insertOmniSaudeLeadRecord(
     input.role?.trim() || null,
     resolvedVolume,
     input.message?.trim() || null,
-    input.lgpdConsent ?? true,
+    Boolean(input.lgpdConsent),
     'novo',
     meta.source || 'omni_saude_para_labs',
     meta.ipAddress || null,

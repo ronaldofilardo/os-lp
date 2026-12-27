@@ -9,8 +9,12 @@ export default {
       colors: tokens.colors,
       fontFamily: {
         display: ['var(--font-heading)', 'system-ui', '-apple-system', 'sans-serif'],
+        'headline-sm': ['var(--font-heading)', 'system-ui', '-apple-system', 'sans-serif'],
         sans: ['var(--font-body)', 'system-ui', '-apple-system', 'sans-serif'],
         mono: ['var(--font-jetbrains-mono)', 'JetBrains Mono', 'monospace'],
+        'code-sm': ['var(--font-jetbrains-mono)', 'JetBrains Mono', 'monospace'],
+        'code-md': ['var(--font-jetbrains-mono)', 'JetBrains Mono', 'monospace'],
+        'label-caps': ['var(--font-jetbrains-mono)', 'JetBrains Mono', 'monospace'],
       },
       fontSize: {
         'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.03em', fontWeight: '700' }],

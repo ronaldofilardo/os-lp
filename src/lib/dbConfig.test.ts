@@ -43,13 +43,13 @@ describe('resolveDatabaseConfig', () => {
     expect(config.ssl).toBe(false)
   })
 
-  it('enables SSL rejectUnauthorized: false when URL points to Neon', () => {
+  it('enables SSL with certificate verification when URL points to Neon', () => {
     setNodeEnv('production')
     process.env.DATABASE_URL =
       'postgresql://neondb_owner:secret@ep-round-smoke.aws.neon.tech/neondb?sslmode=require'
 
     const config = resolveDatabaseConfig()
     expect(config.connectionString).toContain('neon.tech')
-    expect(config.ssl).toEqual({ rejectUnauthorized: false })
+    expect(config.ssl).toEqual({ rejectUnauthorized: true })
   })
 })

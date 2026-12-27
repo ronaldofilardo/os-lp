@@ -35,14 +35,14 @@ export function HeroSection(): JSX.Element {
               <div className="flex flex-col gap-2 pt-space-xs">
                 <div className="flex flex-wrap items-center gap-space-md">
                   <a
-                    className="skeuo-button-primary inline-flex items-center gap-2 px-6 py-3.5 rounded-xl text-white font-semibold"
+                    className="skeuo-button-primary w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 sm:px-6 py-3.5 rounded-xl text-white font-semibold text-center"
                     href="#contato"
                   >
                     <span aria-hidden="true" translate="no" className="material-symbols-outlined text-[20px]">assignment</span>
                     <span>Agendar Diagnóstico de Viabilidade (Sem Custo)</span>
                   </a>
                   <a
-                    className="skeuo-button-ghost inline-flex items-center gap-2 px-6 py-3.5 rounded-xl text-[#0A192F] font-semibold"
+                    className="skeuo-button-ghost w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 sm:px-6 py-3.5 rounded-xl text-[#0A192F] font-semibold text-center"
                     href="#como-trabalhamos"
                   >
                     <span aria-hidden="true" translate="no" className="material-symbols-outlined text-[18px]">route</span>
@@ -58,15 +58,15 @@ export function HeroSection(): JSX.Element {
             </Rise>
             <Rise delayMs={400}>
               <div className="flex flex-wrap items-center gap-x-6 gap-y-2 pt-3 text-sm font-medium text-[#1A1A1A]">
-                <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
+                <span className="inline-flex items-center gap-1.5">
                   <span aria-hidden="true" translate="no" className="material-symbols-outlined text-[16px] text-emerald-600">verified</span>
                   30 anos de engenharia corporativa
                 </span>
-                <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
+                <span className="inline-flex items-center gap-1.5">
                   <span aria-hidden="true" translate="no" className="material-symbols-outlined text-[16px] text-sky-700">person_check</span>
                   Arquitetura Dedicada: Sem repasse para terceiros
                 </span>
-                <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
+                <span className="inline-flex items-center gap-1.5">
                   <span aria-hidden="true" translate="no" className="material-symbols-outlined text-[16px] text-sky-700">security</span>
                   Conformidade Nativa: LGPD e sigilo contratual
                 </span>

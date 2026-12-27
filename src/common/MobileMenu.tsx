@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import { SITE } from '@/config/site'
 import { NAV_LINKS, type NavLink } from './navLinks'
 import type { HeaderCta, HeaderTheme } from './Header'
 
@@ -34,7 +35,9 @@ export function MobileMenu({
   }, [isOpen])
 
   const close = (): void => setIsOpen(false)
-  const panelState = isOpen ? 'max-h-[80vh] opacity-100' : 'max-h-0 opacity-0 invisible'
+  const panelState = isOpen
+    ? 'max-h-[80dvh] overflow-y-auto opacity-100'
+    : 'max-h-0 overflow-hidden opacity-0 invisible'
 
   return (
     <div className="lg:hidden">
@@ -55,7 +58,7 @@ export function MobileMenu({
       <nav
         id="mobile-nav"
         aria-label="Navegação móvel"
-        className={`absolute left-0 right-0 top-full overflow-hidden border-b transition-[opacity,transform,max-height] duration-300 ${
+        className={`absolute left-0 right-0 top-full border-b transition-[opacity,transform] duration-200 ${
           light
             ? `bg-white border-slate-200 ${panelState}`
             : `bg-surface-container-lowest border-outline-variant/30 ${panelState}`
@@ -78,13 +81,27 @@ export function MobileMenu({
             </li>
           ))}
         </ul>
-        <div className="px-margin-mobile pb-space-md">
+        <div className="px-margin-mobile pb-space-md flex flex-col gap-space-xs">
+          <a
+            href={SITE.whatsapp.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={close}
+            className={
+              light
+                ? 'skeuo-button-ghost w-full inline-flex items-center justify-center gap-space-xs px-space-lg py-3 rounded-xl text-emerald-700 font-semibold'
+                : 'w-full inline-flex items-center justify-center gap-space-xs px-space-lg py-3 rounded bg-secondary-container text-on-secondary-container font-semibold'
+            }
+          >
+            <span aria-hidden="true" translate="no" className="material-symbols-outlined text-[18px]">chat</span>
+            <span>WhatsApp</span>
+          </a>
           <a
             href={cta.href}
             onClick={close}
             className={
               light
-                ? 'w-full inline-flex items-center justify-center gap-space-xs px-space-lg py-3 rounded bg-sky-600 text-white font-semibold'
+                ? 'skeuo-button-primary w-full inline-flex items-center justify-center gap-space-xs px-space-lg py-3 rounded-xl text-white font-semibold'
                 : 'w-full inline-flex items-center justify-center gap-space-xs px-space-lg py-3 rounded bg-primary-container text-on-primary-container font-semibold'
             }
           >

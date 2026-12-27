@@ -71,6 +71,7 @@ describe('POST /api/omni-saude/leads route handler', () => {
         role: 'Responsável Técnico',
         volume: '1.000 a 3.000',
         message: 'Gostaria de conhecer o painel de entrega de laudos.',
+        lgpdConsent: true,
       }),
       headers: {
         'Content-Type': 'application/json',

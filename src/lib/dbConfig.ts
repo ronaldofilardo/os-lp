@@ -17,7 +17,7 @@ export function resolveDatabaseConfig(): ResolvedDbConfig {
       testUrl.includes('neon.tech') || testUrl.includes('sslmode=require')
     return {
       connectionString: testUrl,
-      ssl: isTestSsl ? { rejectUnauthorized: false } : false,
+      ssl: isTestSsl ? { rejectUnauthorized: true } : false,
     }
   }
 
@@ -30,6 +30,6 @@ export function resolveDatabaseConfig(): ResolvedDbConfig {
 
   return {
     connectionString: defaultUrl,
-    ssl: requiresSsl ? { rejectUnauthorized: false } : false,
+    ssl: requiresSsl ? { rejectUnauthorized: true } : false,
   }
 }

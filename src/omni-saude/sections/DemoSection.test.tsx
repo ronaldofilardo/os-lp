@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from 'vitest'
-import { render, screen, fireEvent } from '@testing-library/react'
+import { render, screen, fireEvent, waitFor } from '@testing-library/react'
 import { DemoSection } from './DemoSection'
 import { SITE } from '@/config/site'
 
@@ -17,7 +17,7 @@ describe('DemoSection', () => {
     expect(container.querySelector('section')).toHaveAttribute('id', 'solicitar-demo')
   })
 
-  it('opens WhatsApp and dispatches lead to API on submit', () => {
+  it('dispatches lead with LGPD consent and opens WhatsApp after API succeeds', async () => {
     const open = vi.fn()
     const fetchMock = vi.fn().mockResolvedValue({ ok: true })
     Object.defineProperty(window, 'open', { value: open, writable: true, configurable: true })
@@ -26,9 +26,12 @@ describe('DemoSection', () => {
     render(<DemoSection />)
     fireEvent.change(screen.getByLabelText('Nome Completo'), { target: { value: 'João' } })
     fireEvent.change(screen.getByLabelText('E-mail Corporativo'), { target: { value: 'joao@lab.com.br' } })
+    fireEvent.change(screen.getByLabelText(/WhatsApp|Telefone/i), { target: { value: '(41) 99999-8888' } })
+    fireEvent.change(screen.getByLabelText(/Laboratório|Instituição|Empresa/i), { target: { value: 'Lab Vida' } })
+    fireEvent.click(screen.getByRole('checkbox'))
     fireEvent.click(screen.getByRole('button', { name: /Solicitar Demonstração/ }))
 
-    expect(open).toHaveBeenCalledTimes(1)
+    await waitFor(() => expect(open).toHaveBeenCalledTimes(1))
     const [url] = open.mock.calls[0] as [string]
     expect(url.startsWith(`${SITE.whatsapp.url}?text=`)).toBe(true)
     expect(decodeURIComponent(url)).toContain('João')
@@ -38,6 +41,7 @@ describe('DemoSection', () => {
       '/api/omni-saude/leads',
       expect.objectContaining({
         method: 'POST',
+        body: expect.stringContaining('"lgpdConsent":true'),
       })
     )
   })

@@ -20,15 +20,17 @@ export const omniSaudeLeadSchema = z
     volume: z.string().trim().max(50).optional(),
     monthlyVolume: z.string().trim().max(50).optional(),
     message: z.string().trim().max(2000).optional(),
-    lgpdConsent: z.boolean().optional().default(true),
+    lgpdConsent: z.literal(true, {
+      errorMap: () => ({ message: 'É necessário aceitar o tratamento de dados (LGPD) para enviar.' }),
+    }),
   })
   .refine(
     (data) => {
-      const contact = (data.whatsapp || data.phone || '').trim()
-      return contact.length >= 8
+      const digits = (data.whatsapp || data.phone || '').replace(/\D/g, '')
+      return digits.length >= 10
     },
     {
-      message: 'Telefone ou WhatsApp deve ter pelo menos 8 dígitos.',
+      message: 'Telefone ou WhatsApp deve conter DDD e pelo menos 10 dígitos.',
       path: ['phone'],
     }
   )
