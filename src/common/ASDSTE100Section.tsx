@@ -1,3 +1,4 @@
+import { AppIcon } from '@/common/icons'
 import { Reveal } from '@/motion/Reveal'
 import { SectionHeader } from './SectionHeader'
 
@@ -25,7 +26,7 @@ export function ASDSTE100Section(): JSX.Element {
               <div className="group relative h-full p-space-md md:p-space-lg rounded-lg bg-surface-container-low border border-outline-variant/60 flex flex-col hover:border-primary/50 hover:-translate-y-1 transition-[border-color,transform] duration-300">
                 <div className="flex items-center gap-space-sm mb-space-sm">
                   <span className="pop-icon w-10 h-10 rounded-full bg-primary/10 border border-primary/30 flex items-center justify-center text-primary group-hover:bg-primary/20 transition-colors">
-                    <span aria-hidden="true" translate="no" className="material-symbols-outlined text-[22px]">{card.icon}</span>
+                    <AppIcon name={card.icon} className="text-[22px]" />
                   </span>
                   <span className="font-code-sm text-code-sm text-primary font-semibold">{card.tag}</span>
                 </div>

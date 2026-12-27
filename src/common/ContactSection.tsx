@@ -1,3 +1,4 @@
+import { AppIcon } from '@/common/icons'
 import { ContactForm } from './ContactForm'
 import { SectionHeader } from './SectionHeader'
 import { SITE } from '@/config/site'
@@ -28,14 +29,14 @@ export function ContactSection(): React.JSX.Element {
             rel="noopener noreferrer"
             className="skeuo-button-emerald inline-flex items-center gap-space-xs px-space-lg py-3 rounded-xl text-white text-sm font-semibold w-fit"
           >
-            <span aria-hidden="true" translate="no" className="material-symbols-outlined text-[18px]">chat</span>
+            <AppIcon name="chat" className="text-[18px]" />
             <span>WhatsApp {SITE.whatsapp.display}</span>
           </a>
           <a
             href={`mailto:${SITE.email}`}
             className="skeuo-button-ghost inline-flex items-center gap-space-xs px-space-lg py-3 rounded-xl text-slate-700 text-sm font-semibold w-fit"
           >
-            <span aria-hidden="true" translate="no" className="material-symbols-outlined text-[18px] text-sky-600">mail</span>
+            <AppIcon name="mail" className="text-[18px] text-sky-600" />
             <span>E-mail: {SITE.email}</span>
           </a>
         </div>
@@ -56,7 +57,7 @@ export function ContactSection(): React.JSX.Element {
             <ul className="flex flex-col gap-space-sm list-none m-0 p-0">
               {trustPoints.map((point) => (
                 <li key={point.text} className="flex items-start gap-space-sm text-sm text-slate-600">
-                  <span aria-hidden="true" translate="no" className="material-symbols-outlined text-emerald-600 text-[18px] mt-0.5">{point.icon}</span>
+                  <AppIcon name={point.icon} className="text-emerald-600 text-[18px] mt-0.5" />
                   <span>{point.text}</span>
                 </li>
               ))}

@@ -68,28 +68,32 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
-  colorScheme: 'light',
-  themeColor: '#f8fafc',
+  colorScheme: 'light dark',
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#f8fafc' },
+    { media: '(prefers-color-scheme: dark)', color: '#071a2d' },
+  ],
 }
+
+const THEME_INIT_SCRIPT = `(function(){try{var k='omni-theme';var p=localStorage.getItem(k);var d=p==='dark'||((!p||p==='system')&&window.matchMedia('(prefers-color-scheme: dark)').matches);var r=document.documentElement;r.classList.toggle('dark',d);r.classList.toggle('light',!d);r.style.colorScheme=d?'dark':'light';}catch(e){}})();`
 
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>): React.JSX.Element {
   return (
-    <html lang={SITE.lang} className={`light ${manrope.variable} ${sourceSans.variable} ${jetbrainsMono.variable}`}>
+    <html
+      lang={SITE.lang}
+      suppressHydrationWarning
+      className={`${manrope.variable} ${sourceSans.variable} ${jetbrainsMono.variable}`}
+    >
       <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
         <noscript>
           <style>{'.reveal{opacity:1;transform:none}'}</style>
         </noscript>
         <link rel="describedby" href="/llms.txt" />
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&icon_names=add,airplanemode_active,alt_route,architecture,arrow_back,arrow_forward,arrow_outward,article,assignment,autorenew,badge,bolt,business,cable,call,cancel,chat,check,check_circle,close,code,compare_arrows,content_copy,credit_card,database,delete,description,domain,download,draw,edit,edit_off,expand_more,fact_check,folder,folder_off,forum,gavel,group,groups,handshake,health_and_safety,hearing,history,history_toggle_off,home,hub,hub_off,info,inventory_2,layers,link_off,location_city,location_on,lock,mail,menu,notifications,open_in_new,pause,person,person_add,person_check,play_arrow,public,query_stats,rocket_launch,route,rule,schedule,science,search_check,security,shield_lock,spellcheck,summarize,support_agent,swap_horiz,sync,terminal,timer,troubleshoot,verified,verified_user&display=swap"
-          rel="stylesheet"
-        />
       </head>
-      <body className="bg-[#f8fafc] text-slate-900 font-sans text-body-md flex flex-col min-h-screen antialiased">
+      <body className="bg-[#f8fafc] text-slate-900 dark:bg-[#071a2d] dark:text-slate-100 font-sans text-body-md flex flex-col min-h-screen antialiased">
         <JsonLd data={buildOrganizationSchema()} />
         <JsonLd data={buildWebSiteSchema()} />
         {children}

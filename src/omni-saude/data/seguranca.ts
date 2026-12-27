@@ -1,7 +1,9 @@
+import type { IconName } from '@/common/icons'
+
 export interface ArchitectureCard {
   readonly title: string
   readonly description: string
-  readonly icon: string
+  readonly icon: IconName
   readonly tone: 'sky' | 'emerald' | 'primary'
   readonly bullets: readonly string[]
 }

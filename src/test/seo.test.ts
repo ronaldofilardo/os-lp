@@ -202,35 +202,32 @@ describe('navigation anchors', () => {
 })
 
 describe('P1 — icon hygiene for search crawlers', () => {
-  function iconSpans(): { file: string; tag: string }[] {
-    const found: { file: string; tag: string }[] = []
-    const roots = [path.join(ROOT, 'src')]
-    for (const rootDir of roots) {
+  it('uses lucide-react AppIcon with zero Material Symbols or Google Fonts links', () => {
+    const layout = fs.readFileSync(path.join(ROOT, 'app/layout.tsx'), 'utf8')
+    const appIcon = fs.readFileSync(path.join(ROOT, 'src/common/icons/AppIcon.tsx'), 'utf8')
+
+    expect(layout).not.toContain('fonts.googleapis.com')
+    expect(layout).not.toContain('fonts.gstatic.com')
+    expect(layout).not.toContain('Material+Symbols+Outlined')
+    expect(appIcon).toContain('aria-hidden="true"')
+
+    const found: string[] = []
+    for (const rootDir of [path.join(ROOT, 'app'), path.join(ROOT, 'src')]) {
       const stack = [rootDir]
       while (stack.length > 0) {
         const dir = stack.pop() as string
         for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
           const full = path.join(dir, entry.name)
           if (entry.isDirectory()) stack.push(full)
-          else if (entry.name.endsWith('.tsx') && !entry.name.endsWith('.test.tsx')) {
-            const source = fs.readFileSync(full, 'utf8')
-            for (const match of source.matchAll(/<span\s[^>]*material-symbols-outlined[^>]*>/g)) {
-              found.push({ file: path.relative(ROOT, full), tag: match[0] })
+          else if ((entry.name.endsWith('.tsx') || entry.name.endsWith('.css')) && !entry.name.endsWith('.test.tsx')) {
+            if (fs.readFileSync(full, 'utf8').includes('material-symbols-outlined')) {
+              found.push(path.relative(ROOT, full))
             }
           }
         }
       }
     }
-    return found
-  }
-
-  it('every Material Symbols span is hidden from assistive tech and translators', () => {
-    const spans = iconSpans()
-    expect(spans.length).toBeGreaterThan(0)
-    for (const { file, tag } of spans) {
-      expect(tag.includes('aria-hidden="true"'), `${file}: ${tag}`).toBe(true)
-      expect(tag.includes('translate="no"'), `${file}: ${tag}`).toBe(true)
-    }
+    expect(found).toEqual([])
   })
 })
 

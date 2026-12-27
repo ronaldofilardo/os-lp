@@ -1,9 +1,10 @@
+import { AppIcon, type IconName } from '@/common/icons'
 import { Reveal } from '@/motion/Reveal'
 import { SectionHeader } from './SectionHeader'
 import { ApiFlowBackdrop, ListeningBackdrop, SecurityBackdrop } from './DifferentialBackdrops'
 
 interface Differential {
-  readonly icon: string
+  readonly icon: IconName
   readonly eyebrow: string
   readonly title: string
   readonly body: string
@@ -66,9 +67,9 @@ function DifferentialCard({ item, index }: { readonly item: Differential; readon
               sky ? 'text-sky-600' : 'text-emerald-700'
             }`}
           >
-            <span aria-hidden="true" translate="no" className="material-symbols-outlined text-[24px]">{item.icon}</span>
+            <AppIcon name={item.icon} className="text-[24px]" />
           </span>
-          <span className={`text-xs font-bold uppercase tracking-wider ${sky ? 'text-sky-700' : 'text-emerald-800'}`}>
+          <span className={`text-xs font-bold uppercase tracking-wider ${sky ? 'text-sky-700 dark:text-sky-300' : 'text-emerald-800 dark:text-emerald-300'}`}>
             {item.eyebrow}
           </span>
         </div>
@@ -77,14 +78,12 @@ function DifferentialCard({ item, index }: { readonly item: Differential; readon
         <ul className="relative flex flex-col gap-2 mb-space-md list-none m-0 p-0">
           {item.bullets.map((bullet) => (
             <li key={bullet} className="flex items-start gap-2 text-sm text-slate-700">
-              <span aria-hidden="true" translate="no" className={`material-symbols-outlined text-[16px] mt-0.5 ${sky ? 'text-sky-500' : 'text-emerald-600'}`}>
-                check_circle
-              </span>
+              <AppIcon name="check_circle" className={`text-[16px] mt-0.5 ${sky ? 'text-sky-500' : 'text-emerald-600'}`} />
               <span>{bullet}</span>
             </li>
           ))}
         </ul>
-        <p className={`relative mt-auto text-sm font-medium border-t pt-space-sm ${sky ? 'text-sky-800 border-sky-100' : 'text-emerald-800 border-emerald-100'}`}>
+        <p className={`relative mt-auto text-sm font-medium border-t pt-space-sm ${sky ? 'text-sky-800 dark:text-sky-200 border-sky-100 dark:border-sky-400/25' : 'text-emerald-800 dark:text-emerald-200 border-emerald-100 dark:border-emerald-400/25'}`}>
           “{item.message}”
         </p>
       </article>

@@ -1,3 +1,4 @@
+import { AppIcon } from '@/common/icons'
 import type { Metadata } from 'next'
 import { Header, Footer } from '@/common'
 import { SITE } from '@/config/site'
@@ -23,7 +24,7 @@ export default function NotFound(): React.JSX.Element {
       <main className="flex-1 flex items-center justify-center py-20 px-4 sm:px-6">
         <div className="max-w-2xl w-full text-center flex flex-col items-center">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-xs font-semibold mb-6">
-            <span aria-hidden="true" translate="no" className="material-symbols-outlined text-[16px]">info</span>
+            <AppIcon name="info" className="text-[16px]" />
             <span>Erro 404 • Página não encontrada</span>
           </div>
           <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#0A192F] mb-4">
@@ -39,7 +40,7 @@ export default function NotFound(): React.JSX.Element {
                 href={item.href}
                 className="skeuo-button-ghost inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-slate-800 text-sm font-medium hover:border-sky-300"
               >
-                <span aria-hidden="true" translate="no" className="material-symbols-outlined text-[18px] text-sky-700">{item.icon}</span>
+                <AppIcon name={item.icon} className="text-[18px] text-sky-700" />
                 <span>{item.label}</span>
               </a>
             ))}
@@ -50,7 +51,7 @@ export default function NotFound(): React.JSX.Element {
             rel="noopener noreferrer"
             className="skeuo-button-emerald inline-flex items-center gap-2 px-6 py-3.5 rounded-xl text-white font-semibold text-sm shadow-md"
           >
-            <span aria-hidden="true" translate="no" className="material-symbols-outlined text-[20px]">chat</span>
+            <AppIcon name="chat" className="text-[20px]" />
             <span>Falar com o Arquiteto no WhatsApp ({SITE.whatsapp.display})</span>
           </a>
         </div>

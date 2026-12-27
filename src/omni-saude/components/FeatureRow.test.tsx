@@ -33,10 +33,10 @@ describe('FeatureRow', () => {
   })
 
   it('renders the icon tile with hygiene when there is no image', () => {
-    render(<FeatureRow title="Título" icon="schedule" />)
-    const icon = screen.getByText('schedule')
-    expect(icon).toHaveAttribute('aria-hidden', 'true')
-    expect(icon).toHaveAttribute('translate', 'no')
+    const { container } = render(<FeatureRow title="Título" icon="schedule" />)
+    const icon = container.querySelector('svg[aria-hidden="true"]')
+    expect(icon).toBeInTheDocument()
+    expect(icon).toHaveAttribute('stroke-width', '1.75')
   })
 
   it('renders bullets, the badge, children and the CTA link', () => {

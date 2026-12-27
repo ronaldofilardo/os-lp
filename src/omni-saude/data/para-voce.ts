@@ -1,9 +1,10 @@
+import type { IconName } from '@/common/icons'
 import { OMNISAUDE_APP_LOGIN } from './navigation'
 
 export interface BenefitCard {
   readonly title: string
   readonly description: string
-  readonly icon: string
+  readonly icon: IconName
   readonly tone: 'sky' | 'emerald' | 'primary'
 }
 

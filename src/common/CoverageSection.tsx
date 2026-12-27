@@ -1,8 +1,9 @@
+import { AppIcon, type IconName } from '@/common/icons'
 import { SectionHeader } from './SectionHeader'
 import { SITE } from '@/config/site'
 
 interface CoveragePoint {
-  readonly icon: string
+  readonly icon: IconName
   readonly title: string
   readonly description: string
   readonly tag: string
@@ -48,10 +49,8 @@ export function CoverageSection(): React.JSX.Element {
               className="skeuo-card flex flex-col p-space-md lg:p-space-lg rounded-2xl border border-slate-200/80 hover:border-sky-300 transition-colors"
             >
               <div className="flex items-center justify-between mb-space-sm">
-                <div className="w-10 h-10 rounded-xl bg-sky-50 flex items-center justify-center text-sky-700">
-                  <span aria-hidden="true" translate="no" className="material-symbols-outlined text-[22px]">
-                    {point.icon}
-                  </span>
+                <div className="w-10 h-10 rounded-xl bg-sky-50 dark:bg-sky-500/15 flex items-center justify-center text-sky-700 dark:text-sky-300">
+                  <AppIcon name={point.icon} className="text-[22px]" />
                 </div>
                 <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-500 bg-slate-100 px-2.5 py-1 rounded-full">
                   {point.tag}
@@ -66,11 +65,9 @@ export function CoverageSection(): React.JSX.Element {
             </div>
           ))}
         </div>
-        <div className="flex flex-wrap items-center justify-between gap-4 p-space-md rounded-2xl bg-sky-50/70 border border-sky-100">
+        <div className="flex flex-wrap items-center justify-between gap-4 p-space-md rounded-2xl bg-sky-50/70 dark:bg-sky-500/10 border border-sky-100 dark:border-sky-400/25">
           <div className="flex items-center gap-3">
-            <span aria-hidden="true" translate="no" className="material-symbols-outlined text-sky-700 text-[24px]">
-              handshake
-            </span>
+            <AppIcon name="handshake" className="text-sky-700 text-[24px]" />
             <p className="text-sm font-medium text-slate-800">
               Precisa de um diagnóstico presencial na sede da sua operação?
             </p>
@@ -82,9 +79,7 @@ export function CoverageSection(): React.JSX.Element {
             className="skeuo-button-primary inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-white font-semibold text-xs tracking-wide"
           >
             <span>Conversar sobre Visita Técnica</span>
-            <span aria-hidden="true" translate="no" className="material-symbols-outlined text-[16px]">
-              arrow_forward
-            </span>
+            <AppIcon name="arrow_forward" className="text-[16px]" />
           </a>
         </div>
       </div>

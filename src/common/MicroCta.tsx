@@ -1,3 +1,4 @@
+import { AppIcon } from '@/common/icons'
 import { SITE } from '@/config/site'
 import type { HeaderTheme } from './Header'
 
@@ -40,7 +41,7 @@ export function MicroCta({
                   : 'inline-flex items-center gap-space-xs px-space-md py-2 rounded-xl bg-secondary-container text-on-secondary-container font-headline-sm text-body-sm font-semibold hover:bg-secondary transition-colors'
               }
             >
-              <span aria-hidden="true" translate="no" className="material-symbols-outlined text-[16px]">chat</span>
+              <AppIcon name="chat" className="text-[16px]" />
               <span>WhatsApp {SITE.whatsapp.display}</span>
             </a>
             <a

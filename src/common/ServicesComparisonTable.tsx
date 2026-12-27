@@ -1,3 +1,4 @@
+import { AppIcon } from '@/common/icons'
 import { getAllServicesDTO } from '@/utils/adapter'
 
 const COMPARISON_ROWS = [
@@ -27,7 +28,7 @@ export function ServicesComparisonTable(): React.JSX.Element {
   return (
     <div className="bg-white mt-space-lg rounded-2xl overflow-hidden border border-slate-200 shadow-md">
       <div className="px-space-md py-4 bg-gradient-to-r from-sky-700 via-sky-600 to-sky-500 flex items-center gap-2.5">
-        <span aria-hidden="true" translate="no" className="material-symbols-outlined text-white text-[24px]">compare_arrows</span>
+        <AppIcon name="compare_arrows" className="text-white text-[24px]" />
         <span className="text-lg font-bold text-white tracking-tight">Comparativo de Serviços</span>
       </div>
       <p className="md:hidden px-space-md pt-2 text-sm font-medium text-sky-700">Deslize para comparar →</p>
@@ -57,19 +58,19 @@ export function ServicesComparisonTable(): React.JSX.Element {
               ))}
             </tr>
           </thead>
-          <tbody className="text-sm divide-y divide-slate-100">
+          <tbody className="text-sm divide-y divide-slate-100 dark:divide-outline-variant/40">
             {COMPARISON_ROWS.map((row) => (
-              <tr key={row.label} className="odd:bg-white even:bg-slate-50/70 hover:bg-sky-50/60 transition-colors">
+              <tr key={row.label} className="odd:bg-white even:bg-slate-50/70 hover:bg-sky-50/60 dark:odd:bg-[#09223b] dark:even:bg-[#071a2d] dark:hover:bg-[#0f3d67]/60 transition-colors">
                 <th
                   scope="row"
-                  className="sticky left-0 bg-sky-50/90 py-3.5 px-space-md text-slate-900 font-semibold text-left border-r border-slate-200 text-sm"
+                  className="sticky left-0 bg-sky-50/90 dark:bg-[#0a2a47] py-3.5 px-space-md text-slate-900 dark:text-slate-100 font-semibold text-left border-r border-slate-200 dark:border-outline-variant/40 text-sm"
                 >
                   {row.label}
                 </th>
                 {row.values.map((value, i) => (
-                  <td key={value} className="py-3.5 px-space-md text-slate-900 font-normal">
+                  <td key={value} className="py-3.5 px-space-md text-slate-900 dark:text-slate-200 font-normal">
                     <span className="flex items-start gap-2">
-                      <span aria-hidden="true" translate="no" className={`material-symbols-outlined text-[18px] mt-0.5 shrink-0 ${COLUMN_ACCENTS[i % COLUMN_ACCENTS.length]?.icon ?? ''}`}>check_circle</span>
+                      <AppIcon name="check_circle" className={`text-[18px] mt-0.5 shrink-0 ${COLUMN_ACCENTS[i % COLUMN_ACCENTS.length]?.icon ?? ''}`} />
                       <span>{value}</span>
                     </span>
                   </td>

@@ -19,12 +19,12 @@ describe('CalloutBand', () => {
   })
 
   it('links the optional CTA and keeps icon hygiene', () => {
-    render(
+    const { container } = render(
       <CalloutBand title="Título" icon="lock" cta={{ label: 'Ver detalhes de segurança', href: '/omni-saude/seguranca' }} />
     )
     expect(screen.getByRole('link', { name: /Ver detalhes/ })).toHaveAttribute('href', '/omni-saude/seguranca')
-    const icon = screen.getByText('lock')
-    expect(icon).toHaveAttribute('aria-hidden', 'true')
-    expect(icon).toHaveAttribute('translate', 'no')
+    const icon = container.querySelector('svg[aria-hidden="true"]')
+    expect(icon).toBeInTheDocument()
+    expect(icon).toHaveAttribute('stroke-width', '1.75')
   })
 })

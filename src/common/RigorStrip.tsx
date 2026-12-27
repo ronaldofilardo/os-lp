@@ -1,3 +1,4 @@
+import { AppIcon } from '@/common/icons'
 import { Reveal } from '@/motion/Reveal'
 import { SectionHeader } from './SectionHeader'
 
@@ -31,7 +32,7 @@ export function RigorStrip(): JSX.Element {
                 className="skeuo-button-primary inline-flex items-center justify-center gap-2 px-space-md sm:px-space-lg py-3 rounded-xl text-white font-semibold text-center"
               >
                 <span>Conheça nossa metodologia técnica</span>
-                <span aria-hidden="true" translate="no" className="material-symbols-outlined text-[18px]">arrow_forward</span>
+                <AppIcon name="arrow_forward" className="text-[18px]" />
               </a>
             </div>
           </div>

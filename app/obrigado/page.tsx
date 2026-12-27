@@ -1,3 +1,4 @@
+import { AppIcon } from '@/common/icons'
 import type { Metadata } from 'next'
 import { Header, Footer } from '@/common'
 import { SITE } from '@/config/site'
@@ -19,9 +20,7 @@ export default function ThankYouPage(): React.JSX.Element {
       <main className="flex-1 flex items-center justify-center py-16 px-4 sm:px-6">
         <div className="max-w-2xl w-full flex flex-col items-center skeuo-card p-8 sm:p-10 rounded-3xl bg-white border border-slate-200 shadow-xl">
           <div className="w-16 h-16 rounded-full bg-emerald-100 flex items-center justify-center mb-5">
-            <span aria-hidden="true" translate="no" className="material-symbols-outlined text-emerald-600 text-[36px]">
-              verified
-            </span>
+            <AppIcon name="verified" className="text-emerald-600 text-[36px]" />
           </div>
 
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-50 border border-emerald-200/60 text-emerald-800 text-xs font-semibold mb-4">
@@ -42,9 +41,7 @@ export default function ThankYouPage(): React.JSX.Element {
           {/* Card de Acolhimento Consultivo & Ação WhatsApp */}
           <div className="w-full p-5 sm:p-6 rounded-2xl bg-gradient-to-br from-emerald-50/80 via-white to-sky-50/80 border border-emerald-200/80 shadow-sm mb-6 flex flex-col gap-3">
             <div className="flex items-center gap-2.5 text-emerald-900 font-bold text-sm sm:text-base">
-              <span aria-hidden="true" translate="no" className="material-symbols-outlined text-emerald-600 text-[22px]">
-                support_agent
-              </span>
+              <AppIcon name="support_agent" className="text-emerald-600 text-[22px]" />
               <span>Acolhimento Consultivo Imediato</span>
             </div>
             <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
@@ -56,7 +53,7 @@ export default function ThankYouPage(): React.JSX.Element {
               rel="noopener noreferrer"
               className="skeuo-button-emerald inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl text-white font-semibold text-sm shadow-md mt-1 hover:brightness-105 transition-[filter,transform,box-shadow]"
             >
-              <span aria-hidden="true" translate="no" className="material-symbols-outlined text-[20px]">chat</span>
+              <AppIcon name="chat" className="text-[20px]" />
               <span>Confirmar Recebimento com o Arquiteto no WhatsApp</span>
             </a>
             <span className="text-[11px] text-slate-500 text-center">
@@ -67,7 +64,7 @@ export default function ThankYouPage(): React.JSX.Element {
           {/* O que acontece agora */}
           <div className="p-4 sm:p-5 rounded-xl bg-slate-50 border border-slate-200 text-left text-xs sm:text-sm text-slate-600 mb-8 w-full flex flex-col gap-2.5">
             <div className="flex items-center gap-2 text-slate-800 font-semibold text-sm">
-              <span aria-hidden="true" translate="no" className="material-symbols-outlined text-[18px] text-sky-700">schedule</span>
+              <AppIcon name="schedule" className="text-[18px] text-sky-700" />
               <span>Próximas etapas do seu diagnóstico:</span>
             </div>
             <p className="pl-6 relative before:content-['1.'] before:absolute before:left-0 before:font-bold before:text-sky-700">
@@ -86,7 +83,7 @@ export default function ThankYouPage(): React.JSX.Element {
               href="/"
               className="skeuo-button-ghost flex-1 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl text-slate-700 font-semibold text-sm"
             >
-              <span aria-hidden="true" translate="no" className="material-symbols-outlined text-[18px]">arrow_back</span>
+              <AppIcon name="arrow_back" className="text-[18px]" />
               <span>Voltar à Página Principal</span>
             </a>
           </div>

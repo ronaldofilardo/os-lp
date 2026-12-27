@@ -18,11 +18,11 @@ describe('PageHero', () => {
   })
 
   it('renders the check list with icon hygiene', () => {
-    render(<PageHero title="Título" checks={['Histórico unificado para toda a sua família']} />)
+    const { container } = render(<PageHero title="Título" checks={['Histórico unificado para toda a sua família']} />)
     expect(screen.getByText('Histórico unificado para toda a sua família')).toBeInTheDocument()
-    const icon = screen.getByText('check_circle')
-    expect(icon).toHaveAttribute('aria-hidden', 'true')
-    expect(icon).toHaveAttribute('translate', 'no')
+    const icon = container.querySelector('svg[aria-hidden="true"]')
+    expect(icon).toBeInTheDocument()
+    expect(icon).toHaveAttribute('stroke-width', '1.75')
   })
 
   it('links the primary and secondary CTAs', () => {

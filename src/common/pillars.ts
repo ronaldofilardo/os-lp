@@ -1,6 +1,8 @@
+import type { IconName } from '@/common/icons'
+
 export interface PillarItem {
   readonly number: string
-  readonly icon: string
+  readonly icon: IconName
   readonly title: string
   readonly description: string
   readonly rule: string

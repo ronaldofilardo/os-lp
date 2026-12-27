@@ -1,3 +1,4 @@
+import { AppIcon } from '@/common/icons'
 import { SITE } from '@/config/site'
 import { CADASTRO_BUSINESS_FIELDS, CADASTRO_CHOICES, type FormField } from '@/omni-saude/data/cadastro'
 
@@ -45,13 +46,13 @@ export function ChoiceButton({
   return (
     <button type="button" onClick={onPick} className="skeuo-card h-full rounded-2xl p-6 text-left flex flex-col gap-space-sm hover:-translate-y-1 transition-transform">
       <span className="w-12 h-12 rounded-2xl bg-gradient-to-br from-sky-100 to-emerald-100 border border-sky-200 flex items-center justify-center text-sky-700">
-        <span aria-hidden="true" translate="no" className="material-symbols-outlined text-[24px]">{choice.icon}</span>
+        <AppIcon name={choice.icon} className="text-[24px]" />
       </span>
       <span className="font-headline-sm text-headline-sm text-slate-900">{choice.title}</span>
       <span className="text-body-md text-slate-600 leading-relaxed">{choice.description}</span>
       <span className="mt-auto pt-space-xs font-semibold text-emerald-700 text-sm inline-flex items-center gap-1">
         {choice.ctaLabel}
-        <span aria-hidden="true" translate="no" className="material-symbols-outlined text-[16px]">arrow_forward</span>
+        <AppIcon name="arrow_forward" className="text-[16px]" />
       </span>
     </button>
   )

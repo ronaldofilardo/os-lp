@@ -1,7 +1,9 @@
+import type { IconName } from '@/common/icons'
+
 export interface ProblemCard {
   readonly title: string
   readonly description: string
-  readonly icon: string
+  readonly icon: IconName
 }
 
 export interface StepCard {

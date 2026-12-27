@@ -10,10 +10,10 @@ describe('InfoCard', () => {
   })
 
   it('keeps the icon accessible hygiene', () => {
-    render(<InfoCard icon="schedule" title="Título" />)
-    const icon = screen.getByText('schedule')
-    expect(icon).toHaveAttribute('aria-hidden', 'true')
-    expect(icon).toHaveAttribute('translate', 'no')
+    const { container } = render(<InfoCard icon="schedule" title="Título" />)
+    const icon = container.querySelector('svg[aria-hidden="true"]')
+    expect(icon).toBeInTheDocument()
+    expect(icon).toHaveAttribute('stroke-width', '1.75')
   })
 
   it('lists every bullet with a check mark', () => {
@@ -26,13 +26,14 @@ describe('InfoCard', () => {
 
   it('applies the tone palette to the icon tile', () => {
     const { container } = render(<InfoCard icon="lock" tone="emerald" title="Segurança" />)
-    expect(container.querySelector('.bg-emerald-100')).toBeInTheDocument()
-    expect(screen.getByText('lock').parentElement).toHaveClass('bg-emerald-100')
+    const tile = container.querySelector('.bg-emerald-100')
+    expect(tile).toBeInTheDocument()
+    expect(tile?.querySelector('svg[aria-hidden="true"]')).toBeInTheDocument()
   })
 
   it('renders children as the extra action area', () => {
     render(
-      <InfoCard icon="link" title="Com link">
+      <InfoCard icon="cable" title="Com link">
         <a href="/omni-saude/seguranca">Ver segurança</a>
       </InfoCard>
     )

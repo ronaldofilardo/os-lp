@@ -51,12 +51,12 @@ describe('AudienceSplit', () => {
   })
 
   it('renders tags, bullets and icon hygiene', () => {
-    render(<AudienceSplit cards={CARDS} />)
+    const { container } = render(<AudienceSplit cards={CARDS} />)
     expect(screen.getByText('Para Pessoas & Famílias')).toBeInTheDocument()
     expect(screen.getByText('Alertas automáticos')).toBeInTheDocument()
-    const icon = screen.getByText('group')
-    expect(icon).toHaveAttribute('aria-hidden', 'true')
-    expect(icon).toHaveAttribute('translate', 'no')
+    const icon = container.querySelector('svg[aria-hidden="true"]')
+    expect(icon).toBeInTheDocument()
+    expect(icon).toHaveAttribute('stroke-width', '1.75')
   })
 
   it('omits the section header when no title is given', () => {

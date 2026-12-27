@@ -1,4 +1,5 @@
 'use client'
+import { AppIcon } from '@/common/icons'
 
 import { useState, type FormEvent } from 'react'
 import { SITE } from '@/config/site'
@@ -166,7 +167,7 @@ export function DemoSection(): React.JSX.Element {
                 className="skeuo-button-emerald inline-flex items-center justify-center gap-space-xs px-6 py-3 rounded-xl text-white text-sm font-semibold disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 <span>{isSubmitting ? 'Enviando...' : LABS_DEMO_SECTION.submitLabel}</span>
-                <span aria-hidden="true" translate="no" className="material-symbols-outlined text-[18px]">chat</span>
+                <AppIcon name="chat" className="text-[18px]" />
               </button>
               <p className="text-body-sm text-slate-500">Abrimos o WhatsApp da equipe com suas respostas já preenchidas.</p>
             </div>

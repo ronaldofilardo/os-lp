@@ -1,4 +1,5 @@
 'use client'
+import { AppIcon } from '@/common/icons'
 
 import { useEffect, useState } from 'react'
 import { SITE } from '@/config/site'
@@ -53,7 +54,7 @@ export function MobileMenu({
             : 'w-10 h-10 flex items-center justify-center rounded border border-outline-variant/50 text-on-surface active:bg-surface-container-high'
         }
       >
-        <span aria-hidden="true" translate="no" className="material-symbols-outlined">{isOpen ? 'close' : 'menu'}</span>
+        <AppIcon name={isOpen ? 'close' : 'menu'} />
       </button>
       <nav
         id="mobile-nav"
@@ -93,7 +94,7 @@ export function MobileMenu({
                 : 'w-full inline-flex items-center justify-center gap-space-xs px-space-lg py-3 rounded bg-secondary-container text-on-secondary-container font-semibold'
             }
           >
-            <span aria-hidden="true" translate="no" className="material-symbols-outlined text-[18px]">chat</span>
+            <AppIcon name="chat" className="text-[18px]" />
             <span>WhatsApp</span>
           </a>
           <a
@@ -105,7 +106,7 @@ export function MobileMenu({
                 : 'w-full inline-flex items-center justify-center gap-space-xs px-space-lg py-3 rounded bg-primary-container text-on-primary-container font-semibold'
             }
           >
-            <span aria-hidden="true" translate="no" className="material-symbols-outlined text-[18px]">{cta.icon}</span>
+            <AppIcon name={cta.icon} className="text-[18px]" />
             <span>{cta.label}</span>
           </a>
         </div>

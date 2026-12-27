@@ -1,3 +1,4 @@
+import { AppIcon } from '@/common/icons'
 export function CodeComparison(): JSX.Element {
   return (
     <section className="w-full py-space-lg md:py-space-xl bg-surface-container-lowest/50 border-t border-outline-variant/30" id="comparacao">
@@ -21,7 +22,7 @@ export function CodeComparison(): JSX.Element {
             <div>
               <div className="px-space-md py-2.5 bg-error-container/10 border-b border-error/30 flex items-center justify-between">
                 <div className="flex items-center gap-space-xs text-error font-code-sm text-code-sm font-semibold">
-                  <span aria-hidden="true" translate="no" className="material-symbols-outlined text-[16px]">cancel</span>
+                  <AppIcon name="cancel" className="text-[16px]" />
                   <span>Código de IA sem supervisão</span>
                 </div>
                 <span className="font-code-sm text-code-sm text-error/80">UserDashboard.tsx</span>
@@ -65,7 +66,7 @@ export default function UserDashboard() {
             <div>
               <div className="px-space-md py-2.5 bg-secondary-container/10 border-b border-secondary/30 flex items-center justify-between">
                 <div className="flex items-center gap-space-xs text-secondary font-code-sm text-code-sm font-semibold">
-                  <span aria-hidden="true" translate="no" className="material-symbols-outlined text-[16px]">check_circle</span>
+                  <AppIcon name="check_circle" className="text-[16px]" />
                   <span>Código Omni Sistemas</span>
                 </div>
                 <span className="font-code-sm text-code-sm text-secondary/80">UserDashboard.view.tsx</span>

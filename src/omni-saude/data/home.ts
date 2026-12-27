@@ -1,3 +1,4 @@
+import type { IconName } from '@/common/icons'
 import { OMNISAUDE_APP_LOGIN } from './navigation'
 
 export interface AudienceCard {
@@ -7,7 +8,7 @@ export interface AudienceCard {
   readonly bullets: readonly string[]
   readonly ctaLabel: string
   readonly ctaHref: string
-  readonly icon: string
+  readonly icon: IconName
   readonly tone: 'emerald' | 'sky'
 }
 

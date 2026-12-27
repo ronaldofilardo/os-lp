@@ -1,11 +1,13 @@
+import { AppIcon, type IconName } from '@/common/icons'
 import { MobileMenu } from './MobileMenu'
+import { ThemeToggle } from './ThemeToggle'
 import { NAV_LINKS, type NavLink } from './navLinks'
 import { SITE } from '@/config/site'
 
 export interface HeaderCta {
   readonly label: string
   readonly href: string
-  readonly icon: string
+  readonly icon: IconName
 }
 
 export type HeaderTheme = 'dark' | 'light'
@@ -32,25 +34,25 @@ function logoLinkClass(): string {
 
 function brandClass(theme: HeaderTheme): string {
   return isLight(theme)
-    ? 'font-headline-sm text-headline-sm text-slate-900 font-semibold whitespace-nowrap'
+    ? 'font-headline-sm text-headline-sm text-slate-900 dark:text-slate-50 font-semibold whitespace-nowrap'
     : 'font-headline-sm text-headline-sm text-on-surface font-semibold whitespace-nowrap'
 }
 
 function navClass(theme: HeaderTheme): string {
   return isLight(theme)
-    ? 'hidden lg:flex items-center gap-3 xl:gap-space-md 2xl:gap-space-lg font-medium text-sm text-slate-600'
+    ? 'hidden lg:flex items-center gap-3 xl:gap-space-md 2xl:gap-space-lg font-medium text-sm text-slate-600 dark:text-slate-300'
     : 'hidden lg:flex items-center gap-3 xl:gap-space-md 2xl:gap-space-lg font-code-sm text-code-sm text-on-surface-variant'
 }
 
 function navLinkClass(theme: HeaderTheme): string {
   return isLight(theme)
-    ? 'hover:text-sky-600 transition-colors whitespace-nowrap'
+    ? 'hover:text-sky-600 dark:hover:text-sky-300 transition-colors whitespace-nowrap'
     : 'hover:text-primary transition-colors whitespace-nowrap'
 }
 
 function whatsappClass(theme: HeaderTheme): string {
   return isLight(theme)
-    ? 'skeuo-button-ghost inline-flex items-center gap-space-xs px-space-md py-2 rounded-xl text-emerald-700 text-sm font-semibold whitespace-nowrap shrink-0 hidden xl:inline-flex'
+    ? 'skeuo-button-ghost inline-flex items-center gap-space-xs px-space-md py-2 rounded-xl text-emerald-700 dark:text-emerald-300 text-sm font-semibold whitespace-nowrap shrink-0 hidden xl:inline-flex'
     : 'inline-flex items-center gap-space-xs px-space-md py-2 rounded bg-secondary-container text-on-secondary-container font-headline-sm text-body-md font-semibold hover:bg-secondary transition-colors whitespace-nowrap shrink-0 hidden xl:inline-flex'
 }
 
@@ -71,7 +73,7 @@ export function Header({
     <header
       className={
         light
-          ? 'fixed top-0 w-full z-50 bg-white/85 backdrop-blur-xl border-b border-slate-200'
+          ? 'fixed top-0 w-full z-50 bg-white/85 dark:bg-[#071a2d]/85 backdrop-blur-xl border-b border-slate-200 dark:border-outline-variant/40'
           : 'fixed top-0 w-full z-50 bg-surface-container-lowest/80 backdrop-blur-xl border-b border-outline-variant/30'
       }
     >
@@ -99,13 +101,14 @@ export function Header({
               rel="noopener noreferrer"
               className={whatsappClass(theme)}
             >
-              <span aria-hidden="true" translate="no" className="material-symbols-outlined text-[18px]">chat</span>
+              <AppIcon name="chat" className="text-[18px]" />
               <span>WhatsApp</span>
             </a>
             <a href={cta.href} className={ctaClass(theme)}>
-              <span aria-hidden="true" translate="no" className="material-symbols-outlined text-[18px]">{cta.icon}</span>
+              <AppIcon name={cta.icon} className="text-[18px]" />
               <span>{cta.label}</span>
             </a>
+            <ThemeToggle />
             <MobileMenu links={links} cta={cta} theme={theme} />
           </div>
         </div>

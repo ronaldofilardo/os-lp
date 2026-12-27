@@ -1,3 +1,4 @@
+import { AppIcon } from '@/common/icons'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { Header, Footer, ContactSection } from '@/common'
@@ -44,7 +45,7 @@ export default function ContactPage(): React.JSX.Element {
 
           <header className="max-w-3xl mb-12">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold mb-4">
-              <span aria-hidden="true" translate="no" className="material-symbols-outlined text-[16px]">support_agent</span>
+              <AppIcon name="support_agent" className="text-[16px]" />
               <span>Retorno Técnico em até 24 Horas Úteis</span>
             </div>
             <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-[#0A192F] mb-4">
@@ -59,7 +60,7 @@ export default function ContactPage(): React.JSX.Element {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
             <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between">
               <div>
-                <span aria-hidden="true" translate="no" className="material-symbols-outlined text-3xl text-emerald-600 mb-3">chat</span>
+                <AppIcon name="chat" className="text-3xl text-emerald-600 mb-3" />
                 <h2 className="text-lg font-bold text-slate-900 mb-1">WhatsApp Oficial</h2>
                 <p className="text-xs text-slate-600 mb-4">Canal direto para triagem rápida e alinhamento de escopo.</p>
               </div>
@@ -75,7 +76,7 @@ export default function ContactPage(): React.JSX.Element {
 
             <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between">
               <div>
-                <span aria-hidden="true" translate="no" className="material-symbols-outlined text-3xl text-sky-600 mb-3">mail</span>
+                <AppIcon name="mail" className="text-3xl text-sky-600 mb-3" />
                 <h2 className="text-lg font-bold text-slate-900 mb-1">E-mail Corporativo</h2>
                 <p className="text-xs text-slate-600 mb-4">Para envio de especificações, NDAs e termos formais.</p>
               </div>
@@ -89,7 +90,7 @@ export default function ContactPage(): React.JSX.Element {
 
             <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between">
               <div>
-                <span aria-hidden="true" translate="no" className="material-symbols-outlined text-3xl text-slate-700 mb-3">location_on</span>
+                <AppIcon name="location_on" className="text-3xl text-slate-700 mb-3" />
                 <h2 className="text-lg font-bold text-slate-900 mb-1">Sede &amp; Abrangência</h2>
                 <p className="text-xs text-slate-600 mb-4">Curitiba, PR — Atendimento remoto em todo o Brasil ou in loco.</p>
               </div>

@@ -1,9 +1,10 @@
+import { AppIcon, type IconName } from '@/common/icons'
 import type { HeroCta } from '@/omni-saude/components/PageHero'
 import { Reveal } from '@/motion/Reveal'
 
 interface CalloutBandProps {
   readonly eyebrow?: string
-  readonly icon?: string
+  readonly icon?: IconName
   readonly title: string
   readonly description?: string
   readonly cta?: HeroCta
@@ -52,7 +53,7 @@ export function CalloutBand({
           </div>
           {icon ? (
             <span className={`w-14 h-14 rounded-2xl border flex items-center justify-center shrink-0 self-start md:self-center ${style.icon}`}>
-              <span aria-hidden="true" translate="no" className="material-symbols-outlined text-[28px]">{icon}</span>
+              <AppIcon name={icon} className="text-[28px]" />
             </span>
           ) : null}
           {cta ? (
@@ -61,7 +62,7 @@ export function CalloutBand({
               className="skeuo-button-ghost inline-flex items-center justify-center gap-space-xs px-6 py-3 rounded-xl text-slate-700 text-sm font-semibold shrink-0 self-start md:self-center"
             >
               <span>{cta.label}</span>
-              <span aria-hidden="true" translate="no" className="material-symbols-outlined text-[18px]">arrow_forward</span>
+              <AppIcon name="arrow_forward" className="text-[18px]" />
             </a>
           ) : null}
         </Reveal>

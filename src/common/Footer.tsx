@@ -1,3 +1,4 @@
+import { AppIcon } from '@/common/icons'
 import { SITE } from '@/config/site'
 import type { NavLink } from './navLinks'
 import type { HeaderTheme } from './Header'
@@ -52,18 +53,18 @@ export function Footer({ anchors = HOME_ANCHORS, theme = 'dark', legalLinks }: F
             </p>
             <div className={`flex flex-wrap items-center gap-x-3 gap-y-1 text-sm ${light ? 'text-emerald-700' : 'text-secondary'}`}>
               <span className="inline-flex items-center gap-space-xs">
-                <span aria-hidden="true" translate="no" className="material-symbols-outlined text-[16px]">verified</span>
+                <AppIcon name="verified" className="text-[16px]" />
                 <span>Desde 1996</span>
               </span>
               <span>Atendimento direto com quem projeta</span>
             </div>
             <div className="flex flex-col gap-1 mt-1">
               <a href={SITE.whatsapp.url} target="_blank" rel="noopener noreferrer" className={`inline-flex items-center gap-space-xs w-fit text-sm ${brand} ${contactHover} transition-colors`}>
-                <span aria-hidden="true" translate="no" className="material-symbols-outlined text-[16px]">chat</span>
+                <AppIcon name="chat" className="text-[16px]" />
                 <span>WhatsApp {SITE.whatsapp.display}</span>
               </a>
               <a href={`mailto:${SITE.email}`} className={`inline-flex items-center gap-space-xs w-fit text-sm ${brand} ${linkHover} transition-colors`}>
-                <span aria-hidden="true" translate="no" className={`material-symbols-outlined text-[16px] ${light ? 'text-sky-600' : 'text-primary'}`}>mail</span>
+                <AppIcon name="mail" className={`text-[16px] ${light ? 'text-sky-600' : 'text-primary'}`} />
                 <span>{SITE.email}</span>
               </a>
             </div>

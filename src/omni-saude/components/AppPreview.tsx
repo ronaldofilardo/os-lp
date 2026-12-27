@@ -1,12 +1,11 @@
-function Icon({ name, className = '' }: { readonly name: string; readonly className?: string }): React.JSX.Element {
+import { AppIcon, type IconName } from '@/common/icons'
+function Icon({ name, className = '' }: { readonly name: IconName; readonly className?: string }): React.JSX.Element {
   return (
-    <span aria-hidden="true" translate="no" className={`material-symbols-outlined ${className}`}>
-      {name}
-    </span>
+    <AppIcon name={name} className={`${className}`} />
   )
 }
 
-function MiniButton({ icon, label, danger = false }: { readonly icon: string; readonly label: string; readonly danger?: boolean }): React.JSX.Element {
+function MiniButton({ icon, label, danger = false }: { readonly icon: IconName; readonly label: string; readonly danger?: boolean }): React.JSX.Element {
   return (
     <span className={`skeuo-button-ghost inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-medium ${danger ? 'text-red-700' : 'text-slate-700'}`}>
       <Icon name={icon} className="text-[14px]" />

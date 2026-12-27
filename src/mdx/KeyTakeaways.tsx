@@ -1,3 +1,4 @@
+import { AppIcon } from '@/common/icons'
 interface KeyTakeawaysProps {
   readonly points: readonly string[]
 }
@@ -9,7 +10,7 @@ export function KeyTakeaways({ points }: KeyTakeawaysProps): React.JSX.Element {
       className="not-prose my-space-lg p-space-lg rounded-xl bg-surface-container border border-primary/20 shadow-lg"
     >
       <div className="flex items-center gap-space-xs mb-space-sm border-b border-outline-variant/30 pb-space-sm">
-        <span aria-hidden="true" translate="no" className="material-symbols-outlined text-primary text-icon-lg">summarize</span>
+        <AppIcon name="summarize" className="text-primary text-icon-lg" />
         <h2
           id="key-takeaways-heading"
           className="font-headline-sm text-headline-sm text-on-surface font-semibold"

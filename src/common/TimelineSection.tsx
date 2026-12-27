@@ -1,3 +1,4 @@
+import { AppIcon } from '@/common/icons'
 import { TimelineStep } from './TimelineStep'
 
 const steps = [
@@ -49,7 +50,7 @@ export function TimelineSection(): JSX.Element {
         <div className="mt-space-lg p-space-lg rounded-lg bg-surface-container border border-outline-variant/50">
           <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-space-sm mb-space-sm">
             <div className="flex items-center gap-space-xs font-code-sm text-code-sm text-on-surface">
-              <span aria-hidden="true" translate="no" className="material-symbols-outlined text-secondary text-[18px]">alt_route</span>
+              <AppIcon name="alt_route" className="text-secondary text-[18px]" />
               <span className="font-semibold">Detalhamento dos 5 Passos do Plano de Ação Atômico (Etapa 03):</span>
             </div>
             <span className="font-label-caps text-label-caps text-on-surface-variant uppercase">Execução Sequencial • Sem Regressão</span>

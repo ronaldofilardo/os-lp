@@ -1,15 +1,9 @@
+import { AppIcon } from '@/common/icons'
 import type { ServiceDTO } from '@/types'
 
 interface ServiceCardProps {
   readonly service: ServiceDTO
 }
-
-const iconMap: Record<string, string> = {
-  rocket_launch: 'rocket_launch',
-  troubleshoot: 'troubleshoot',
-  autorenew: 'autorenew',
-  hub: 'hub',
-} as const
 
 const tierColors = {
   recommended: 'skeuo-card-sky border border-sky-400 relative',
@@ -18,7 +12,6 @@ const tierColors = {
 } as const
 
 export function ServiceCard({ service }: ServiceCardProps): JSX.Element {
-  const Icon = iconMap[service.icon] || 'rocket_launch'
   const isHighlighted = service.isHighlighted
 
   return (
@@ -32,7 +25,7 @@ export function ServiceCard({ service }: ServiceCardProps): JSX.Element {
       )}
       <div className="flex flex-col gap-space-sm">
         <div className={`skeuo-chip w-12 h-12 rounded-xl flex items-center justify-center ${isHighlighted ? 'text-sky-600' : 'text-slate-600'}`}>
-          <span aria-hidden="true" translate="no" className="material-symbols-outlined text-[24px]">{Icon}</span>
+          <AppIcon name={service.icon} className="text-[24px]" />
         </div>
         <h3 className="text-xl font-bold text-slate-900 tracking-tight">{service.title}</h3>
         <p className="text-sm font-normal text-slate-700 leading-relaxed">{service.description}</p>

@@ -1,4 +1,5 @@
 'use client'
+import { AppIcon } from '@/common/icons'
 
 import { useEffect, useState } from 'react'
 import { LazyOnView } from '@/three/LazyOnView'
@@ -61,7 +62,7 @@ export function HeroVisual(): React.JSX.Element {
           <span className="w-2.5 h-2.5 rounded-full bg-secondary/70" />
         </div>
         <div className="font-code-sm text-code-sm text-on-surface-variant/70 flex items-center gap-1 bg-surface-container-high/40 px-2 py-0.5 rounded">
-          <span aria-hidden="true" translate="no" className="material-symbols-outlined text-[12px]">lock</span>
+          <AppIcon name="lock" className="text-[12px]" />
           <span>telemetry.omni-sistemas.internal/console</span>
         </div>
         <div className="w-12" />

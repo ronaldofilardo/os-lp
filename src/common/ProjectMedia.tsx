@@ -1,4 +1,5 @@
 'use client'
+import { AppIcon } from '@/common/icons'
 
 import { useEffect, useRef } from 'react'
 import type { ProjectDTO } from '@/types'
@@ -94,9 +95,7 @@ export function ProjectMedia({ project }: ProjectMediaProps): React.JSX.Element 
 
   return (
     <div className="relative z-10 flex flex-col items-center justify-center">
-      <span aria-hidden="true" translate="no" className="material-symbols-outlined text-slate-400 text-[32px] mb-1">
-        query_stats
-      </span>
+      <AppIcon name="query_stats" className="text-slate-400 text-[32px] mb-1" />
       <span className="text-sm text-slate-500">Sistema Sob Medida</span>
     </div>
   )

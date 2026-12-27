@@ -1,3 +1,4 @@
+import { AppIcon } from '@/common/icons'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { Header, Footer } from '@/common'
@@ -42,7 +43,7 @@ export default function AboutPage(): React.JSX.Element {
 
         <header className="mb-12 max-w-3xl">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-50 border border-sky-200 text-sky-800 text-xs font-semibold mb-4">
-            <span aria-hidden="true" translate="no" className="material-symbols-outlined text-[16px]">verified</span>
+            <AppIcon name="verified" className="text-[16px]" />
             <span>Desde 1996 • Três Décadas de Engenharia Contínua</span>
           </div>
           <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-[#0A192F] mb-4">
@@ -98,7 +99,7 @@ export default function AboutPage(): React.JSX.Element {
           <aside className="lg:col-span-4 flex flex-col gap-6">
             <div className="bg-slate-900 text-white p-6 rounded-2xl shadow-sm">
               <h3 className="text-lg font-bold mb-4 flex items-center gap-2 text-sky-400">
-                <span aria-hidden="true" translate="no" className="material-symbols-outlined text-[20px]">business</span>
+                <AppIcon name="business" className="text-[20px]" />
                 Ficha Cadastral Canônica
               </h3>
               <dl className="space-y-3 text-sm">

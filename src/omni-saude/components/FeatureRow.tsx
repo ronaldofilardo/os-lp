@@ -1,3 +1,4 @@
+import { AppIcon, type IconName } from '@/common/icons'
 import type { ReactNode } from 'react'
 import { Reveal } from '@/motion/Reveal'
 import type { HeroCta } from './PageHero'
@@ -10,7 +11,7 @@ interface FeatureRowMedia {
 }
 
 interface FeatureRowProps {
-  readonly icon?: string
+  readonly icon?: IconName
   readonly image?: FeatureRowMedia
   readonly badge?: string
   readonly title: string
@@ -26,7 +27,7 @@ function Media({
   icon,
   image,
 }: {
-  readonly icon?: string | undefined
+  readonly icon?: IconName | undefined
   readonly image?: FeatureRowMedia | undefined
 }): React.JSX.Element | null {
   if (image) {
@@ -45,7 +46,7 @@ function Media({
   if (!icon) return null
   return (
     <span className="w-16 h-16 rounded-2xl bg-gradient-to-br from-sky-100 to-emerald-100 border border-sky-200 flex items-center justify-center text-sky-700">
-      <span aria-hidden="true" translate="no" className="material-symbols-outlined text-[32px]">{icon}</span>
+      <AppIcon name={icon} className="text-[32px]" />
     </span>
   )
 }
@@ -83,7 +84,7 @@ export function FeatureRow({
           <ul className="flex flex-col gap-space-sm list-none m-0 p-0 mt-1">
             {bullets.map((bullet) => (
               <li key={bullet} className="flex items-start gap-space-xs text-body-md text-slate-600">
-                <span aria-hidden="true" translate="no" className="material-symbols-outlined text-[18px] text-emerald-600 mt-0.5">check</span>
+                <AppIcon name="check" className="text-[18px] text-emerald-600 mt-0.5" />
                 <span>{bullet}</span>
               </li>
             ))}
@@ -96,7 +97,7 @@ export function FeatureRow({
             className="skeuo-button-ghost inline-flex items-center gap-space-xs px-6 py-3 rounded-xl text-slate-700 text-sm font-semibold w-fit mt-space-xs"
           >
             <span>{cta.label}</span>
-            <span aria-hidden="true" translate="no" className="material-symbols-outlined text-[18px]">arrow_forward</span>
+            <AppIcon name="arrow_forward" className="text-[18px]" />
           </a>
         ) : null}
       </div>

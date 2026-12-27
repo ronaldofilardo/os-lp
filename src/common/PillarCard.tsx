@@ -1,3 +1,4 @@
+import { AppIcon } from '@/common/icons'
 import type { PillarItem } from './pillars'
 
 interface PillarCardProps extends PillarItem {
@@ -20,7 +21,7 @@ export function PillarCard({ number, icon, title, description, rule, isActive, o
       <div className="flex flex-col gap-space-sm">
         <div className="flex items-center justify-between">
           <span className="font-code-sm text-code-sm text-primary font-semibold whitespace-nowrap">PILAR {number}</span>
-          <span aria-hidden="true" translate="no" className="pop-icon material-symbols-outlined text-primary text-[24px]">{icon}</span>
+          <AppIcon name={icon} className="pop-icon text-primary text-[24px]" />
         </div>
         <h3 className="font-headline-sm text-headline-sm text-on-surface">{title}</h3>
         <p className="font-body-md text-body-md text-on-surface-variant">{description}</p>

@@ -1,3 +1,4 @@
+import type { IconName } from '@/common/icons'
 import { SITE } from '@/config/site'
 import { OMNISAUDE_APP_LOGIN } from './navigation'
 
@@ -8,7 +9,7 @@ export interface ContactAudienceCard {
   readonly bullets: readonly string[]
   readonly ctaLabel: string
   readonly ctaHref: string
-  readonly icon: string
+  readonly icon: IconName
   readonly tone: 'emerald' | 'sky'
 }
 
@@ -16,7 +17,7 @@ export interface ContactChannel {
   readonly label: string
   readonly value: string
   readonly href: string
-  readonly icon: string
+  readonly icon: IconName
 }
 
 export const CONTATO_HERO = {

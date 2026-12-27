@@ -1,3 +1,4 @@
+import { AppIcon } from '@/common/icons'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { Header, Footer } from '@/common'
@@ -43,7 +44,7 @@ export default function PrivacyPage(): React.JSX.Element {
 
         <header className="mb-12 max-w-3xl">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-100 border border-slate-300 text-slate-800 text-xs font-semibold mb-4">
-            <span aria-hidden="true" translate="no" className="material-symbols-outlined text-[16px]">shield_lock</span>
+            <AppIcon name="shield_lock" className="text-[16px]" />
             <span>Conformidade Nativa com a Lei Federal nº 13.709/2018 (LGPD)</span>
           </div>
           <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-[#0A192F] mb-4">

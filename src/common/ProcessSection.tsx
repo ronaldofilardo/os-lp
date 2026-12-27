@@ -1,10 +1,11 @@
+import { AppIcon, type IconName } from '@/common/icons'
 import { Reveal } from '@/motion/Reveal'
 import { SectionHeader } from './SectionHeader'
 import { AnimatedLetters } from './AnimatedLetters'
 
 interface Step {
   readonly number: string
-  readonly icon: string
+  readonly icon: IconName
   readonly title: string
   readonly description: string
 }
@@ -55,7 +56,7 @@ export function ProcessSection(): JSX.Element {
                 <div className="skeuo-card relative h-full rounded-2xl p-space-lg flex flex-col gap-space-sm hover:-translate-y-1 transition-[box-shadow,transform] duration-200">
                   <div className="flex items-center justify-between mb-1">
                     <span className="pop-icon skeuo-chip w-12 h-12 rounded-xl text-sky-600 flex items-center justify-center">
-                      <span aria-hidden="true" translate="no" className="material-symbols-outlined text-[24px]">{step.icon}</span>
+                      <AppIcon name={step.icon} className="text-[24px]" />
                     </span>
                     <span className="text-4xl font-bold text-sky-100 leading-none tabular-nums" aria-hidden="true">
                       {step.number}

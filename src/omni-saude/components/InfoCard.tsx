@@ -1,10 +1,11 @@
+import { AppIcon, type IconName } from '@/common/icons'
 import type { ReactNode } from 'react'
 import { TiltCard } from '@/motion/TiltCard'
 
 export type CardTone = 'sky' | 'emerald' | 'primary'
 
 interface InfoCardProps {
-  readonly icon: string
+  readonly icon: IconName
   readonly tone?: CardTone
   readonly title: string
   readonly description?: string
@@ -42,9 +43,7 @@ export function InfoCard({
         <span
           className={`w-11 h-11 rounded-xl border flex items-center justify-center shrink-0 transition-[transform,box-shadow] duration-300 ease-out group-hover:scale-110 group-hover:-rotate-3 group-hover:shadow-md ${TONE_TILE[tone]}`}
         >
-          <span aria-hidden="true" translate="no" className="material-symbols-outlined text-[22px]">
-            {icon}
-          </span>
+          <AppIcon name={icon} className="text-[22px]" />
         </span>
         <h3 className="font-headline-sm text-headline-sm text-slate-900 transition-colors duration-200 group-hover:text-slate-950">
           {title}
@@ -58,9 +57,7 @@ export function InfoCard({
           <ul className="flex flex-col gap-space-xs list-none m-0 p-0 mt-1">
             {bullets.map((bullet) => (
               <li key={bullet} className="flex items-start gap-space-xs text-body-sm text-slate-600">
-                <span aria-hidden="true" translate="no" className="material-symbols-outlined text-[16px] text-emerald-600 mt-0.5">
-                  check
-                </span>
+                <AppIcon name="check" className="text-[16px] text-emerald-600 mt-0.5" />
                 <span>{bullet}</span>
               </li>
             ))}

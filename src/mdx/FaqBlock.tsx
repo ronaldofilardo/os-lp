@@ -1,3 +1,4 @@
+import { AppIcon } from '@/common/icons'
 interface FaqItem {
   readonly question: string
   readonly answer: string
@@ -21,9 +22,7 @@ export function FaqBlock({ items }: FaqBlockProps): React.JSX.Element {
           >
             <summary className="flex items-center justify-between gap-space-sm px-space-md py-space-sm cursor-pointer font-headline-sm text-headline-sm text-on-surface text-left">
               <h3 className="m-0 font-semibold">{item.question}</h3>
-              <span aria-hidden="true" translate="no" className="material-symbols-outlined text-primary text-icon-lg transition-transform duration-200 group-open:rotate-180">
-                expand_more
-              </span>
+              <AppIcon name="expand_more" className="text-primary text-icon-lg transition-transform duration-200 group-open:rotate-180" />
             </summary>
             <div className="px-space-md pb-space-sm">
               <p className="font-body-md text-body-md text-on-surface-variant">{item.answer}</p>

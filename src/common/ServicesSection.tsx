@@ -1,3 +1,4 @@
+import { AppIcon } from '@/common/icons'
 import { getAllServicesDTO } from '@/utils/adapter'
 import { ServiceCard } from './ServiceCard'
 import { ServicesComparisonTable } from './ServicesComparisonTable'
@@ -27,7 +28,7 @@ export function ServicesSection(): React.JSX.Element {
             href="#contato"
             className="skeuo-button-primary inline-flex items-center gap-space-xs px-space-lg py-3 rounded-xl text-white text-sm font-semibold w-fit"
           >
-            <span aria-hidden="true" translate="no" className="material-symbols-outlined text-[18px]">assignment</span>
+            <AppIcon name="assignment" className="text-[18px]" />
             <span>Solicitar Diagnóstico de Viabilidade</span>
           </a>
           <span className="text-sm text-slate-500">

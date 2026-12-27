@@ -24,7 +24,7 @@ describe('DifferentialsSection', () => {
   it('hides the decorative backgrounds from assistive tech', () => {
     render(<DifferentialsSection />)
     for (const card of screen.getAllByRole('article')) {
-      expect(card.querySelector('[aria-hidden="true"]:not(.material-symbols-outlined)')).toBeInTheDocument()
+      expect(card.querySelector('[aria-hidden="true"]:not(.lucide)')).toBeInTheDocument()
     }
   })
 

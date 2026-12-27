@@ -62,6 +62,7 @@ export const PROJECTS_DB: readonly ProjectRow[] = [
     techInfo: 'Anonimização de ponta a ponta, logs imutáveis e portal com entrega instantânea de exames.',
     techStack: ['Next.js 14', 'TypeScript', 'PostgreSQL', 'ASD-STE100'],
     logo: '/logo-Saude-peq.webp',
+    video: '/omni-saude-logo-tinta.mp4',
     url: 'https://saude.omni-sistemas.com',
   },
   {

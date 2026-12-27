@@ -1,3 +1,4 @@
+import { AppIcon } from '@/common/icons'
 import { Reveal } from '@/motion/Reveal'
 import {
   CONTATO_CHANNELS,
@@ -23,7 +24,7 @@ export function ChannelsSection(): React.JSX.Element {
                 className="skeuo-card h-full rounded-2xl p-6 flex items-start gap-space-sm hover:-translate-y-1 transition-transform"
               >
                 <span className="w-11 h-11 rounded-xl bg-emerald-100 text-emerald-700 border border-emerald-200 flex items-center justify-center shrink-0">
-                  <span aria-hidden="true" translate="no" className="material-symbols-outlined text-[22px]">{channel.icon}</span>
+                  <AppIcon name={channel.icon} className="text-[22px]" />
                 </span>
                 <span className="flex flex-col gap-1">
                   <span className="font-label-caps text-label-caps uppercase tracking-wider text-slate-500">
@@ -37,7 +38,7 @@ export function ChannelsSection(): React.JSX.Element {
         </div>
         <Reveal className="mt-space-md">
           <p className="flex items-center gap-space-xs text-body-md text-slate-600">
-            <span aria-hidden="true" translate="no" className="material-symbols-outlined text-[18px] text-emerald-600">schedule</span>
+            <AppIcon name="schedule" className="text-[18px] text-emerald-600" />
             <span>{CONTATO_HOURS}</span>
           </p>
         </Reveal>

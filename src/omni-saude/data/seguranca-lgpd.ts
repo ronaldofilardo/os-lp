@@ -1,7 +1,9 @@
+import type { IconName } from '@/common/icons'
+
 export interface SimpleCard {
   readonly title: string
   readonly description: string
-  readonly icon: string
+  readonly icon: IconName
 }
 
 export interface DataLocationRow {

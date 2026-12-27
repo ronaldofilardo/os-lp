@@ -1,3 +1,5 @@
+import type { IconName } from '@/common/icons'
+
 export type Sector = 'FinTech' | 'HealthTech' | 'Enterprise' | 'Infra' | 'SportTech' | 'Marketing'
 export type ProjectStatus = 'production' | 'in-dev'
 export type ServiceTier = 'recommended' | 'standard' | 'legacy-repair'
@@ -34,7 +36,7 @@ export interface ServiceRow {
   readonly id: string
   readonly title: string
   readonly description: string
-  readonly icon: string
+  readonly icon: IconName
   readonly tier: ServiceTier
   readonly ctaLabel: string
 }
@@ -43,7 +45,7 @@ export interface ServiceDTO {
   readonly id: string
   readonly title: string
   readonly description: string
-  readonly icon: string
+  readonly icon: IconName
   readonly tier: ServiceTier
   readonly ctaLabel: string
   readonly isHighlighted: boolean

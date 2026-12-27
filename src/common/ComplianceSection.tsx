@@ -1,3 +1,4 @@
+import { AppIcon } from '@/common/icons'
 import { SectionHeader } from './SectionHeader'
 interface MetricItem {
   readonly metric: string
@@ -32,7 +33,7 @@ export function ComplianceSection(): JSX.Element {
         <div className="rounded-lg bg-surface-container-low border border-outline-variant/60 overflow-hidden shadow-xl">
           <div className="px-space-md py-3 bg-surface-container-high/60 border-b border-outline-variant/40 flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2">
-              <span aria-hidden="true" translate="no" className="material-symbols-outlined text-secondary text-[20px]">verified_user</span>
+              <AppIcon name="verified_user" className="text-secondary text-[20px]" />
               <span className="font-headline-sm text-headline-sm text-on-surface">Matriz Oficial de Invariantes</span>
             </div>
             <span className="font-code-sm text-code-sm text-secondary bg-secondary/10 px-2 py-0.5 rounded border border-secondary/30">

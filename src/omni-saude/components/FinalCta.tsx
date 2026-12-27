@@ -1,3 +1,4 @@
+import { AppIcon } from '@/common/icons'
 import { Reveal } from '@/motion/Reveal'
 import type { HeroCta } from './PageHero'
 
@@ -35,7 +36,7 @@ export function FinalCta({
           <div className="flex flex-col sm:flex-row gap-space-sm justify-center items-center w-full sm:w-auto">
             <a href={primaryCta.href} className={`${primaryClass()} w-full sm:w-auto`}>
               <span>{primaryCta.label}</span>
-              <span aria-hidden="true" translate="no" className="material-symbols-outlined text-[20px]">arrow_forward</span>
+              <AppIcon name="arrow_forward" className="text-[20px]" />
             </a>
             {secondaryCta ? (
               <a href={secondaryCta.href} className={`${secondaryClass()} w-full sm:w-auto`}>

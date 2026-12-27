@@ -16,8 +16,8 @@ describe('ServicesComparisonTable', () => {
   })
 
   it('marks every cell with a check icon', () => {
-    render(<ServicesComparisonTable />)
-    expect(screen.getAllByText('check_circle')).toHaveLength(15)
+    const { container } = render(<ServicesComparisonTable />)
+    expect(container.querySelectorAll('tbody svg[aria-hidden="true"]')).toHaveLength(15)
   })
 
   it('uses a strong coloured header and distinct column accents', () => {

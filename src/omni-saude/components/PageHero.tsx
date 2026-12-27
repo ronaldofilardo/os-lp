@@ -1,3 +1,4 @@
+import { AppIcon, type IconName } from '@/common/icons'
 import type { ReactNode } from 'react'
 import { Reveal } from '@/motion/Reveal'
 import { HeroBackground } from './HeroBackground'
@@ -9,7 +10,7 @@ export interface HeroCta {
 
 interface PageHeroProps {
   readonly eyebrow?: string
-  readonly icon?: string
+  readonly icon?: IconName
   readonly title: string
   readonly titleHighlight?: string
   readonly description?: string
@@ -28,9 +29,7 @@ function ctaClass(primary: boolean): string {
 
 function ArrowIcon(): React.JSX.Element {
   return (
-    <span aria-hidden="true" translate="no" className="material-symbols-outlined text-[18px]">
-      arrow_forward
-    </span>
+    <AppIcon name="arrow_forward" className="text-[18px]" />
   )
 }
 
@@ -65,7 +64,7 @@ export function PageHero({
           ) : null}
           {icon ? (
             <span className="w-12 h-12 rounded-2xl bg-gradient-to-br from-sky-100 to-emerald-100 border border-sky-200 flex items-center justify-center text-sky-700">
-              <span aria-hidden="true" translate="no" className="material-symbols-outlined text-[24px]">{icon}</span>
+              <AppIcon name={icon} className="text-[24px]" />
             </span>
           ) : null}
           <h1 className="text-display-lg-mobile md:text-display-lg text-slate-900">
@@ -77,7 +76,7 @@ export function PageHero({
             <ul className="flex flex-col gap-space-sm list-none m-0 p-0">
               {checks.map((check) => (
                 <li key={check} className="flex items-center gap-space-sm text-slate-700 font-medium text-body-lg">
-                  <span aria-hidden="true" translate="no" className="material-symbols-outlined text-[20px] text-emerald-600">check_circle</span>
+                  <AppIcon name="check_circle" className="text-[20px] text-emerald-600" />
                   <span>{check}</span>
                 </li>
               ))}

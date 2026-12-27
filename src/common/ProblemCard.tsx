@@ -1,5 +1,6 @@
+import { AppIcon, type IconName } from '@/common/icons'
 interface ProblemCardProps {
-  readonly icon: string
+  readonly icon: IconName
   readonly title: string
   readonly description: string
   readonly theme?: 'dark' | 'light'
@@ -23,7 +24,7 @@ export function ProblemCard({ icon, title, description, theme = 'dark' }: Proble
             : 'pop-icon w-12 h-12 rounded-xl bg-error-container/20 flex items-center justify-center text-error group-hover:scale-110 group-hover:rotate-6 transition-transform duration-300'
         }
       >
-        <span aria-hidden="true" translate="no" className="material-symbols-outlined text-[24px]">{icon}</span>
+        <AppIcon name={icon} className="text-[24px]" />
       </div>
       <h3 className={light ? 'text-lg font-semibold text-slate-900' : 'font-headline-sm text-headline-sm text-on-surface'}>
         {title}

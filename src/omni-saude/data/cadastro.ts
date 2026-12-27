@@ -1,3 +1,4 @@
+import type { IconName } from '@/common/icons'
 import { OMNISAUDE_APP_LOGIN } from './navigation'
 
 export interface FormField {
@@ -11,7 +12,7 @@ export interface ProfileChoice {
   readonly title: string
   readonly description: string
   readonly ctaLabel: string
-  readonly icon: string
+  readonly icon: IconName
 }
 
 export const CADASTRO_CONTENT = {

@@ -1,3 +1,4 @@
+import { AppIcon } from '@/common/icons'
 interface CtaInlineProps {
   readonly label: string
   readonly href?: string
@@ -15,7 +16,7 @@ export function CtaInline({
         href={href}
         className="inline-flex items-center gap-space-xs px-space-lg py-3 rounded bg-primary-container text-on-primary-container font-headline-sm text-body-md font-semibold hover:bg-primary transition-colors w-fit"
       >
-        <span aria-hidden="true" translate="no" className="material-symbols-outlined text-icon-lg">terminal</span>
+        <AppIcon name="terminal" className="text-icon-lg" />
         <span>{label}</span>
       </a>
       <span className="font-code-sm text-code-sm text-on-surface-variant">{trustAnchor}</span>

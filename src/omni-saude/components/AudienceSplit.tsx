@@ -1,3 +1,4 @@
+import { AppIcon, type IconName } from '@/common/icons'
 import { Reveal } from '@/motion/Reveal'
 
 export interface SplitCard {
@@ -7,7 +8,7 @@ export interface SplitCard {
   readonly bullets?: readonly string[]
   readonly ctaLabel: string
   readonly ctaHref: string
-  readonly icon: string
+  readonly icon: IconName
   readonly tone: 'emerald' | 'sky'
 }
 
@@ -53,7 +54,7 @@ export function AudienceSplit({
               <article className="skeuo-card h-full rounded-2xl p-6 md:p-8 flex flex-col gap-space-sm">
                 <div className="flex items-center justify-between gap-3">
                   <span className={`w-12 h-12 rounded-2xl border flex items-center justify-center shrink-0 ${TONE_TILE[card.tone]}`}>
-                    <span aria-hidden="true" translate="no" className="material-symbols-outlined text-[24px]">{card.icon}</span>
+                    <AppIcon name={card.icon} className="text-[24px]" />
                   </span>
                   <span className={`font-label-caps text-label-caps uppercase tracking-wider ${card.tone === 'emerald' ? 'text-emerald-700' : 'text-sky-700'}`}>
                     {card.tag}
@@ -65,7 +66,7 @@ export function AudienceSplit({
                   <ul className="flex flex-col gap-space-xs list-none m-0 p-0 mt-1">
                     {card.bullets.map((bullet) => (
                       <li key={bullet} className="flex items-start gap-space-xs text-body-sm text-slate-600">
-                        <span aria-hidden="true" translate="no" className="material-symbols-outlined text-[16px] text-emerald-600 mt-0.5">check</span>
+                        <AppIcon name="check" className="text-[16px] text-emerald-600 mt-0.5" />
                         <span>{bullet}</span>
                       </li>
                     ))}

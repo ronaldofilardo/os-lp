@@ -1,3 +1,4 @@
+import { AppIcon } from '@/common/icons'
 import type { FAQItem } from '@/types'
 import type { HeaderTheme } from './Header'
 import { SectionHeader } from './SectionHeader'
@@ -33,7 +34,7 @@ export function FAQSection({
         <div
           className={
             light
-              ? 'space-y-px bg-slate-200 rounded-2xl overflow-hidden border border-slate-200'
+              ? 'space-y-px bg-slate-200 dark:bg-outline-variant/40 rounded-2xl overflow-hidden border border-slate-200 dark:border-outline-variant/50'
               : 'space-y-px bg-slate-800/60 rounded-2xl overflow-hidden border border-slate-800'
           }
         >
@@ -54,15 +55,7 @@ export function FAQSection({
                 }`}
               >
                 <h3 className="m-0 font-semibold tracking-tight">{item.question}</h3>
-                <span
-                  aria-hidden="true"
-                  translate="no"
-                  className={`material-symbols-outlined text-[20px] transition-transform duration-200 group-open:rotate-180 ${
-                    light ? 'text-sky-600' : 'text-primary'
-                  }`}
-                >
-                  expand_more
-                </span>
+                <AppIcon name="expand_more" className={`text-[20px] transition-transform duration-200 group-open:rotate-180 ${ light ? 'text-sky-600' : 'text-primary' }`} />
               </summary>
               <div className="px-space-md pb-space-sm">
                 <p className={`font-body-md text-body-md leading-relaxed ${light ? 'text-slate-600' : 'text-slate-300'}`}>
