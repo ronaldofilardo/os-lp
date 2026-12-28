@@ -24,11 +24,12 @@ export const SEGURANCA_ARCHITECTURE_CARDS: readonly ArchitectureCard[] = [
   {
     title: 'Criptografia em repouso e em trânsito',
     description:
-      'Arquivos são criptografados com SHA-256 antes de serem armazenados. A transmissão entre laboratório, servidor e navegador do paciente usa TLS 1.3.',
+      'Arquivos são criptografados em repouso antes de serem armazenados, e cada documento recebe um hash SHA-256 que comprova que ele não foi alterado. A transmissão entre laboratório, servidor e navegador do paciente usa TLS 1.3.',
     icon: 'lock',
     tone: 'sky',
     bullets: [
-      'SHA-256 em cada documento individualmente',
+      'Criptografia em repouso em cada documento',
+      'Hash SHA-256 para verificar a integridade',
       'TLS 1.3 em todas as conexões',
       'Chaves gerenciadas separadamente dos dados',
     ],

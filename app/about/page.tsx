@@ -89,8 +89,8 @@ export default function AboutPage(): React.JSX.Element {
               </p>
               <ul className="list-disc pl-6 space-y-2">
                 <li><strong>Omni Saúde:</strong> Plataforma de emissão e gestão de laudos laboratoriais e médicos com conformidade estrita à LGPD.</li>
-                <li><strong>QWork:</strong> Sistema operacional de gestão de tarefas e equipes operacionais.</li>
-                <li><strong>LWOS:</strong> Plataforma corporativa de gestão de patrimônio e investimentos.</li>
+                <li><strong>QWork:</strong> Riscos psicossociais e NR-1, com emissão automatizada de laudos pela metodologia COPSOQ III.</li>
+                <li><strong>LWOS (em desenvolvimento):</strong> Plataforma de gestão patrimonial e de investimentos para famílias de alto patrimônio.</li>
                 <li><strong>Integrações Asaas &amp; Bancárias:</strong> Automação completa do ciclo de cobrança via Pix, boleto e conciliação em tempo real.</li>
               </ul>
             </div>

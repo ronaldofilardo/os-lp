@@ -68,14 +68,10 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
-  colorScheme: 'light dark',
-  themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#f8fafc' },
-    { media: '(prefers-color-scheme: dark)', color: '#071a2d' },
-  ],
+  viewportFit: 'cover',
+  colorScheme: 'light',
+  themeColor: '#f8fafc',
 }
-
-const THEME_INIT_SCRIPT = `(function(){try{var k='omni-theme';var p=localStorage.getItem(k);var d=p==='dark'||((!p||p==='system')&&window.matchMedia('(prefers-color-scheme: dark)').matches);var r=document.documentElement;r.classList.toggle('dark',d);r.classList.toggle('light',!d);r.style.colorScheme=d?'dark':'light';}catch(e){}})();`
 
 export default function RootLayout({
   children,
@@ -83,17 +79,15 @@ export default function RootLayout({
   return (
     <html
       lang={SITE.lang}
-      suppressHydrationWarning
       className={`${manrope.variable} ${sourceSans.variable} ${jetbrainsMono.variable}`}
     >
       <head>
-        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
         <noscript>
           <style>{'.reveal{opacity:1;transform:none}'}</style>
         </noscript>
         <link rel="describedby" href="/llms.txt" />
       </head>
-      <body className="bg-[#f8fafc] text-slate-900 dark:bg-[#071a2d] dark:text-slate-100 font-sans text-body-md flex flex-col min-h-screen antialiased">
+      <body className="bg-[#f8fafc] text-slate-900 font-sans text-body-md flex flex-col min-h-screen antialiased">
         <JsonLd data={buildOrganizationSchema()} />
         <JsonLd data={buildWebSiteSchema()} />
         {children}

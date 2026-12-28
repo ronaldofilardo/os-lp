@@ -5,9 +5,9 @@ export const sectorColorMap = {
 } as const
 
 export const sectorColorMapLight = {
-  primary: 'bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-500/15 dark:text-sky-200 dark:border-sky-400/35',
-  secondary: 'bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-500/15 dark:text-emerald-200 dark:border-emerald-400/35',
-  tertiary: 'bg-slate-100 text-slate-700 border-slate-200 dark:bg-slate-500/20 dark:text-slate-200 dark:border-slate-400/35',
+  primary: 'bg-sky-50 text-sky-700 border-sky-200',
+  secondary: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+  tertiary: 'bg-slate-100 text-slate-700 border-slate-200',
 } as const
 
 export const statusDotMap = {

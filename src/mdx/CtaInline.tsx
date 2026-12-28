@@ -14,7 +14,7 @@ export function CtaInline({
     <aside className="not-prose my-space-lg p-space-md rounded-lg bg-surface-container-low border border-outline-variant/60 flex flex-col sm:flex-row sm:items-center gap-space-sm">
       <a
         href={href}
-        className="inline-flex items-center gap-space-xs px-space-lg py-3 rounded bg-primary-container text-on-primary-container font-headline-sm text-body-md font-semibold hover:bg-primary transition-colors w-fit"
+        className="inline-flex items-center gap-space-xs px-space-lg py-3 rounded bg-primary-container text-on-primary-container font-headline-sm text-body-md font-semibold hover:bg-primary hover:text-on-primary transition-colors w-fit"
       >
         <AppIcon name="terminal" className="text-icon-lg" />
         <span>{label}</span>

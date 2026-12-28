@@ -1,39 +1,21 @@
 'use client'
+
 import { AppIcon } from '@/common/icons'
-
-import { useEffect, useState } from 'react'
 import { SITE } from '@/config/site'
+import { useStickyCtaVisibility } from '@/hooks/useStickyCtaVisibility'
 
-export function MobileStickyCta(): React.JSX.Element | null {
-  const [isVisible, setIsVisible] = useState(false)
+const BASE =
+  'md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-slate-200/80 px-4 pt-2.5 pb-[max(0.625rem,env(safe-area-inset-bottom))] shadow-2xl transition-[opacity,transform] duration-300 ease-out motion-reduce:transition-none'
 
-  useEffect(() => {
-    const handleScroll = (): void => {
-      const scrollY = window.scrollY
-      const contactSection = document.getElementById('contato')
-      if (!contactSection) {
-        setIsVisible(scrollY > 280)
-        return
-      }
-
-      const rect = contactSection.getBoundingClientRect()
-      // Oculta quando o formulário de contato entra na viewport
-      const isContactInView = rect.top < window.innerHeight && rect.bottom > 0
-      setIsVisible(scrollY > 280 && !isContactInView)
-    }
-
-    window.addEventListener('scroll', handleScroll, { passive: true })
-    handleScroll()
-    return () => window.removeEventListener('scroll', handleScroll)
-  }, [])
-
-  if (!isVisible) return null
+export function MobileStickyCta(): React.JSX.Element {
+  const isVisible = useStickyCtaVisibility()
 
   return (
     <aside
       aria-label="Ações rápidas de contato"
-      className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 dark:bg-[#071a2d]/95 backdrop-blur-md border-t border-slate-200/80 dark:border-outline-variant/50 px-4 py-2.5 shadow-2xl transition-[opacity,transform] duration-300 ease-out"
-      style={{ paddingBottom: 'max(0.625rem, env(safe-area-inset-bottom))' }}
+      aria-hidden={!isVisible}
+      inert={!isVisible}
+      className={`${BASE} ${isVisible ? 'translate-y-0 opacity-100' : 'translate-y-full opacity-0 pointer-events-none'}`}
     >
       <div className="flex items-center gap-2 max-w-md mx-auto">
         <a

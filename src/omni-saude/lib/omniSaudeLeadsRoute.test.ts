@@ -85,4 +85,43 @@ describe('POST /api/omni-saude/leads route handler', () => {
     expect(json.ok).toBe(true)
     expect(json.id).toBe(mockLead.id)
   })
+
+  it('records the cadastro source when the client sends it', async () => {
+    const insertSpy = vi.spyOn(omniRepo, 'insertOmniSaudeLeadRecord').mockResolvedValue({
+      id: 'b1c2d3e4-58cc-4372-a567-0e02b2c3d479',
+      fullName: 'Maria Souza',
+      email: 'maria@laboratorio.com.br',
+      phone: '(11) 99999-9999',
+      whatsapp: '(11) 99999-9999',
+      company: 'Laboratório Exemplo',
+      institutionName: 'Laboratório Exemplo',
+      lgpdConsent: true,
+      status: 'novo',
+      source: 'omni_saude_cadastro',
+      ipAddress: null,
+      userAgent: null,
+      createdAt: '2026-12-28T10:00:00.000Z',
+      updatedAt: '2026-12-28T10:00:00.000Z',
+    })
+
+    const request = new Request('http://localhost/api/omni-saude/leads', {
+      method: 'POST',
+      body: JSON.stringify({
+        fullName: 'Maria Souza',
+        email: 'maria@laboratorio.com.br',
+        phone: '(11) 99999-9999',
+        company: 'Laboratório Exemplo',
+        lgpdConsent: true,
+        source: 'omni_saude_cadastro',
+      }),
+      headers: { 'Content-Type': 'application/json' },
+    })
+
+    const response = await POST(request)
+    expect(response.status).toBe(201)
+    expect(insertSpy).toHaveBeenCalledWith(
+      expect.anything(),
+      expect.objectContaining({ source: 'omni_saude_cadastro' })
+    )
+  })
 })

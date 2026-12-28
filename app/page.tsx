@@ -33,7 +33,7 @@ export const metadata: Metadata = {
 
 export default function HomePage(): React.JSX.Element {
   return (
-    <div className="home-shell bg-[#f8fafc] text-slate-900 dark:bg-[#071a2d] dark:text-slate-100 min-h-screen font-sans antialiased">
+    <div className="bg-[#f8fafc] text-slate-900 min-h-screen font-sans antialiased">
       <JsonLd data={buildWebPageSchema()} />
       <JsonLd data={buildProfessionalServiceSchema()} />
       <JsonLd data={buildFaqPageSchema(FAQ_COMMERCIAL_DB)} />

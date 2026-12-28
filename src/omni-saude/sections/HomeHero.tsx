@@ -5,7 +5,7 @@ import { HOME_HERO } from '@/omni-saude/data/home'
 
 function HeroBadge(): React.JSX.Element {
   return (
-    <span className="absolute -top-4 -left-4 skeuo-chip rounded-2xl px-4 py-3 flex items-center gap-space-xs shadow-lg">
+    <span className="absolute -top-4 -left-4 skeuo-chip rounded-xl px-4 py-3 flex items-center gap-space-xs shadow-lg">
       <AppIcon name="shield_lock" className="text-[20px] text-emerald-600" />
       <span className="flex flex-col leading-tight">
         <span className="font-label-caps text-label-caps uppercase tracking-wider text-slate-900">

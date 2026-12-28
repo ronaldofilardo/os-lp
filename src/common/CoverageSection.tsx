@@ -49,7 +49,7 @@ export function CoverageSection(): React.JSX.Element {
               className="skeuo-card flex flex-col p-space-md lg:p-space-lg rounded-2xl border border-slate-200/80 hover:border-sky-300 transition-colors"
             >
               <div className="flex items-center justify-between mb-space-sm">
-                <div className="w-10 h-10 rounded-xl bg-sky-50 dark:bg-sky-500/15 flex items-center justify-center text-sky-700 dark:text-sky-300">
+                <div className="w-10 h-10 rounded-xl bg-sky-50 flex items-center justify-center text-sky-700">
                   <AppIcon name={point.icon} className="text-[22px]" />
                 </div>
                 <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-500 bg-slate-100 px-2.5 py-1 rounded-full">
@@ -65,7 +65,7 @@ export function CoverageSection(): React.JSX.Element {
             </div>
           ))}
         </div>
-        <div className="flex flex-wrap items-center justify-between gap-4 p-space-md rounded-2xl bg-sky-50/70 dark:bg-sky-500/10 border border-sky-100 dark:border-sky-400/25">
+        <div className="flex flex-wrap items-center justify-between gap-4 p-space-md rounded-2xl bg-sky-50/70 border border-sky-100">
           <div className="flex items-center gap-3">
             <AppIcon name="handshake" className="text-sky-700 text-[24px]" />
             <p className="text-sm font-medium text-slate-800">

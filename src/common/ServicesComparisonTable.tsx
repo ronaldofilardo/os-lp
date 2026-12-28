@@ -58,17 +58,17 @@ export function ServicesComparisonTable(): React.JSX.Element {
               ))}
             </tr>
           </thead>
-          <tbody className="text-sm divide-y divide-slate-100 dark:divide-outline-variant/40">
+          <tbody className="text-sm divide-y divide-slate-100">
             {COMPARISON_ROWS.map((row) => (
-              <tr key={row.label} className="odd:bg-white even:bg-slate-50/70 hover:bg-sky-50/60 dark:odd:bg-[#09223b] dark:even:bg-[#071a2d] dark:hover:bg-[#0f3d67]/60 transition-colors">
+              <tr key={row.label} className="odd:bg-white even:bg-slate-50/70 hover:bg-sky-50/60 transition-colors">
                 <th
                   scope="row"
-                  className="sticky left-0 bg-sky-50/90 dark:bg-[#0a2a47] py-3.5 px-space-md text-slate-900 dark:text-slate-100 font-semibold text-left border-r border-slate-200 dark:border-outline-variant/40 text-sm"
+                  className="sticky left-0 bg-sky-50/90 py-3.5 px-space-md text-slate-900 font-semibold text-left border-r border-slate-200 text-sm"
                 >
                   {row.label}
                 </th>
                 {row.values.map((value, i) => (
-                  <td key={value} className="py-3.5 px-space-md text-slate-900 dark:text-slate-200 font-normal">
+                  <td key={value} className="py-3.5 px-space-md text-slate-900 font-normal">
                     <span className="flex items-start gap-2">
                       <AppIcon name="check_circle" className={`text-[18px] mt-0.5 shrink-0 ${COLUMN_ACCENTS[i % COLUMN_ACCENTS.length]?.icon ?? ''}`} />
                       <span>{value}</span>

@@ -18,7 +18,7 @@ export default function ThankYouPage(): React.JSX.Element {
     <div className="bg-[#f8fafc] text-slate-900 min-h-screen flex flex-col font-sans antialiased">
       <Header theme="light" />
       <main className="flex-1 flex items-center justify-center py-16 px-4 sm:px-6">
-        <div className="max-w-2xl w-full flex flex-col items-center skeuo-card p-8 sm:p-10 rounded-3xl bg-white border border-slate-200 shadow-xl">
+        <div className="max-w-2xl w-full flex flex-col items-center skeuo-card p-8 sm:p-10 rounded-2xl bg-white border border-slate-200 shadow-xl">
           <div className="w-16 h-16 rounded-full bg-emerald-100 flex items-center justify-center mb-5">
             <AppIcon name="verified" className="text-emerald-600 text-[36px]" />
           </div>

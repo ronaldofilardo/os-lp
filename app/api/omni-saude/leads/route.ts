@@ -40,7 +40,7 @@ export async function POST(request: Request): Promise<NextResponse> {
     const saved = await insertOmniSaudeLeadRecord(parsed.data, {
       ipAddress: clientIp,
       userAgent,
-      source: 'omni_saude_para_labs',
+      source: parsed.data.source ?? 'omni_saude_para_labs',
     })
 
     // Dispara notificação por e-mail para ronaldofilardo@gmail.com

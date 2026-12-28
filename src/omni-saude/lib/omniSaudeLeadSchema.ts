@@ -20,6 +20,7 @@ export const omniSaudeLeadSchema = z
     volume: z.string().trim().max(50).optional(),
     monthlyVolume: z.string().trim().max(50).optional(),
     message: z.string().trim().max(2000).optional(),
+    source: z.enum(['omni_saude_para_labs', 'omni_saude_cadastro']).optional(),
     lgpdConsent: z.literal(true, {
       errorMap: () => ({ message: 'É necessário aceitar o tratamento de dados (LGPD) para enviar.' }),
     }),

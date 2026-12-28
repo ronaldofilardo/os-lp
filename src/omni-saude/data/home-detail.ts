@@ -33,7 +33,7 @@ export const HOME_SECURITY_BANNER = {
   badge: 'Conformidade com a LGPD',
   title: 'Seus dados são seus. Ninguém vende, ninguém espiona.',
   description:
-    'Utilizamos criptografia padrão bancário (SHA-256 e TLS 1.3). Somente pessoas autorizadas por você conseguem visualizar seus documentos de saúde.',
+    'Seus documentos ficam criptografados em repouso e trafegam com TLS 1.3. Um hash SHA-256 comprova que nenhum laudo foi alterado. Somente pessoas autorizadas por você conseguem visualizar seus documentos de saúde.',
   ctaLabel: 'Ver detalhes de segurança',
   ctaHref: '/omni-saude/seguranca',
 } as const

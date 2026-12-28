@@ -25,7 +25,7 @@ import { CardGridSection } from '@/omni-saude/sections/CardGridSection'
 const SEO = omniPageSeo({
   title: 'Segurança e LGPD — Omni Saúde',
   description:
-    'Criptografia SHA-256 e TLS 1.3, Row Level Security e audit log completo. LGPD na prática, com a verdade sobre onde os dados ficam.',
+    'Criptografia em repouso, TLS 1.3, hash SHA-256 de integridade, Row Level Security e audit log completo. LGPD na prática, com a verdade sobre onde os dados ficam.',
   path: '/omni-saude/seguranca',
   crumbName: 'Segurança',
 })

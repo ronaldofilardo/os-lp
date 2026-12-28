@@ -34,7 +34,7 @@ export function FAQSection({
         <div
           className={
             light
-              ? 'space-y-px bg-slate-200 dark:bg-outline-variant/40 rounded-2xl overflow-hidden border border-slate-200 dark:border-outline-variant/50'
+              ? 'space-y-px bg-slate-200 rounded-2xl overflow-hidden border border-slate-200'
               : 'space-y-px bg-slate-800/60 rounded-2xl overflow-hidden border border-slate-800'
           }
         >

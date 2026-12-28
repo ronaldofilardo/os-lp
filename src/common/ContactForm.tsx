@@ -4,7 +4,7 @@ import { useContactForm } from '@/hooks'
 import { CONTACT_INTEREST_OPTIONS, ContactFormSuccess } from './ContactFormFeedback'
 
 const INPUT_CLASS =
-  'skeuo-input w-full h-11 px-3 rounded-xl text-slate-900 placeholder:text-slate-400 text-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0a2f51]'
+  'skeuo-input w-full h-11 px-3 rounded-xl text-slate-900 text-sm'
 const LABEL_CLASS = 'text-xs font-semibold text-slate-700'
 
 export function ContactForm(): React.JSX.Element {
@@ -76,7 +76,7 @@ export function ContactForm(): React.JSX.Element {
           id="contact-lgpd" name="lgpdConsent" type="checkbox"
           checked={formData.lgpdConsent}
           onChange={(e) => handleChange('lgpdConsent', e.target.checked)}
-          className="mt-0.5 h-4 w-4 rounded border-slate-300 text-sky-600 focus-visible:outline-2 focus-visible:outline-[#0a2f51]"
+          className="mt-0.5 h-4 w-4 rounded border-slate-300 text-sky-600"
           required
         />
         <span className="text-xs text-slate-600 leading-relaxed">

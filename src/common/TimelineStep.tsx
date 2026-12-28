@@ -27,13 +27,13 @@ function ringClass(color: 'primary' | 'secondary', theme: TimelineTheme): string
 
 function titleClass(theme: TimelineTheme): string {
   return theme === 'light'
-    ? 'font-headline-sm text-headline-sm text-slate-900'
+    ? 'font-headline-sm text-headline-sm text-slate-900 transition-colors duration-200 group-hover:text-slate-950'
     : 'font-headline-sm text-headline-sm text-on-surface'
 }
 
 function descriptionClass(theme: TimelineTheme): string {
   return theme === 'light'
-    ? 'font-body-sm text-body-sm text-slate-600'
+    ? 'font-body-sm text-body-sm text-slate-600 transition-colors duration-200 group-hover:text-slate-700'
     : 'font-body-sm text-body-sm text-on-surface-variant'
 }
 
@@ -64,11 +64,11 @@ export function TimelineStep({
           {label}
         </span>
       </div>
-      <span className={`${titleClass(theme)} transition-colors duration-200 group-hover:text-slate-950`}>
+      <span className={titleClass(theme)}>
         {title}
       </span>
       {description ? (
-        <p className={`${descriptionClass(theme)} transition-colors duration-200 group-hover:text-slate-700`}>
+        <p className={descriptionClass(theme)}>
           {description}
         </p>
       ) : null}

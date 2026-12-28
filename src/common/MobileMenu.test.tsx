@@ -3,52 +3,60 @@ import { fireEvent, render, screen } from '@testing-library/react'
 import { MobileMenu } from './MobileMenu'
 import { NAV_LINKS } from './navLinks'
 
-function panel(): HTMLElement {
-  return screen.getByRole('navigation', { name: 'Navegação móvel', hidden: true })
+function openMenu(): HTMLElement {
+  render(<MobileMenu />)
+  const trigger = screen.getByRole('button', { name: 'Abrir menu' })
+  fireEvent.click(trigger)
+  return trigger
 }
 
 describe('MobileMenu', () => {
-  it('starts closed', () => {
+  it('starts closed without a dialog in the page', () => {
     render(<MobileMenu />)
     expect(screen.getByRole('button', { name: 'Abrir menu' })).toHaveAttribute('aria-expanded', 'false')
-    expect(panel()).toHaveClass('invisible')
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
   })
 
-  it('opens and closes with the toggle button', () => {
-    render(<MobileMenu />)
-    fireEvent.click(screen.getByRole('button', { name: 'Abrir menu' }))
-    expect(screen.getByRole('button', { name: 'Fechar menu' })).toHaveAttribute('aria-expanded', 'true')
-    expect(panel()).not.toHaveClass('invisible')
-    fireEvent.click(screen.getByRole('button', { name: 'Fechar menu' }))
-    expect(panel()).toHaveClass('invisible')
+  it('opens a modal dialog and moves focus to the first link', () => {
+    openMenu()
+    const dialog = screen.getByRole('dialog', { name: 'Menu de navegação' })
+    expect(dialog).toHaveAttribute('aria-modal', 'true')
+    expect(screen.getByRole('link', { name: NAV_LINKS[0]?.label ?? '' })).toHaveFocus()
+    expect(document.body.style.overflow).toBe('hidden')
   })
 
   it('lists every navigation link plus the call to action', () => {
-    render(<MobileMenu />)
-    for (const link of NAV_LINKS) {
-      expect(screen.getByRole('link', { name: link.label, hidden: true })).toHaveAttribute('href', link.href)
-    }
-    expect(screen.getByRole('link', { name: /Diagnóstico|Orçamento/, hidden: true })).toHaveAttribute('href', '#contato')
+    openMenu()
+    const hrefs = screen.getAllByRole('link').map((link) => link.getAttribute('href'))
+    expect(hrefs).toEqual(expect.arrayContaining(NAV_LINKS.map((link) => link.href)))
+    expect(screen.getByRole('link', { name: /Diagnóstico/ })).toHaveAttribute('href', '#contato')
   })
 
-  it('closes after tapping a link', () => {
-    render(<MobileMenu />)
-    fireEvent.click(screen.getByRole('button', { name: 'Abrir menu' }))
+  it('closes after tapping a link and returns focus to the trigger', () => {
+    const trigger = openMenu()
     fireEvent.click(screen.getByRole('link', { name: 'Projetos' }))
-    expect(panel()).toHaveClass('invisible')
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
+    expect(trigger).toHaveFocus()
+    expect(document.body.style.overflow).toBe('')
   })
 
   it('closes with the Escape key', () => {
-    render(<MobileMenu />)
-    fireEvent.click(screen.getByRole('button', { name: 'Abrir menu' }))
+    openMenu()
     fireEvent.keyDown(window, { key: 'Escape' })
-    expect(panel()).toHaveClass('invisible')
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
+  })
+
+  it('keeps Tab inside the dialog', () => {
+    openMenu()
+    const links = screen.getAllByRole('link')
+    links.at(-1)?.focus()
+    fireEvent.keyDown(window, { key: 'Tab' })
+    expect(links.at(0)).toHaveFocus()
   })
 
   it('ignores other keys', () => {
-    render(<MobileMenu />)
-    fireEvent.click(screen.getByRole('button', { name: 'Abrir menu' }))
+    openMenu()
     fireEvent.keyDown(window, { key: 'Enter' })
-    expect(panel()).not.toHaveClass('invisible')
+    expect(screen.getByRole('dialog')).toBeInTheDocument()
   })
 })
