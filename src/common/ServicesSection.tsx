@@ -8,7 +8,7 @@ export function ServicesSection(): React.JSX.Element {
   const services = getAllServicesDTO()
 
   return (
-    <section className="w-full py-space-lg md:py-space-xl bg-[#f8fafc] border-t border-slate-200" id="servicos">
+    <section className="w-full py-space-lg md:py-space-xl bg-[#f8fafc] dark:bg-[#071a2d] border-t border-slate-200 dark:border-outline-variant/40" id="servicos">
       <div className="max-w-container mx-auto px-margin-mobile md:px-margin-tablet lg:px-margin">
         <SectionHeader
           eyebrow="// Ofertas Comerciais de Alto Valor"
@@ -31,7 +31,7 @@ export function ServicesSection(): React.JSX.Element {
             <AppIcon name="assignment" className="text-[18px]" />
             <span>Solicitar Diagnóstico de Viabilidade</span>
           </a>
-          <span className="text-sm text-slate-500">
+          <span className="text-sm text-slate-500 dark:text-slate-400">
             Triagem técnica preliminar sem custo • Atendimento direto com Arquiteto Sênior
           </span>
         </div>

@@ -24,18 +24,18 @@ export function ServiceCard({ service }: ServiceCardProps): JSX.Element {
         </div>
       )}
       <div className="flex flex-col gap-space-sm">
-        <div className={`skeuo-chip w-12 h-12 rounded-xl flex items-center justify-center ${isHighlighted ? 'text-sky-600' : 'text-slate-600'}`}>
+        <div className={`skeuo-chip w-12 h-12 rounded-xl flex items-center justify-center ${isHighlighted ? 'text-sky-600 dark:text-sky-300' : 'text-slate-600 dark:text-slate-300'}`}>
           <AppIcon name={service.icon} className="text-[24px]" />
         </div>
-        <h3 className="text-xl font-bold text-slate-900 tracking-tight">{service.title}</h3>
-        <p className="text-sm font-normal text-slate-700 leading-relaxed">{service.description}</p>
+        <h3 className="text-xl font-bold text-slate-900 dark:text-slate-100 tracking-tight">{service.title}</h3>
+        <p className="text-sm font-normal text-slate-700 dark:text-slate-300 leading-relaxed">{service.description}</p>
       </div>
       <div className="pt-space-lg">
         <a
           className={`w-full inline-flex items-center justify-center px-space-md py-2.5 rounded-xl text-sm font-semibold ${
             isHighlighted
               ? 'skeuo-button-primary text-white'
-              : 'skeuo-button-ghost text-slate-700'
+              : 'skeuo-button-ghost text-slate-700 dark:text-slate-100'
           }`}
           href="#contato"
         >

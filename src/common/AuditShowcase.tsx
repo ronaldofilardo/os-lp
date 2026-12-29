@@ -46,7 +46,7 @@ export function AuditShowcase(): React.JSX.Element {
           )
         })}
       </div>
-      <div className="order-first lg:order-none lg:col-span-7 relative h-[300px] sm:h-[360px] lg:h-auto lg:min-h-[440px] rounded-xl border border-outline-variant/50 bg-surface-container-lowest/60 overflow-hidden">
+      <div className="order-first lg:order-none lg:col-span-7 relative h-[300px] sm:h-[360px] lg:h-auto lg:min-h-[440px] rounded-xl border border-outline-variant/50 bg-surface-container-low dark:bg-[#051321] overflow-hidden">
         <LazyOnView fallback={<SceneFallback />}>
           <LazyStrangler step={step} />
         </LazyOnView>

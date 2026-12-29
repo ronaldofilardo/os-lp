@@ -11,7 +11,7 @@ export function ProjectsSection(): React.JSX.Element {
   const projects = getAllProjectsDTO()
 
   return (
-    <section className="w-full py-space-lg md:py-space-xl bg-white" id="projetos">
+    <section className="w-full py-space-lg md:py-space-xl bg-white dark:bg-[#071a2d]" id="projetos">
       <div className="max-w-container mx-auto px-margin-mobile md:px-margin-tablet lg:px-margin">
         <SectionHeader
           eyebrow="// Cases e Portfólio"
@@ -31,7 +31,7 @@ export function ProjectsSection(): React.JSX.Element {
             </Reveal>
           ))}
         </div>
-        <p className="md:hidden mt-space-sm text-center text-sm text-slate-500">← deslize para ver os projetos →</p>
+        <p className="md:hidden mt-space-sm text-center text-sm text-slate-500 dark:text-slate-400">← deslize para ver os projetos →</p>
       </div>
     </section>
   )

@@ -28,14 +28,14 @@ export function CardGridSection({
   return (
     <section
       id={anchorId}
-      className={surface === 'white' ? 'py-12 md:py-16 bg-white border-y border-slate-200' : 'py-12 md:py-16'}
+      className={surface === 'white' ? 'py-12 md:py-16 bg-white dark:bg-[#071a2d] border-y border-slate-200 dark:border-outline-variant/40' : 'py-12 md:py-16'}
     >
       <div className="max-w-container mx-auto px-margin-mobile md:px-margin-tablet lg:px-margin">
         {title ? (
           <Reveal className="max-w-2xl mb-space-xl">
-            <h2 className="font-headline-lg text-2xl md:text-3xl font-semibold text-slate-900">{title}</h2>
+            <h2 className="font-headline-lg text-2xl md:text-3xl font-semibold text-slate-900 dark:text-slate-100">{title}</h2>
             {description ? (
-              <p className="text-body-md text-slate-600 mt-space-xs">{description}</p>
+              <p className="text-body-md text-slate-600 dark:text-slate-300 mt-space-xs">{description}</p>
             ) : null}
           </Reveal>
         ) : null}

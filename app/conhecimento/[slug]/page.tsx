@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation'
 import { MDXRemote } from 'next-mdx-remote/rsc'
 import remarkGfm from 'remark-gfm'
 import { SITE } from '@/config/site'
+import { buildPageMetadata } from '@/lib/metadata'
 import { getKnowledgeDocBySlug, getKnowledgeSlugs } from '@/lib/knowledge'
 import { JsonLd } from '@/common/JsonLd'
 import { Header } from '@/common/Header'
@@ -23,35 +24,13 @@ export async function generateMetadata({ params }: KnowledgePageProps): Promise<
   const { slug } = await params
   const doc = getKnowledgeDocBySlug(slug)
   if (!doc) return {}
-  const url = `/conhecimento/${doc.slug}`
-  return {
+  return buildPageMetadata({
     title: `${doc.title} — ${SITE.name}`,
     description: doc.description,
+    path: `/conhecimento/${doc.slug}`,
+    type: 'article',
     authors: [{ name: SITE.name }],
-    alternates: { canonical: url },
-    openGraph: {
-      title: `${doc.title} — ${SITE.name}`,
-      description: doc.description,
-      url: `${SITE.domain}${url}`,
-      siteName: SITE.name,
-      type: 'article',
-      locale: 'pt_BR',
-      images: [
-        {
-          url: SITE.ogImage,
-          width: 1200,
-          height: 630,
-          alt: doc.title,
-        },
-      ],
-    },
-    twitter: {
-      card: 'summary_large_image',
-      title: `${doc.title} — ${SITE.name}`,
-      description: doc.description,
-      images: [SITE.ogImage],
-    },
-  }
+  })
 }
 
 export default async function KnowledgePage({ params }: KnowledgePageProps): Promise<React.JSX.Element> {
@@ -61,14 +40,8 @@ export default async function KnowledgePage({ params }: KnowledgePageProps): Pro
   const url = `/conhecimento/${doc.slug}`
 
   return (
-    <div className="bg-background text-on-surface min-h-screen font-sans antialiased dark">
-      <JsonLd
-        data={buildTechArticleSchema({
-          title: doc.title,
-          description: doc.description,
-          path: url,
-        })}
-      />
+    <div className="bg-background text-on-surface min-h-screen font-sans antialiased">
+      <JsonLd data={buildTechArticleSchema({ title: doc.title, description: doc.description, path: url })} />
       <JsonLd
         data={buildBreadcrumbSchema([
           { name: 'Omni Sistemas', path: '/' },
@@ -84,13 +57,9 @@ export default async function KnowledgePage({ params }: KnowledgePageProps): Pro
       <main className="w-full py-space-xl pt-24">
         <div className="max-w-container mx-auto px-margin-mobile md:px-margin-tablet lg:px-margin">
           <nav aria-label="Breadcrumb" className="font-code-sm text-code-sm text-on-surface-variant mb-space-md">
-            <Link href="/" className="hover:text-primary transition-colors">
-              Omni Sistemas
-            </Link>
+            <Link href="/" className="hover:text-primary transition-colors">Omni Sistemas</Link>
             <span aria-hidden="true"> / </span>
-            <Link href="/conhecimento" className="hover:text-primary transition-colors">
-              Base de Conhecimento
-            </Link>
+            <Link href="/conhecimento" className="hover:text-primary transition-colors">Base de Conhecimento</Link>
             <span aria-hidden="true"> / </span>
             <span>{doc.title}</span>
           </nav>

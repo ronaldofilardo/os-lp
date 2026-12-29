@@ -3,9 +3,10 @@
 import { useRef } from 'react'
 import { useFrame } from '@react-three/fiber'
 import type { Group } from 'three'
+import { useIsDarkTheme } from '@/hooks/useIsDarkTheme'
 import { CanvasHost } from './CanvasHost'
 import { Module } from './Module'
-import { PALETTE } from './palette'
+import { getThreePalette, type ThreePalette } from './palette'
 import { GRID_COLUMNS, MODULE_COUNT } from './stranglerState'
 
 interface StranglerSceneProps {
@@ -20,7 +21,12 @@ function rowOf(index: number): number {
   return Math.floor(index / GRID_COLUMNS)
 }
 
-function ModuleGrid({ step }: StranglerSceneProps): React.JSX.Element {
+interface ModuleGridProps extends StranglerSceneProps {
+  readonly isDark: boolean
+  readonly palette: ThreePalette
+}
+
+function ModuleGrid({ step, isDark, palette }: ModuleGridProps): React.JSX.Element {
   const gridRef = useRef<Group>(null)
   const indexes = Array.from({ length: MODULE_COUNT }, (_, index) => index)
 
@@ -39,6 +45,8 @@ function ModuleGrid({ step }: StranglerSceneProps): React.JSX.Element {
           step={step}
           positionX={columnOf(index) - (GRID_COLUMNS - 1) / 2}
           positionZ={rowOf(index) - 1.5}
+          isDark={isDark}
+          palette={palette}
         />
       ))}
     </group>
@@ -46,11 +54,14 @@ function ModuleGrid({ step }: StranglerSceneProps): React.JSX.Element {
 }
 
 export function StranglerScene({ step }: StranglerSceneProps): React.JSX.Element {
+  const isDark = useIsDarkTheme()
+  const palette = getThreePalette(isDark)
+
   return (
     <CanvasHost cameraX={0} cameraY={5.2} cameraZ={6.4} designAspect={1.55}>
-      <ambientLight intensity={0.55} />
-      <pointLight position={[3, 6, 4]} intensity={90} color={PALETTE.primarySoft} />
-      <ModuleGrid step={step} />
+      <ambientLight intensity={isDark ? 0.55 : 1.15} />
+      <pointLight position={[3, 6, 4]} intensity={isDark ? 90 : 42} color={palette.primarySoft} />
+      <ModuleGrid step={step} isDark={isDark} palette={palette} />
     </CanvasHost>
   )
 }

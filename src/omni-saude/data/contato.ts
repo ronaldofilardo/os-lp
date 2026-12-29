@@ -60,7 +60,7 @@ export const CONTATO_AUDIENCE_CARDS: readonly ContactAudienceCard[] = [
 
 export const CONTATO_CHANNELS_SECTION = {
   title: 'Canais Diretos de Atendimento',
-  description: 'Nossa equipe responde em até 24 horas úteis.',
+  description: 'Atendimento humano direto com a equipe Omni Saúde, sem robô de triagem, com resposta em até 24 horas úteis.',
 } as const
 
 export const CONTATO_CHANNELS: readonly ContactChannel[] = [

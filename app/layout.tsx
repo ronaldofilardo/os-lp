@@ -3,25 +3,12 @@ import { Manrope, Source_Sans_3, JetBrains_Mono } from 'next/font/google'
 import { SITE } from '@/config/site'
 import { JsonLd } from '@/common/JsonLd'
 import { buildOrganizationSchema, buildWebSiteSchema } from '@/lib/schemas'
+import { THEME_INIT_SCRIPT } from '@/lib/themeInitScript'
 import './globals.css'
 
-const manrope = Manrope({
-  subsets: ['latin'],
-  variable: '--font-heading',
-  display: 'swap',
-})
-
-const sourceSans = Source_Sans_3({
-  subsets: ['latin'],
-  variable: '--font-body',
-  display: 'swap',
-})
-
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ['latin'],
-  variable: '--font-jetbrains-mono',
-  display: 'swap',
-})
+const manrope = Manrope({ subsets: ['latin'], variable: '--font-heading', display: 'swap' })
+const sourceSans = Source_Sans_3({ subsets: ['latin'], variable: '--font-body', display: 'swap' })
+const jetbrainsMono = JetBrains_Mono({ subsets: ['latin'], variable: '--font-jetbrains-mono', display: 'swap' })
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.domain),
@@ -38,9 +25,7 @@ export const metadata: Metadata = {
     shortcut: '/favicon-48.png',
     apple: '/apple-touch-icon.png',
   },
-  alternates: {
-    canonical: '/',
-  },
+  alternates: { canonical: '/' },
   openGraph: {
     title: `${SITE.name} — ${SITE.tagline}`,
     description: SITE.shortDescription,
@@ -69,8 +54,11 @@ export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
   viewportFit: 'cover',
-  colorScheme: 'light',
-  themeColor: '#f8fafc',
+  colorScheme: 'light dark',
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#f8fafc' },
+    { media: '(prefers-color-scheme: dark)', color: '#071a2d' },
+  ],
 }
 
 export default function RootLayout({
@@ -79,15 +67,17 @@ export default function RootLayout({
   return (
     <html
       lang={SITE.lang}
+      suppressHydrationWarning
       className={`${manrope.variable} ${sourceSans.variable} ${jetbrainsMono.variable}`}
     >
       <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
         <noscript>
           <style>{'.reveal{opacity:1;transform:none}'}</style>
         </noscript>
         <link rel="describedby" href="/llms.txt" />
       </head>
-      <body className="bg-[#f8fafc] text-slate-900 font-sans text-body-md flex flex-col min-h-screen antialiased">
+      <body className="bg-[#f8fafc] text-slate-900 dark:bg-[#071a2d] dark:text-slate-100 font-sans text-body-md flex flex-col min-h-screen antialiased">
         <JsonLd data={buildOrganizationSchema()} />
         <JsonLd data={buildWebSiteSchema()} />
         {children}

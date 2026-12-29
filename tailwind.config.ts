@@ -1,12 +1,13 @@
 import type { Config } from 'tailwindcss'
 import { tokens } from './src/tokens'
+import { themeColors } from './src/themeColors'
 
 export default {
   darkMode: 'class',
   content: ['./app/**/*.{ts,tsx}', './src/**/*.{ts,tsx}'],
   theme: {
     extend: {
-      colors: tokens.colors,
+      colors: themeColors,
       fontFamily: {
         display: ['var(--font-heading)', 'system-ui', '-apple-system', 'sans-serif'],
         'headline-sm': ['var(--font-heading)', 'system-ui', '-apple-system', 'sans-serif'],

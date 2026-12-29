@@ -4,6 +4,7 @@ import { BeforeAfter } from '@/omni-saude/components/BeforeAfter'
 import { FinalCta } from '@/omni-saude/components/FinalCta'
 import { InfoCard } from '@/omni-saude/components/InfoCard'
 import { PageHero } from '@/omni-saude/components/PageHero'
+import { MEDICOS_CONSULTA_PHOTO } from '@/omni-saude/data/editorial-photos'
 import {
   MEDICOS_FLOW_SECTION,
   MEDICOS_FLOW_STEPS,
@@ -42,6 +43,7 @@ export default function MedicosPage(): React.JSX.Element {
         title={MEDICOS_BEFORE_AFTER.title}
         before={MEDICOS_BEFORE_AFTER.before}
         after={MEDICOS_BEFORE_AFTER.after}
+        media={MEDICOS_CONSULTA_PHOTO}
       />
       <FinalCta
         title={MEDICOS_FINAL_CTA.title}

@@ -11,20 +11,20 @@ const TONE_CLASS = {
     error: 'text-error',
   },
   light: {
-    primary: 'text-sky-600',
-    secondary: 'text-emerald-600',
-    error: 'text-rose-600',
+    primary: 'text-sky-700 dark:text-sky-300',
+    secondary: 'text-emerald-700 dark:text-emerald-300',
+    error: 'text-rose-700 dark:text-rose-300',
   },
 } as const
 
 const TITLE_CLASS = {
   dark: 'text-on-surface',
-  light: 'text-slate-900',
+  light: 'text-slate-900 dark:text-slate-100',
 } as const
 
 const DESC_CLASS = {
   dark: 'text-on-surface-variant',
-  light: 'text-slate-600',
+  light: 'text-slate-600 dark:text-slate-300',
 } as const
 
 interface SectionHeaderProps {

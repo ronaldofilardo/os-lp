@@ -27,7 +27,7 @@ const problems = [
 
 export function ProblemSection(): JSX.Element {
   return (
-    <section className="w-full py-space-lg md:py-space-xl bg-[#f8fafc] border-y border-slate-200" id="problema">
+    <section className="w-full py-space-lg md:py-space-xl bg-[#f8fafc] dark:bg-[#071a2d] border-y border-slate-200 dark:border-outline-variant/40" id="problema">
       <div className="max-w-container mx-auto px-margin-mobile md:px-margin-tablet lg:px-margin">
         <SectionHeader
           eyebrow="// Gargalos Operacionais"

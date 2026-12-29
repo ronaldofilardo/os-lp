@@ -13,7 +13,7 @@ import { buildCadastroWhatsAppUrl } from '@/omni-saude/lib/cadastroWhatsAppUrl'
 import { FieldRow, LgpdConsent } from './CadastroFields'
 
 const PRIMARY_CLASS = 'skeuo-button-emerald inline-flex items-center justify-center gap-space-xs min-h-11 px-6 py-3 rounded-xl text-white text-sm font-semibold whitespace-nowrap disabled:opacity-60 disabled:cursor-not-allowed'
-const GHOST_CLASS = 'skeuo-button-ghost inline-flex items-center justify-center min-h-11 px-6 py-3 rounded-xl text-slate-700 text-sm font-semibold disabled:opacity-60 disabled:cursor-not-allowed'
+const GHOST_CLASS = 'skeuo-button-ghost inline-flex items-center justify-center min-h-11 px-6 py-3 rounded-xl text-slate-700 dark:text-slate-100 text-sm font-semibold disabled:opacity-60 disabled:cursor-not-allowed'
 
 export function CadastroBusinessForm({ onBack }: { readonly onBack: () => void }): React.JSX.Element {
   const form = useCadastroLeadForm()
@@ -22,11 +22,11 @@ export function CadastroBusinessForm({ onBack }: { readonly onBack: () => void }
   if (form.state.status === 'success') {
     return (
       <div role="status" className="skeuo-card-emerald rounded-2xl p-6 mt-space-md flex flex-col gap-space-sm">
-        <span className="font-headline-sm text-headline-sm text-slate-900 inline-flex items-center gap-space-xs">
-          <AppIcon name="check_circle" className="text-icon-lg text-emerald-700" />
+        <span className="font-headline-sm text-headline-sm text-slate-900 dark:text-slate-100 inline-flex items-center gap-space-xs">
+          <AppIcon name="check_circle" className="text-icon-lg text-emerald-700 dark:text-emerald-300" />
           {CADASTRO_SUCCESS.title}
         </span>
-        <p className="text-body-md text-slate-700">{CADASTRO_SUCCESS.description}</p>
+        <p className="text-body-md text-slate-700 dark:text-slate-300">{CADASTRO_SUCCESS.description}</p>
         <div className="flex flex-col sm:flex-row gap-space-sm">
           <a href={buildCadastroWhatsAppUrl(form.values)} target="_blank" rel="noopener noreferrer" className={PRIMARY_CLASS}>
             <AppIcon name="chat" className="text-icon-md" />
@@ -43,10 +43,10 @@ export function CadastroBusinessForm({ onBack }: { readonly onBack: () => void }
   return (
     <form noValidate onSubmit={form.submitForm} aria-busy={isSubmitting} className="flex flex-col gap-space-sm mt-space-md">
       <div className="skeuo-card-sky rounded-2xl p-5">
-        <span className="font-headline-sm text-headline-sm text-slate-900">{CADASTRO_BUSINESS_NOTICE.title}</span>
-        <p className="text-body-sm text-slate-700 mt-1">{CADASTRO_BUSINESS_NOTICE.description}</p>
+        <span className="font-headline-sm text-headline-sm text-slate-900 dark:text-slate-100">{CADASTRO_BUSINESS_NOTICE.title}</span>
+        <p className="text-body-sm text-slate-700 dark:text-slate-300 mt-1">{CADASTRO_BUSINESS_NOTICE.description}</p>
       </div>
-      <p className="text-body-sm text-slate-600">{CADASTRO_REQUIRED_NOTE}</p>
+      <p className="text-body-sm text-slate-600 dark:text-slate-300">{CADASTRO_REQUIRED_NOTE}</p>
       {CADASTRO_BUSINESS_FIELDS.map((field) => (
         <FieldRow
           key={field.id}
@@ -64,7 +64,7 @@ export function CadastroBusinessForm({ onBack }: { readonly onBack: () => void }
         onChange={form.updateConsent}
       />
       {form.state.status === 'error' ? (
-        <div role="alert" className="p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-sm">
+        <div role="alert" className="p-3 rounded-xl bg-rose-50 dark:bg-rose-950/60 border border-rose-200 dark:border-rose-400/40 text-rose-800 dark:text-rose-200 text-sm">
           {form.state.message}
         </div>
       ) : null}

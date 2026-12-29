@@ -17,12 +17,12 @@ export function DataLocationTable({
   rows,
 }: DataLocationTableProps): React.JSX.Element {
   return (
-    <section className="py-12 md:py-16 bg-white border-y border-slate-200">
+    <section className="py-12 md:py-16 bg-white dark:bg-[#071a2d] border-y border-slate-200 dark:border-outline-variant/40">
       <div className="max-w-container mx-auto px-margin-mobile md:px-margin-tablet lg:px-margin">
         <Reveal className="max-w-2xl mb-space-xl">
-          <h2 className="font-headline-lg text-2xl md:text-3xl font-semibold text-slate-900">{title}</h2>
+          <h2 className="font-headline-lg text-2xl md:text-3xl font-semibold text-slate-900 dark:text-slate-100">{title}</h2>
           {description ? (
-            <p className="text-body-md text-slate-600 mt-space-xs">{description}</p>
+            <p className="text-body-md text-slate-600 dark:text-slate-300 mt-space-xs">{description}</p>
           ) : null}
         </Reveal>
         <Reveal className="max-w-3xl">
@@ -32,13 +32,13 @@ export function DataLocationTable({
                 <div
                   key={row.label}
                   className={`flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-space-lg px-6 py-4 ${
-                    index < rows.length - 1 ? 'border-b border-slate-100' : ''
+                    index < rows.length - 1 ? 'border-b border-slate-100 dark:border-outline-variant/35' : ''
                   }`}
                 >
-                  <dt className="font-label-caps text-label-caps uppercase tracking-wider text-slate-500 min-w-[9rem]">
+                  <dt className="font-label-caps text-label-caps uppercase tracking-wider text-slate-500 dark:text-slate-400 min-w-[9rem]">
                     {row.label}
                   </dt>
-                  <dd className="m-0 text-body-md font-semibold text-slate-900">{row.value}</dd>
+                  <dd className="m-0 text-body-md font-semibold text-slate-900 dark:text-slate-100">{row.value}</dd>
                 </div>
               ))}
             </dl>

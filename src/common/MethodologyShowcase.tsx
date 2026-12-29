@@ -21,7 +21,7 @@ export function MethodologyShowcase(): React.JSX.Element {
 
   return (
     <div ref={ref} className="grid grid-cols-1 lg:grid-cols-12 gap-space-md lg:gap-space-lg items-stretch">
-      <div className="lg:col-span-5 relative h-[280px] sm:h-[340px] lg:h-auto lg:min-h-[460px] rounded-xl border border-outline-variant/50 bg-surface-container-lowest/60 overflow-hidden">
+      <div className="lg:col-span-5 relative h-[280px] sm:h-[340px] lg:h-auto lg:min-h-[460px] rounded-xl border border-outline-variant/50 bg-surface-container-low dark:bg-[#051321] overflow-hidden">
         <LazyOnView fallback={<SceneFallback />}>
           <LazyPillars activeIndex={activeIndex} onSelect={setActiveIndex} />
         </LazyOnView>

@@ -8,10 +8,10 @@ export const CONTACT_INTEREST_OPTIONS = [
 
 export function ContactFormSuccess(): React.JSX.Element {
   return (
-    <div className="p-space-lg rounded-2xl bg-emerald-50 border border-emerald-200 text-center">
-      <AppIcon name="check_circle" className="text-emerald-600 text-[32px] mb-2 block mx-auto" />
-      <h3 className="font-display text-lg font-semibold text-emerald-800">Solicitação de Diagnóstico Recebida</h3>
-      <p className="text-sm text-slate-600 mt-1">
+    <div className="p-space-lg rounded-2xl bg-emerald-50 dark:bg-emerald-500/15 border border-emerald-200 dark:border-emerald-400/35 text-center">
+      <AppIcon name="check_circle" className="text-emerald-600 dark:text-emerald-400 text-[32px] mb-2 block mx-auto" />
+      <h3 className="font-display text-lg font-semibold text-emerald-800 dark:text-emerald-200">Solicitação de Diagnóstico Recebida</h3>
+      <p className="text-sm text-slate-600 dark:text-slate-300 mt-1">
         Análise preliminar pelo Arquiteto Ronaldo Filardo. Redirecionando para confirmação...
       </p>
     </div>

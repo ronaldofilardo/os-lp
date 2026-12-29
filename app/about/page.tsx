@@ -1,7 +1,8 @@
-import { AppIcon } from '@/common/icons'
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import { AppIcon } from '@/common/icons'
 import { Header, Footer } from '@/common'
+import { CompanyRegistrySidebar } from '@/common/CompanyRegistrySidebar'
 import { buildPageMetadata } from '@/lib/metadata'
 import { JsonLd } from '@/common/JsonLd'
 import { buildWebPageSchema, buildBreadcrumbSchema } from '@/lib/schemas'
@@ -10,55 +11,39 @@ const TITLE = `Sobre a Omni Sistemas — 30 Anos de Engenharia de Software`
 const DESCRIPTION =
   'Conheça a Omni Sistemas: desde 1996 sob liderança de Ronaldo Filardo, unindo rigor científico, norma ASD-STE100 e sistemas corporativos de alta escala.'
 
-export const metadata: Metadata = buildPageMetadata({
-  title: TITLE,
-  description: DESCRIPTION,
-  path: '/about',
-})
+export const metadata: Metadata = buildPageMetadata({ title: TITLE, description: DESCRIPTION, path: '/about' })
+
+const CARD = 'bg-white dark:bg-[#09223b] p-6 sm:p-8 rounded-2xl border border-slate-200/80 dark:border-outline-variant/50 shadow-sm'
+const HEADING = 'text-2xl font-bold text-[#0A192F] dark:text-slate-100 mb-4'
 
 export default function AboutPage(): React.JSX.Element {
   return (
-    <div className="bg-[#f8fafc] text-slate-900 min-h-screen flex flex-col font-sans antialiased">
-      <JsonLd
-        data={buildWebPageSchema({
-          title: TITLE,
-          description: DESCRIPTION,
-          path: '/about',
-        })}
-      />
-      <JsonLd
-        data={buildBreadcrumbSchema([
-          { name: 'Página Inicial', path: '/' },
-          { name: 'Sobre a Empresa', path: '/about' },
-        ])}
-      />
+    <div className="bg-[#f8fafc] dark:bg-[#071a2d] text-slate-900 dark:text-slate-100 min-h-screen flex flex-col font-sans antialiased">
+      <JsonLd data={buildWebPageSchema({ title: TITLE, description: DESCRIPTION, path: '/about' })} />
+      <JsonLd data={buildBreadcrumbSchema([{ name: 'Página Inicial', path: '/' }, { name: 'Sobre a Empresa', path: '/about' }])} />
       <Header theme="light" />
-
       <main className="flex-1 max-w-container mx-auto px-margin-mobile md:px-margin-tablet lg:px-margin pt-28 pb-16">
-        <nav aria-label="Breadcrumb" className="text-xs text-slate-500 mb-6 flex items-center gap-2">
-          <Link href="/" className="hover:text-sky-600 transition-colors">Início</Link>
+        <nav aria-label="Breadcrumb" className="text-xs text-slate-500 dark:text-slate-400 mb-6 flex items-center gap-2">
+          <Link href="/" className="hover:text-sky-600 dark:hover:text-sky-300 transition-colors">Início</Link>
           <span>/</span>
-          <span className="text-slate-800 font-medium">Sobre</span>
+          <span className="text-slate-800 dark:text-slate-200 font-medium">Sobre</span>
         </nav>
-
         <header className="mb-12 max-w-3xl">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-50 border border-sky-200 text-sky-800 text-xs font-semibold mb-4">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-50 dark:bg-sky-500/15 border border-sky-200 dark:border-sky-400/35 text-sky-800 dark:text-sky-200 text-xs font-semibold mb-4">
             <AppIcon name="verified" className="text-[16px]" />
             <span>Desde 1996 • Três Décadas de Engenharia Contínua</span>
           </div>
-          <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-[#0A192F] mb-4">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-[#0A192F] dark:text-slate-50 mb-4">
             Sobre a Omni Sistemas
           </h1>
-          <p className="text-lg text-slate-600 leading-relaxed">
-            Uma softhouse boutique de engenharia de software preventiva, especializada em plataformas sob medida,
-            automação profunda de APIs e modernização segura de legados corporativos.
+          <p className="text-lg text-slate-600 dark:text-slate-300 leading-relaxed">
+            Uma softhouse boutique de engenharia de software preventiva, especializada em plataformas sob medida, automação profunda de APIs e modernização segura de legados corporativos.
           </p>
         </header>
-
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
-          <section className="lg:col-span-8 flex flex-col gap-8 text-slate-700 leading-relaxed text-base">
-            <div className="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200/80 shadow-sm">
-              <h2 className="text-2xl font-bold text-[#0A192F] mb-4">1. Origem e Fundação em 1996</h2>
+          <section className="lg:col-span-8 flex flex-col gap-8 text-slate-700 dark:text-slate-300 leading-relaxed text-base">
+            <div className={CARD}>
+              <h2 className={HEADING}>1. Origem e Fundação em 1996</h2>
               <p className="mb-4">
                 A gênese da Omni Sistemas ocorreu em 1996, quando seu fundador, Ronaldo Domingues Filardo, desenvolveu o software pioneiro ANTHROPO em VBA para Microsoft Excel, acumulando mais de 50.000 avaliações clínicas e físicas processadas. Esse projeto inicial estabeleceu um princípio inegociável mantido por 30 anos: o código de missão crítica deve operar com modelos matemáticos determinísticos e validações formais.
               </p>
@@ -66,9 +51,8 @@ export default function AboutPage(): React.JSX.Element {
                 Ao longo de três décadas ininterruptas de evolução tecnológica, a softhouse atravessou todos os grandes ciclos de transformação da computação comercial — desde planilhas programáveis nos anos 90, transição para a web corporativa nos anos 2000, arquiteturas distribuídas e blockchain, até a atualidade com agentes de inteligência artificial.
               </p>
             </div>
-
-            <div className="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200/80 shadow-sm">
-              <h2 className="text-2xl font-bold text-[#0A192F] mb-4">2. Liderança Técnica e Rigor Científico</h2>
+            <div className={CARD}>
+              <h2 className={HEADING}>2. Liderança Técnica e Rigor Científico</h2>
               <p className="mb-4">
                 A liderança da empresa é exercida diretamente por <strong>Ronaldo Domingues Filardo</strong>, Arquiteto Sênior de Software Corporativo. Diferente de consultorias empíricas, a fundamentação técnica da Omni Sistemas advém de uma sólida carreira acadêmica:
               </p>
@@ -81,9 +65,8 @@ export default function AboutPage(): React.JSX.Element {
                 Essa matriz científica é a origem da <strong>metodologia STE-DEV</strong>, framework proprietário que transpõe a norma aeroespacial ASD-STE100 para o código-fonte, impondo módulos de até 100 linhas, tipagem forte sem <code>any</code> e isolamento estrito entre persistência e visualização.
               </p>
             </div>
-
-            <div className="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200/80 shadow-sm">
-              <h2 className="text-2xl font-bold text-[#0A192F] mb-4">3. Plataformas em Produção e Diferenciais</h2>
+            <div className={CARD}>
+              <h2 className={HEADING}>3. Plataformas em Produção e Diferenciais</h2>
               <p className="mb-4">
                 A Omni Sistemas mantém softwares complexos em produção ativa em setores regulados, incluindo:
               </p>
@@ -95,55 +78,10 @@ export default function AboutPage(): React.JSX.Element {
               </ul>
             </div>
           </section>
-
-          <aside className="lg:col-span-4 flex flex-col gap-6">
-            <div className="bg-slate-900 text-white p-6 rounded-2xl shadow-sm">
-              <h3 className="text-lg font-bold mb-4 flex items-center gap-2 text-sky-400">
-                <AppIcon name="business" className="text-[20px]" />
-                Ficha Cadastral Canônica
-              </h3>
-              <dl className="space-y-3 text-sm">
-                <div>
-                  <dt className="text-slate-400 text-xs">Razão Social</dt>
-                  <dd className="font-medium text-slate-100">BE SMART LTDA</dd>
-                </div>
-                <div>
-                  <dt className="text-slate-400 text-xs">CNPJ</dt>
-                  <dd className="font-medium text-slate-100">55.405.487/0001-84</dd>
-                </div>
-                <div>
-                  <dt className="text-slate-400 text-xs">Fundação</dt>
-                  <dd className="font-medium text-slate-100">1996 (30 anos de mercado)</dd>
-                </div>
-                <div>
-                  <dt className="text-slate-400 text-xs">Sede</dt>
-                  <dd className="font-medium text-slate-100">Curitiba, Paraná, Brasil</dd>
-                </div>
-                <div>
-                  <dt className="text-slate-400 text-xs">Atendimento</dt>
-                  <dd className="font-medium text-slate-100">Nacional Remoto + In Loco</dd>
-                </div>
-              </dl>
-            </div>
-
-            <div className="bg-emerald-50 border border-emerald-200 p-6 rounded-2xl">
-              <h3 className="text-base font-bold text-emerald-950 mb-2">Atendimento Direto</h3>
-              <p className="text-xs text-slate-700 leading-relaxed mb-4">
-                Sem vendedores ou camadas burocráticas: seu projeto é desenhado diretamente com quem projeta e implementa a arquitetura.
-              </p>
-              <Link
-                href="/contact"
-                className="skeuo-button-emerald w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-white font-semibold text-sm shadow-sm"
-              >
-                <span>Falar com o Arquiteto</span>
-              </Link>
-            </div>
-          </aside>
+          <CompanyRegistrySidebar />
         </div>
       </main>
-
       <Footer theme="light" />
     </div>
   )
 }
-

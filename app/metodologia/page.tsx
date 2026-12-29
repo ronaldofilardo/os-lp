@@ -1,6 +1,5 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { SITE } from '@/config/site'
 import { buildPageMetadata } from '@/lib/metadata'
 import {
   Header,
@@ -17,50 +16,29 @@ import {
   FAQSection,
   Footer,
 } from '@/common'
-import { NAV_LINKS_METODOLOGIA, type NavLink } from '@/common/navLinks'
+import { MetodologiaHeroVideo } from '@/common/MetodologiaHeroVideo'
+import { NAV_LINKS_METODOLOGIA } from '@/common/navLinks'
 import { JsonLd } from '@/common/JsonLd'
 import { FAQ_TECHNICAL_DB } from '@/data'
 import {
-  buildTechArticleSchema,
-  buildFaqPageSchema,
-  buildBreadcrumbSchema,
-} from '@/lib/schemas'
-
-const TITLE = `Metodologia STE-DEV — ${SITE.name}`
-const DESCRIPTION =
-  'Framework STE-DEV: engenharia preventiva inspirada na ASD-STE100, com módulos de até 100 linhas, auditoria em 4 etapas e conformidade crítica.'
-
-const CTA = {
-  label: 'Falar sobre meu projeto',
-  href: '/#contato',
-  icon: 'chat',
-} as const
-
-const FOOTER_ANCHORS: readonly NavLink[] = [
-  { href: '#metodologia', label: '// 01. Metodologia STE-DEV' },
-  { href: '#auditoria-processo', label: '// 02. Processo de Auditoria' },
-  { href: '#asd-ste100', label: '// 03. Norma ASD-STE100' },
-  { href: '#conformidade', label: '// 04. Matriz de Conformidade' },
-  { href: '/#projetos', label: '// 05. Projetos' },
-] as const
+  METODOLOGIA_CTA,
+  METODOLOGIA_DESCRIPTION,
+  METODOLOGIA_FOOTER_ANCHORS,
+  METODOLOGIA_TITLE,
+} from '@/data/metodologiaPage'
+import { buildTechArticleSchema, buildFaqPageSchema, buildBreadcrumbSchema } from '@/lib/schemas'
 
 export const metadata: Metadata = buildPageMetadata({
-  title: TITLE,
-  description: DESCRIPTION,
+  title: METODOLOGIA_TITLE,
+  description: METODOLOGIA_DESCRIPTION,
   path: '/metodologia',
   type: 'article',
 })
 
 export default function MetodologiaPage(): React.JSX.Element {
   return (
-    <div className="bg-background text-on-surface min-h-screen font-sans subpixel-antialiased dark">
-      <JsonLd
-        data={buildTechArticleSchema({
-          title: TITLE,
-          description: DESCRIPTION,
-          path: '/metodologia',
-        })}
-      />
+    <div className="bg-background text-on-surface min-h-screen font-sans subpixel-antialiased">
+      <JsonLd data={buildTechArticleSchema({ title: METODOLOGIA_TITLE, description: METODOLOGIA_DESCRIPTION, path: '/metodologia' })} />
       <JsonLd data={buildFaqPageSchema(FAQ_TECHNICAL_DB)} />
       <JsonLd
         data={buildBreadcrumbSchema([
@@ -69,42 +47,41 @@ export default function MetodologiaPage(): React.JSX.Element {
         ])}
       />
       <div className="scroll-progress" aria-hidden="true" />
-      <Header links={NAV_LINKS_METODOLOGIA} cta={CTA} />
+      <Header links={NAV_LINKS_METODOLOGIA} cta={METODOLOGIA_CTA} />
       <main>
         <section className="w-full pt-24 pb-space-md" id="topo">
           <div className="max-w-container mx-auto px-margin-mobile md:px-margin-tablet lg:px-margin">
-            <nav aria-label="Breadcrumb" className="font-code-sm text-code-sm text-on-surface-variant mb-space-md">
-              <Link href="/" className="hover:text-primary transition-colors">
-                Omni Sistemas
-              </Link>
-              <span aria-hidden="true"> / </span>
-              <span>Metodologia STE-DEV</span>
-            </nav>
-            <header className="max-w-3xl">
-              <span className="font-label-caps text-label-caps text-primary uppercase tracking-wider">
-                // Documentação Técnica STE-DEV
-              </span>
-              <h1 className="font-display-lg text-display-lg-mobile md:text-display-lg text-on-surface font-bold tracking-tight mt-space-xs">
-                Metodologia STE-DEV
-              </h1>
-              <p className="font-body-lg text-body-lg text-on-surface-variant mt-space-sm">
-                O framework de engenharia preventiva da Omni Sistemas, inspirado na norma
-                aeroespacial ASD-STE100. Aqui estão os pilares, o protocolo de auditoria e a
-                matriz de conformidade que sustentam softwares estáveis em ambientes de missão
-                crítica.
-              </p>
-            </header>
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-space-lg items-center">
+              <div className="lg:col-span-6 flex flex-col gap-space-md">
+                <nav aria-label="Breadcrumb" className="font-code-sm text-code-sm text-on-surface-variant">
+                  <Link href="/" className="hover:text-primary transition-colors">Omni Sistemas</Link>
+                  <span aria-hidden="true"> / </span>
+                  <span>Metodologia STE-DEV</span>
+                </nav>
+                <header>
+                  <span className="font-label-caps text-label-caps text-primary uppercase tracking-wider">
+                    // Documentação Técnica STE-DEV
+                  </span>
+                  <h1 className="font-display-lg text-display-lg-mobile md:text-display-lg text-on-surface font-bold tracking-tight mt-space-xs">
+                    Metodologia STE-DEV
+                  </h1>
+                  <p className="font-body-lg text-body-lg text-on-surface-variant mt-space-sm">
+                    O framework de engenharia preventiva da Omni Sistemas, inspirado na norma aeroespacial ASD-STE100. Aqui estão os pilares, o protocolo de auditoria e a matriz de conformidade que sustentam softwares estáveis em ambientes de missão crítica.
+                  </p>
+                </header>
+                <DirectAnswer compact />
+              </div>
+              <div className="lg:col-span-6">
+                <MetodologiaHeroVideo />
+              </div>
+            </div>
           </div>
         </section>
-        <DirectAnswer />
         <TechMarquee />
         <StatsStrip />
         <MethodologySection />
         <AuditProcessSection />
-        <MicroCta
-          label="Quer os 4 pilares aplicados ao seu projeto?"
-          formHref="/#contato"
-        />
+        <MicroCta label="Quer os 4 pilares aplicados ao seu projeto?" formHref="/#contato" />
         <AuditTerminal />
         <CodeComparison />
         <ASDSTE100Section />
@@ -116,7 +93,7 @@ export default function MetodologiaPage(): React.JSX.Element {
           description="Tudo sobre nossa metodologia, processo de auditoria e engenharia preventiva."
         />
       </main>
-      <Footer anchors={FOOTER_ANCHORS} />
+      <Footer anchors={METODOLOGIA_FOOTER_ANCHORS} />
     </div>
   )
 }

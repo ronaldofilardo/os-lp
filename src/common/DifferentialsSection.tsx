@@ -4,7 +4,7 @@ import { DifferentialCard } from './DifferentialCard'
 
 export function DifferentialsSection(): JSX.Element {
   return (
-    <section className="w-full py-space-lg md:py-space-xl bg-white" id="integracoes">
+    <section className="w-full py-space-lg md:py-space-xl bg-white dark:bg-[#071a2d]" id="integracoes">
       <div className="max-w-container mx-auto px-margin-mobile md:px-margin-tablet lg:px-margin">
         <SectionHeader
           eyebrow="// Diferenciais & Integrações"

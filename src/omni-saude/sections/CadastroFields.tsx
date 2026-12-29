@@ -1,12 +1,12 @@
 import { CADASTRO_LGPD, type FormField } from '@/omni-saude/data/cadastro'
 import { cadastroDomId } from '@/omni-saude/lib/cadastroLeadValidation'
 
-const LINK_CLASS = 'font-semibold text-sky-800 underline underline-offset-2 hover:text-sky-900'
+const LINK_CLASS = 'font-semibold text-sky-800 dark:text-sky-300 underline underline-offset-2 hover:text-sky-900 dark:hover:text-sky-200'
 
 function FieldError({ id, message }: { readonly id: string; readonly message?: string | undefined }): React.JSX.Element | null {
   if (!message) return null
   return (
-    <p id={id} role="alert" className="text-body-sm text-rose-700">
+    <p id={id} role="alert" className="text-body-sm text-rose-700 dark:text-rose-300">
       {message}
     </p>
   )
@@ -29,7 +29,7 @@ export function FieldRow({
   const errorId = `${id}-error`
   return (
     <div className="flex flex-col gap-space-xs">
-      <label htmlFor={id} className="text-sm font-semibold text-slate-700">
+      <label htmlFor={id} className="text-sm font-semibold text-slate-700 dark:text-slate-200">
         {field.label}
       </label>
       <input
@@ -44,7 +44,7 @@ export function FieldRow({
         aria-invalid={error ? true : undefined}
         aria-describedby={error ? errorId : undefined}
         onChange={(event) => onChange(event.target.value)}
-        className="skeuo-input w-full min-h-11 px-4 py-3 rounded-xl text-body-md text-slate-900"
+        className="skeuo-input w-full min-h-11 px-4 py-3 rounded-xl text-body-md text-slate-900 dark:text-slate-100"
       />
       <FieldError id={errorId} message={error} />
     </div>
@@ -78,7 +78,7 @@ export function LgpdConsent({
           onChange={(event) => onChange(event.target.checked)}
           className="mt-0.5 h-5 w-5 shrink-0 rounded border-slate-500 accent-emerald-700"
         />
-        <label htmlFor={id} className="text-body-sm text-slate-700 leading-relaxed">
+        <label htmlFor={id} className="text-body-sm text-slate-700 dark:text-slate-300 leading-relaxed">
           {CADASTRO_LGPD.intro}{' '}
           <a href={CADASTRO_LGPD.privacyHref} target="_blank" rel="noopener noreferrer" className={LINK_CLASS}>
             {CADASTRO_LGPD.privacyLabel}

@@ -3,9 +3,8 @@
 import { useContactForm } from '@/hooks'
 import { CONTACT_INTEREST_OPTIONS, ContactFormSuccess } from './ContactFormFeedback'
 
-const INPUT_CLASS =
-  'skeuo-input w-full h-11 px-3 rounded-xl text-slate-900 text-sm'
-const LABEL_CLASS = 'text-xs font-semibold text-slate-700'
+const INPUT_CLASS = 'skeuo-input w-full h-11 px-3 rounded-xl text-slate-900 dark:text-slate-100 text-sm'
+const LABEL_CLASS = 'text-xs font-semibold text-slate-700 dark:text-slate-200'
 
 export function ContactForm(): React.JSX.Element {
   const { formData, isSubmitting, submitError, submitSuccess, handleChange, handleSubmit } = useContactForm({
@@ -79,12 +78,12 @@ export function ContactForm(): React.JSX.Element {
           className="mt-0.5 h-4 w-4 rounded border-slate-300 text-sky-600"
           required
         />
-        <span className="text-xs text-slate-600 leading-relaxed">
+        <span className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
           Autorizo o contato da Omni Sistemas e o tratamento dos meus dados conforme a LGPD, apenas para responder sobre este diagnóstico técnico.
         </span>
       </label>
       {submitError && (
-        <div className="p-3 rounded-lg bg-rose-50 border border-rose-200 text-rose-700 text-sm">{submitError}</div>
+        <div className="p-3 rounded-lg bg-rose-50 dark:bg-rose-950/60 border border-rose-200 dark:border-rose-400/40 text-rose-700 dark:text-rose-200 text-sm">{submitError}</div>
       )}
       <button
         type="submit" disabled={isSubmitting}
@@ -92,7 +91,7 @@ export function ContactForm(): React.JSX.Element {
       >
         {isSubmitting ? 'Enviando Dados...' : 'Solicitar Diagnóstico Técnico de Viabilidade'}
       </button>
-      <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-xs text-slate-500 pt-1">
+      <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-xs text-slate-500 dark:text-slate-400 pt-1">
         <span>Triagem técnica por Arquiteto Sênior</span>
         <span>Sem compromisso</span>
         <span>Sigilo garantido</span>

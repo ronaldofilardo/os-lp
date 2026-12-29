@@ -39,7 +39,7 @@ const STEPS: readonly Step[] = [
 
 export function ProcessSection(): JSX.Element {
   return (
-    <section className="w-full py-space-lg md:py-space-xl bg-[#f0f9ff] border-y border-sky-100" id="como-trabalhamos">
+    <section className="w-full py-space-lg md:py-space-xl bg-[#f0f9ff] dark:bg-[#051321] border-y border-sky-100 dark:border-outline-variant/40" id="como-trabalhamos">
       <div className="max-w-container mx-auto px-margin-mobile md:px-margin-tablet lg:px-margin">
         <SectionHeader
           eyebrow="// Como Trabalhamos"
@@ -55,15 +55,15 @@ export function ProcessSection(): JSX.Element {
               <Reveal delayMs={index * 100} className="h-full">
                 <div className="skeuo-card relative h-full rounded-2xl p-space-lg flex flex-col gap-space-sm hover:-translate-y-1 transition-[box-shadow,transform] duration-200">
                   <div className="flex items-center justify-between mb-1">
-                    <span className="pop-icon skeuo-chip w-12 h-12 rounded-xl text-sky-600 flex items-center justify-center">
+                    <span className="pop-icon skeuo-chip w-12 h-12 rounded-xl text-sky-600 dark:text-sky-300 flex items-center justify-center">
                       <AppIcon name={step.icon} className="text-[24px]" />
                     </span>
-                    <span className="text-4xl font-bold text-sky-100 leading-none tabular-nums" aria-hidden="true">
+                    <span className="text-4xl font-bold text-sky-100 dark:text-sky-900/50 leading-none tabular-nums" aria-hidden="true">
                       {step.number}
                     </span>
                   </div>
-                  <h3 className="text-lg font-semibold text-slate-900"><AnimatedLetters text={step.title} offset={index * 6} /></h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">{step.description}</p>
+                  <h3 className="text-lg font-semibold text-slate-900 dark:text-slate-100"><AnimatedLetters text={step.title} offset={index * 6} /></h3>
+                  <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">{step.description}</p>
                 </div>
               </Reveal>
             </li>

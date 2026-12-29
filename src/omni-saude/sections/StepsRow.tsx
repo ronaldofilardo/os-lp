@@ -25,9 +25,9 @@ export function StepsRow({
     <section id={anchorId} className="py-12 md:py-16">
       <div className="max-w-container mx-auto px-margin-mobile md:px-margin-tablet lg:px-margin">
         <Reveal className="max-w-2xl mb-space-xl">
-          <h2 className="font-headline-lg text-2xl md:text-3xl font-semibold text-slate-900">{title}</h2>
+          <h2 className="font-headline-lg text-2xl md:text-3xl font-semibold text-slate-900 dark:text-slate-100">{title}</h2>
           {description ? (
-            <p className="text-body-md text-slate-600 mt-space-xs">{description}</p>
+            <p className="text-body-md text-slate-600 dark:text-slate-300 mt-space-xs">{description}</p>
           ) : null}
         </Reveal>
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">

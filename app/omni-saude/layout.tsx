@@ -17,7 +17,7 @@ export default function OmniSaudeLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>): React.JSX.Element {
   return (
-    <div className="bg-[#f8fafc] text-slate-900 min-h-screen font-sans antialiased">
+    <div className="bg-[#f8fafc] dark:bg-[#071a2d] text-slate-900 dark:text-slate-100 min-h-screen font-sans antialiased">
       <div className="scroll-progress" aria-hidden="true" />
       <Header links={NAV_LINKS_OMNISAUDE} cta={OMNISAUDE_CTA} theme="light" />
       <main className="pt-16">{children}</main>

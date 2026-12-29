@@ -35,7 +35,7 @@ export const MEDICOS_RULE_CARDS: readonly RuleCard[] = [
     tone: 'sky',
   },
   {
-    title: 'Acesso tracejado pelo tempo',
+    title: 'Validade definida pelo paciente',
     description:
       'O link temporário expira. O que você recebe é o que o paciente liberou — exame, laudo, receita. Sem surpresas. Sem portas abertas para além do necessário.',
     icon: 'timer',

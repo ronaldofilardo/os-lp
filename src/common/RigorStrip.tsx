@@ -4,7 +4,7 @@ import { SectionHeader } from './SectionHeader'
 
 export function RigorStrip(): JSX.Element {
   return (
-    <section className="w-full py-space-lg md:py-space-xl bg-[var(--color-surface-dark)]" id="rigor">
+    <section className="dark w-full py-space-lg md:py-space-xl bg-[#071a2d] dark:bg-[#051321] dark:border-y dark:border-outline-variant/40" id="rigor">
       <div className="max-w-container mx-auto px-margin-mobile md:px-margin-tablet lg:px-margin">
         <Reveal>
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-space-lg">

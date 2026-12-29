@@ -39,7 +39,7 @@ export function AuditTerminal(): JSX.Element {
             aria-label="Saída do terminal de auditoria"
             tabIndex={0}
           >
-            <div className="text-on-surface-variant/70 pb-1">
+            <div className="text-on-surface-variant pb-1">
               [Omni Sistemas STE-DEV] Protocolo de Auditoria e Engenharia Reversa // 184 módulos analisados...
             </div>
             {auditLines.map((line, i) => (

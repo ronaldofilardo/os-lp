@@ -23,7 +23,7 @@ export default function ConhecimentoIndexPage(): React.JSX.Element {
   const docs = getAllKnowledgeDocs()
 
   return (
-    <div className="bg-background text-on-surface min-h-screen font-sans antialiased dark">
+    <div className="bg-background text-on-surface min-h-screen font-sans antialiased">
       <JsonLd
         data={buildWebPageSchema({
           title: `Base de Conhecimento STE-DEV — ${SITE.name}`,

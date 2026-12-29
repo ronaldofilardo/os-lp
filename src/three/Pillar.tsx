@@ -4,20 +4,22 @@ import { useRef } from 'react'
 import { useFrame } from '@react-three/fiber'
 import type { Mesh, MeshStandardMaterial } from 'three'
 import { useReducedMotion } from '@/hooks/useReducedMotion'
-import { PALETTE } from './palette'
+import type { ThreePalette } from './palette'
 
 interface PillarProps {
   readonly index: number
   readonly positionX: number
   readonly targetHeight: number
   readonly isActive: boolean
+  readonly isDark: boolean
+  readonly palette: ThreePalette
   readonly onSelect: (_index: number) => void
 }
 
 const STAGGER_SECONDS = 0.18
 const ACTIVE_BOOST = 1.14
 
-export function Pillar({ index, positionX, targetHeight, isActive, onSelect }: PillarProps): React.JSX.Element {
+export function Pillar({ index, positionX, targetHeight, isActive, isDark, palette, onSelect }: PillarProps): React.JSX.Element {
   const isReduced = useReducedMotion()
   const bodyRef = useRef<Mesh>(null)
   const materialRef = useRef<MeshStandardMaterial>(null)
@@ -33,9 +35,13 @@ export function Pillar({ index, positionX, targetHeight, isActive, onSelect }: P
     heightRef.current += (goal - heightRef.current) * smoothing
     body.scale.y = heightRef.current
     body.position.y = heightRef.current / 2
-    const glow = isActive ? 0.95 : 0.12
+    const activeGlow = isDark ? 0.95 : 0.3
+    const idleGlow = isDark ? 0.12 : 0.06
+    const glow = isActive ? activeGlow : idleGlow
     material.emissiveIntensity += (glow - material.emissiveIntensity) * smoothing
   })
+
+  const baseColor = isActive && !isDark ? palette.secondary : palette.surfaceHigh
 
   return (
     <group position={[positionX, 0, 0]} onPointerOver={() => onSelect(index)}>
@@ -43,11 +49,11 @@ export function Pillar({ index, positionX, targetHeight, isActive, onSelect }: P
         <boxGeometry args={[0.9, 1, 0.9]} />
         <meshStandardMaterial
           ref={materialRef}
-          color={PALETTE.surfaceHigh}
-          emissive={isActive ? PALETTE.secondary : PALETTE.primary}
-          emissiveIntensity={0.12}
-          metalness={0.35}
-          roughness={0.4}
+          color={baseColor}
+          emissive={isActive ? palette.secondary : palette.primary}
+          emissiveIntensity={isDark ? 0.12 : 0.06}
+          metalness={isDark ? 0.35 : 0.15}
+          roughness={isDark ? 0.4 : 0.5}
         />
       </mesh>
     </group>

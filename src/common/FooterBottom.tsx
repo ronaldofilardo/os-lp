@@ -5,12 +5,16 @@ interface FooterBottomProps {
 }
 
 export function FooterBottom({ light, muted, linkHover }: FooterBottomProps): React.JSX.Element {
+  const divider = light ? 'border-slate-100 dark:border-outline-variant/25' : 'border-outline-variant/25'
+  const quoteText = light ? 'text-slate-600 dark:text-slate-300' : 'text-on-surface-variant'
+  const refText = light ? 'text-slate-500 dark:text-slate-400' : 'text-on-surface-variant/80'
+
   return (
     <>
-      <div className={`pt-space-md pb-space-sm border-b ${light ? 'border-slate-100' : 'border-[#1e293b]/20'} text-center`}>
-        <p className={`font-sans text-xs ${light ? 'text-slate-600' : 'text-on-surface-variant/80'} max-w-3xl mx-auto leading-relaxed select-text tracking-normal`}>
+      <div className={`pt-space-md pb-space-sm border-b ${divider} text-center`}>
+        <p className={`font-sans text-xs ${quoteText} max-w-3xl mx-auto leading-relaxed select-text tracking-normal`}>
           “Mas em todas essas coisas somos mais que vencedores por meio daquele que nos amou. Pois estou convencido de que nem a morte, nem a vida, nem os anjos, nem os demônios, nem o presente, nem o futuro, nem poderes, nem altura, nem profundidade, nem ninguém em toda a criação será capaz de nos separar do amor de Deus que está em Cristo Jesus, o nosso Senhor”.{' '}
-          <span className={`font-sans text-[11px] ${light ? 'text-slate-500' : 'text-on-surface-variant/60'} ml-1`}>Rm 8:37-39 NVI</span>
+          <span className={`font-sans text-[11px] ${refText} ml-1`}>Rm 8:37-39 NVI</span>
         </p>
       </div>
 

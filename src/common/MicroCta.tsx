@@ -22,10 +22,10 @@ export function MicroCta({
           className={
             light
               ? 'skeuo-card-sky flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm rounded-2xl px-space-lg py-space-sm'
-              : 'flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm rounded-2xl border border-outline-variant/40 bg-surface-container-low/60 px-space-lg py-space-sm'
+              : 'flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm rounded-2xl border border-outline-variant/40 bg-surface-container-low/70 px-space-lg py-space-sm'
           }
         >
-          <span className={light ? 'text-sm text-slate-700 font-medium' : 'font-code-sm text-code-sm text-on-surface-variant'}>
+          <span className={light ? 'text-sm text-slate-700 dark:text-slate-200 font-medium' : 'font-code-sm text-code-sm text-on-surface-variant'}>
             {light
               ? `${label} • Atendimento direto com quem projeta`
               : `${label} • Atendimento técnico direto pelo arquiteto responsável`}
@@ -38,7 +38,7 @@ export function MicroCta({
               className={
                 light
                   ? 'skeuo-button-emerald inline-flex items-center gap-space-xs px-space-md py-2 rounded-xl text-white text-sm font-semibold'
-                  : 'inline-flex items-center gap-space-xs px-space-md py-2 rounded-xl bg-secondary-container text-on-secondary-container font-headline-sm text-body-sm font-semibold hover:bg-secondary transition-colors'
+                  : 'inline-flex items-center gap-space-xs px-space-md py-2 rounded-xl bg-secondary-container text-on-secondary-container font-headline-sm text-body-sm font-semibold hover:bg-secondary hover:text-on-secondary transition-colors'
               }
             >
               <AppIcon name="chat" className="text-[16px]" />
@@ -46,7 +46,7 @@ export function MicroCta({
             </a>
             <a
               href={formHref}
-              className={light ? 'text-sm text-sky-700 hover:underline whitespace-nowrap' : 'font-code-sm text-code-sm text-primary hover:underline whitespace-nowrap'}
+              className={light ? 'text-sm text-sky-700 dark:text-sky-300 hover:underline whitespace-nowrap' : 'font-code-sm text-code-sm text-primary hover:underline whitespace-nowrap'}
             >
               Formulário →
             </a>

@@ -8,6 +8,7 @@ import { HOME_AUDIENCE_CARDS, HOME_AUDIENCE_SECTION } from '@/omni-saude/data/ho
 import { HOME_FINAL_CTA, HOME_SECURITY_BANNER } from '@/omni-saude/data/home-detail'
 import { OMNISAUDE_FAQ_DB } from '@/omni-saude/data/faq'
 import { buildOmniSaudeSoftwareSchema, omniPageSeo } from '@/omni-saude/lib/seo'
+import { AppScreensCarousel } from '@/omni-saude/sections/AppScreensCarousel'
 import { CalloutBand } from '@/omni-saude/sections/CalloutBand'
 import { ConsultationFeature } from '@/omni-saude/sections/ConsultationFeature'
 import { HomeHero } from '@/omni-saude/sections/HomeHero'
@@ -34,6 +35,7 @@ export default function OmniSaudeHomePage(): React.JSX.Element {
         sectionDescription={HOME_AUDIENCE_SECTION.description}
         cards={HOME_AUDIENCE_CARDS}
       />
+      <AppScreensCarousel />
       <ConsultationFeature />
       <CalloutBand
         eyebrow={HOME_SECURITY_BANNER.badge}

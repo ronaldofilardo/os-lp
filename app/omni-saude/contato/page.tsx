@@ -22,7 +22,6 @@ export default function ContatoPage(): React.JSX.Element {
       <JsonLd data={SEO.webpage} />
       <JsonLd data={SEO.breadcrumb} />
       <PageHero
-        eyebrow={CONTATO_HERO.eyebrow}
         title={CONTATO_HERO.title}
         description={CONTATO_HERO.description}
       />

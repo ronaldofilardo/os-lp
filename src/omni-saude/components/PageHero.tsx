@@ -24,13 +24,7 @@ interface PageHeroProps {
 function ctaClass(primary: boolean): string {
   return primary
     ? 'skeuo-button-emerald inline-flex items-center justify-center gap-space-xs px-6 py-3 rounded-xl text-white text-sm font-semibold'
-    : 'skeuo-button-ghost inline-flex items-center justify-center gap-space-xs px-6 py-3 rounded-xl text-slate-700 text-sm font-semibold'
-}
-
-function ArrowIcon(): React.JSX.Element {
-  return (
-    <AppIcon name="arrow_forward" className="text-[18px]" />
-  )
+    : 'skeuo-button-ghost inline-flex items-center justify-center gap-space-xs px-6 py-3 rounded-xl text-slate-700 dark:text-slate-100 text-sm font-semibold'
 }
 
 export function PageHero({
@@ -47,36 +41,30 @@ export function PageHero({
 }: PageHeroProps): React.JSX.Element {
   const shell = 'mx-auto px-margin-mobile md:px-margin-tablet lg:px-margin'
   return (
-    <section className="relative overflow-hidden py-12 md:py-20 bg-gradient-to-b from-sky-50 via-white to-[#f8fafc]">
+    <section className="relative overflow-hidden py-12 md:py-20 bg-gradient-to-b from-sky-50 via-white to-[#f8fafc] dark:from-[#051321] dark:via-[#071a2d] dark:to-[#071a2d]">
       <HeroBackground />
-      <div
-        className={
-          children
-            ? `relative max-w-container ${shell} grid lg:grid-cols-2 gap-10 lg:gap-16 items-center`
-            : `relative max-w-4xl ${shell}`
-        }
-      >
+      <div className={children ? `relative max-w-container ${shell} grid lg:grid-cols-2 gap-10 lg:gap-16 items-center` : `relative max-w-4xl ${shell}`}>
         <Reveal className="flex flex-col gap-space-md">
           {eyebrow ? (
-            <span className="font-label-caps text-label-caps uppercase tracking-wider text-emerald-700">
+            <span className="font-label-caps text-label-caps uppercase tracking-wider text-emerald-700 dark:text-emerald-300">
               {`// ${eyebrow}`}
             </span>
           ) : null}
           {icon ? (
-            <span className="w-12 h-12 rounded-2xl bg-gradient-to-br from-sky-100 to-emerald-100 border border-sky-200 flex items-center justify-center text-sky-700">
+            <span className="w-12 h-12 rounded-2xl bg-gradient-to-br from-sky-100 to-emerald-100 dark:from-[#0b2d4d] dark:to-[#0b2f3a] border border-sky-200 dark:border-outline-variant/50 flex items-center justify-center text-sky-700 dark:text-sky-300">
               <AppIcon name={icon} className="text-[24px]" />
             </span>
           ) : null}
-          <h1 className="text-display-lg-mobile md:text-display-lg text-slate-900">
+          <h1 className="text-display-lg-mobile md:text-display-lg text-slate-900 dark:text-slate-50">
             {title}
-            {titleHighlight ? <span className="text-emerald-600">{` ${titleHighlight}`}</span> : null}
+            {titleHighlight ? <span className="text-emerald-600 dark:text-emerald-400">{` ${titleHighlight}`}</span> : null}
           </h1>
-          {description ? <p className="text-body-lg text-slate-600 max-w-2xl">{description}</p> : null}
+          {description ? <p className="text-body-lg text-slate-600 dark:text-slate-300 max-w-2xl">{description}</p> : null}
           {checks && checks.length > 0 ? (
             <ul className="flex flex-col gap-space-sm list-none m-0 p-0">
               {checks.map((check) => (
-                <li key={check} className="flex items-center gap-space-sm text-slate-700 font-medium text-body-lg">
-                  <AppIcon name="check_circle" className="text-[20px] text-emerald-600" />
+                <li key={check} className="flex items-center gap-space-sm text-slate-700 dark:text-slate-200 font-medium text-body-lg">
+                  <AppIcon name="check_circle" className="text-[20px] text-emerald-600 dark:text-emerald-400" />
                   <span>{check}</span>
                 </li>
               ))}
@@ -87,7 +75,7 @@ export function PageHero({
               {primaryCta ? (
                 <a href={primaryCta.href} className={ctaClass(true)}>
                   <span>{primaryCta.label}</span>
-                  <ArrowIcon />
+                  <AppIcon name="arrow_forward" className="text-[18px]" />
                 </a>
               ) : null}
               {secondaryCta ? <a href={secondaryCta.href} className={ctaClass(false)}>{secondaryCta.label}</a> : null}

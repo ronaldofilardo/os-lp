@@ -4,6 +4,7 @@ import { DataLocationTable } from '@/omni-saude/components/DataLocationTable'
 import { FinalCta } from '@/omni-saude/components/FinalCta'
 import { InfoCard } from '@/omni-saude/components/InfoCard'
 import { PageHero } from '@/omni-saude/components/PageHero'
+import { SEGURANCA_LGPD_HIGHLIGHT } from '@/omni-saude/data/editorial-photos'
 import {
   SEGURANCA_ARCHITECTURE_CARDS,
   SEGURANCA_ARCHITECTURE_SECTION,
@@ -21,6 +22,7 @@ import {
 import { omniPageSeo } from '@/omni-saude/lib/seo'
 import { CalloutBand } from '@/omni-saude/sections/CalloutBand'
 import { CardGridSection } from '@/omni-saude/sections/CardGridSection'
+import { EditorialHighlightSection } from '@/omni-saude/sections/EditorialHighlightSection'
 
 const SEO = omniPageSeo({
   title: 'Segurança e LGPD — Omni Saúde',
@@ -49,7 +51,14 @@ export default function SegurancaPage(): React.JSX.Element {
           <InfoCard key={card.title} icon={card.icon} title={card.title} description={card.description} />
         ))}
       </CardGridSection>
-      <CardGridSection title={SEGURANCA_IN_PROGRESS_SECTION.title} description={SEGURANCA_IN_PROGRESS_SECTION.description} surface="white">
+      <EditorialHighlightSection
+        {...SEGURANCA_LGPD_HIGHLIGHT}
+        aspectClass="aspect-[738/1318]"
+        maxWidthClass="max-w-[300px]"
+        surface="white"
+        reverse
+      />
+      <CardGridSection title={SEGURANCA_IN_PROGRESS_SECTION.title} description={SEGURANCA_IN_PROGRESS_SECTION.description}>
         {SEGURANCA_IN_PROGRESS_CARDS.map((card) => (
           <InfoCard key={card.title} icon={card.icon} title={card.title} description={card.description} />
         ))}
