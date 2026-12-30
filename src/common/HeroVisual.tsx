@@ -6,6 +6,7 @@ import { LazyOnView } from '@/three/LazyOnView'
 import { LazyHeroCore } from '@/three/lazy'
 import { SceneFallback } from '@/three/SceneFallback'
 import { useMediaQuery } from '@/hooks'
+import { glassVariants } from '@/styles/glass'
 
 const MOBILE_QUERY = '(max-width: 767px)'
 const INTERACTIONS = ['wheel', 'keydown', 'touchstart', 'pointerdown'] as const
@@ -79,12 +80,12 @@ export function HeroVisual(): React.JSX.Element {
           <span
             key={chip.label}
             style={{ animationDelay: chip.delay }}
-            className={`float-y absolute ${chip.position} px-2 py-1 rounded bg-surface-container/80 border border-primary/30 backdrop-blur font-code-sm text-code-sm text-primary`}
+            className={`float-y absolute ${chip.position} px-2 py-1 rounded ${glassVariants.glass_sm} font-code-sm text-code-sm text-primary`}
           >
             {chip.label}
           </span>
         ))}
-        <div className="absolute bottom-4 left-4 right-4 bg-surface-container/90 backdrop-blur border border-outline-variant/50 rounded p-2.5 flex items-center justify-between text-left">
+        <div className="absolute bottom-4 left-4 right-4 ${glassVariants.glass} rounded p-2.5 flex items-center justify-between text-left">
           <div className="flex items-center gap-2">
             <span className="w-2 h-2 rounded-full bg-secondary animate-pulse" />
             <span className="font-code-sm text-code-sm text-on-surface">Metodologia STE-DEV // DEV &amp; Auditoria</span>

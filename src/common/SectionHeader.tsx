@@ -49,7 +49,7 @@ export function SectionHeader({
   return (
     <Reveal className={`flex flex-col gap-space-xs mb-space-md md:mb-space-xl ${maxWidthClass}`}>
       <span className={`text-sm font-medium ${TONE_CLASS[theme][tone]}`}>{eyebrow}</span>
-      <h2 id={titleId} className={`font-display text-2xl md:text-3xl lg:text-[32px] font-semibold leading-tight md:leading-snug break-words min-w-0 ${TITLE_CLASS[theme]}`}>{title}</h2>
+      <h2 id={titleId} className={`font-display text-2xl md:text-3xl lg:text-[32px] lg:leading-[40px] font-semibold leading-tight md:leading-snug break-words min-w-0 ${TITLE_CLASS[theme]}`}>{title}</h2>
       {description ? <p className={`text-body-md ${DESC_CLASS[theme]}`}>{description}</p> : null}
     </Reveal>
   )

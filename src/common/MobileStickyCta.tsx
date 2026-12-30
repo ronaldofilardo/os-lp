@@ -5,7 +5,7 @@ import { SITE } from '@/config/site'
 import { useStickyCtaVisibility } from '@/hooks/useStickyCtaVisibility'
 
 const BASE =
-  'md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 dark:bg-[#051321]/95 backdrop-blur-md border-t border-slate-200/80 dark:border-outline-variant/50 px-4 pt-2.5 pb-[max(0.625rem,env(safe-area-inset-bottom))] shadow-2xl transition-[opacity,transform] duration-300 ease-out motion-reduce:transition-none'
+  'md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 dark:bg-[#051321]/95 backdrop-blur border-border-outline-variant/30 bg-surface-container-low/30 border-t border-slate-200/80 dark:border-outline-variant/50 px-4 pt-2.5 pb-[max(0.625rem,env(safe-area-inset-bottom))] shadow-2xl transition-[opacity,transform] duration-300 ease-out motion-reduce:transition-none'
 
 export function MobileStickyCta(): React.JSX.Element {
   const isVisible = useStickyCtaVisibility()

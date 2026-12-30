@@ -1,11 +1,11 @@
 'use client'
+
 import { AppIcon } from '@/common/icons'
 
 import { useRef, useState } from 'react'
 import { useInView } from '@/hooks/useInView'
 import { useScrollCarousel, AUTOPLAY_MS } from '@/hooks/useScrollCarousel'
 import { SLIDE_THEMES, SlideVisual, type Benefit } from './benefitSlides'
-
 export type { Benefit }
 
 export function BenefitsCarousel({
@@ -53,7 +53,7 @@ export function BenefitsCarousel({
         })}
       </ul>
       <div className="flex items-center justify-center gap-3 mt-space-md">
-        <div className="flex items-center gap-2.5 px-4 h-10 rounded-full bg-slate-200/70 dark:bg-[#09223b]/90 dark:border dark:border-outline-variant/50 backdrop-blur">
+        <div className="flex items-center gap-2.5 px-4 h-10 rounded-full bg-slate-200/70 dark:bg-[#09223b]/90 dark:border dark:border-outline-variant/50 ${glassVariants.glass}">
           {benefits.map((benefit, index) => (
             <button
               key={benefit.title}

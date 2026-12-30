@@ -6,7 +6,7 @@ import { BusinessPanel } from './BusinessPanel'
 
 export function HeroSection(): JSX.Element {
   return (
-    <section className="relative w-full overflow-hidden bg-gradient-to-b from-sky-50 via-white to-[#f8fafc] dark:from-[#051321] dark:via-[#071a2d] dark:to-[#071a2d] pt-28 pb-space-xl lg:pt-36 lg:pb-24" id="hero">
+    <section className="relative w-full overflow-hidden bg-gradient-to-b from-sky-50 via-white to-[#f8fafc] dark:from-[#051321] dark:via-[#071a2d] dark:to-[#071a2d] pt-0 pb-0 lg:pt-36 lg:pb-24" id="hero">
       <HeroBackdrop />
       <div
         className="absolute inset-0 pointer-events-none opacity-[0.18]"
@@ -22,7 +22,7 @@ export function HeroSection(): JSX.Element {
               </p>
             </Rise>
             <Rise delayMs={100}>
-              <h1 className="font-display text-3xl md:text-4xl lg:text-[48px] lg:leading-[54px] font-bold tracking-tight text-[#0A192F] dark:text-slate-50 break-words min-w-0">
+              <h1 className="font-display text-3xl md:text-4xl lg:text-[48px] lg:leading-[54px] font-bold tracking-tight text-[var(--text-primary)] dark:text-[var(--text-on-surface)] break-words min-w-0">
                 Sistemas Sob Medida: substitua processos manuais e softwares lentos por plataformas que escalam a sua operação.
               </h1>
             </Rise>

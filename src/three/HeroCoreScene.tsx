@@ -7,6 +7,7 @@ import { CanvasHost } from './CanvasHost'
 import { OrbitRing } from './OrbitRing'
 import { Particles } from './Particles'
 import { PALETTE } from './palette'
+import { useIsDarkTheme } from '@/hooks/useIsDarkTheme'
 
 function CoreAssembly(): React.JSX.Element {
   const tiltRef = useRef<Group>(null)
@@ -41,9 +42,16 @@ function CoreAssembly(): React.JSX.Element {
 }
 
 export function HeroCoreScene(): React.JSX.Element {
+  const isDark = useIsDarkTheme()
+
   return (
     <CanvasHost cameraX={0} cameraY={0} cameraZ={7.4} designAspect={1.3}>
-      <ambientLight intensity={0.7} />
+      <ambientLight intensity={isDark ? 1.0 : 0.7} />
+      <hemisphereLight
+        color={isDark ? 0xffffff : 0x87ceeb}
+        intensity={0.5}
+        position={[0, 10, 0]}
+      />
       <pointLight position={[4, 4, 5]} intensity={70} color={PALETTE.primarySoft} />
       <Particles />
       <CoreAssembly />
